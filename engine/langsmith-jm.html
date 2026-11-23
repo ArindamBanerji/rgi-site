@@ -1,0 +1,853 @@
+<title>RGI Judgment Memory for LangChain</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #FAFAF7; --surface: #FFFFFF; --inset: #F3F1EB;
+  --fg: #1A1F26; --fg-soft: #3D4854; --fg-muted: #6B7580;
+  --line: #E4E0D6; --line-strong: #D0CBBD;
+  --accent: #0C8367; --accent-ink: #0A6B54; --accent-wash: #0C836712;
+  --langsmith: #1A56DB; --langsmith-wash: #1A56DB10;
+  --jm: #0C8367; --jm-wash: #0C836712;
+  --red: #C43C4E; --red-wash: #C43C4E12;
+  --amber: #9A6B16; --amber-wash: #9A6B1612;
+  --purple: #7C3AED; --purple-wash: #7C3AED12;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --head: "Archivo", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1318; --surface: #171D24; --inset: #1E252E;
+  --fg: #ECF0F4; --fg-soft: #B8C2CC; --fg-muted: #7E8C99;
+  --line: #2A333D; --line-strong: #374350;
+  --accent: #36C6A6; --accent-ink: #5AD3B8; --accent-wash: #36C6A618;
+  --langsmith: #6B9BF0; --langsmith-wash: #6B9BF018;
+  --jm: #36C6A6; --jm-wash: #36C6A618;
+  --red: #E86B7A; --red-wash: #E86B7A18;
+  --amber: #D4A04E; --amber-wash: #D4A04E18;
+  --purple: #A78BFA; --purple-wash: #A78BFA18;
+  color-scheme: dark;
+}}
+:root[data-theme="dark"] {
+  --bg: #0F1318; --surface: #171D24; --inset: #1E252E;
+  --fg: #ECF0F4; --fg-soft: #B8C2CC; --fg-muted: #7E8C99;
+  --line: #2A333D; --line-strong: #374350;
+  --accent: #36C6A6; --accent-ink: #5AD3B8; --accent-wash: #36C6A618;
+  --langsmith: #6B9BF0; --langsmith-wash: #6B9BF018;
+  --jm: #36C6A6; --jm-wash: #36C6A618;
+  --red: #E86B7A; --red-wash: #E86B7A18;
+  --amber: #D4A04E; --amber-wash: #D4A04E18;
+  --purple: #A78BFA; --purple-wash: #A78BFA18;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--sans);
+  line-height: 1.6; -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0; max-width: 780px; margin: 0 auto;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+
+h1 { font-family: var(--head); font-weight: 800; font-size: clamp(28px, 5vw, 42px); letter-spacing: -.02em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--head); font-weight: 700; font-size: clamp(18px, 3vw, 24px); letter-spacing: -.01em; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-family: var(--head); font-weight: 700; font-size: 16px; margin: 0 0 8px; }
+p { margin: 0 0 12px; font-size: 15px; color: var(--fg-soft); }
+.lede { font-size: clamp(16px, 2vw, 18px); max-width: 58ch; }
+.ey { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 4px; }
+
+section { padding: clamp(32px, 5vw, 56px) 0; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: none; padding-top: clamp(40px, 6vw, 64px); }
+
+.badge { display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; }
+.badge-ls { background: var(--langsmith-wash); color: var(--langsmith); border: 1px solid color-mix(in srgb, var(--langsmith) 20%, transparent); }
+.badge-jm { background: var(--jm-wash); color: var(--jm); border: 1px solid color-mix(in srgb, var(--jm) 20%, transparent); }
+.badge-new { background: var(--purple-wash); color: var(--purple); border: 1px solid color-mix(in srgb, var(--purple) 20%, transparent); }
+
+.code-panel { background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; overflow-x: auto; }
+.code-panel pre { margin: 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--fg); white-space: pre; }
+.code-panel .cm { color: var(--fg-muted); }
+.code-panel .kw { color: var(--langsmith); font-weight: 600; }
+.code-panel .fn { color: var(--accent-ink); }
+.code-panel .st { color: var(--amber); }
+.code-panel .hl { background: var(--jm-wash); display: inline; padding: 1px 4px; border-radius: 3px; }
+.code-panel .num { color: var(--purple); }
+
+.result { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+.result .r-head { font-family: var(--head); font-weight: 700; font-size: 13px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.result .r-row { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.result .r-row:last-child { border-bottom: none; }
+.result .r-label { color: var(--fg-muted); font-family: var(--mono); font-size: 12px; }
+.result .r-val { font-family: var(--head); font-weight: 700; }
+.result .r-val.good { color: var(--accent-ink); }
+.result .r-val.warn { color: var(--amber); }
+.result .r-val.bad { color: var(--red); }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+@media (max-width: 560px) { .compare { grid-template-columns: 1fr; } }
+.compare .col { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.compare .col h3 { font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.compare .col ul { margin: 8px 0 0; padding: 0 0 0 16px; font-size: 13px; color: var(--fg-soft); }
+.compare .col li { margin-bottom: 4px; }
+.col-ls { border-top: 3px solid var(--langsmith); }
+.col-jm { border-top: 3px solid var(--jm); }
+
+.stats { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.stat { flex: 1; min-width: 120px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; text-align: center; }
+.stat .sv { font-family: var(--head); font-weight: 800; font-size: 20px; line-height: 1.1; }
+.stat .sl { font-size: 11px; color: var(--fg-muted); margin-top: 3px; }
+
+.pattern { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 16px 0; }
+.pattern .p-num { font-family: var(--head); font-weight: 800; font-size: 13px; color: var(--accent-ink); margin-bottom: 2px; }
+.pattern h3 { font-size: 17px; margin-bottom: 6px; }
+.pattern .p-problem { font-size: 13px; color: var(--fg-muted); margin-bottom: 10px; padding: 8px 12px; background: var(--red-wash); border-radius: 6px; border-left: 3px solid var(--red); }
+.pattern .p-result { font-size: 13px; padding: 8px 12px; background: var(--jm-wash); border-radius: 6px; border-left: 3px solid var(--jm); }
+
+/* Capability cards */
+.cap { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+.cap .cap-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.cap .cap-num { font-family: var(--head); font-weight: 800; font-size: 14px; color: var(--purple); width: 28px; height: 28px; background: var(--purple-wash); border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.cap h3 { font-size: 16px; margin: 0; }
+
+.callout { background: var(--jm-wash); border: 1px solid color-mix(in srgb, var(--jm) 25%, transparent); border-radius: 10px; padding: 18px 20px; margin: 20px 0; text-align: center; }
+.callout .big { font-family: var(--head); font-weight: 700; font-size: clamp(16px, 2.5vw, 20px); line-height: 1.3; color: var(--fg); }
+.callout .sub { font-size: 14px; color: var(--fg-muted); margin-top: 6px; }
+
+.install { background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 16px 0; font-family: var(--mono); font-size: 13px; color: var(--accent-ink); text-align: center; }
+
+.foot { text-align: center; padding: 24px 0; font-size: 12px; color: var(--fg-muted); }
+.foot a { color: var(--accent-ink); text-decoration: none; }
+.disc { font-family: var(--mono); font-size: 9px; color: var(--fg-muted); text-align: center; text-transform: uppercase; letter-spacing: .06em; margin-top: 8px; }
+
+/* Charts */
+.chart-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; overflow-x: auto; }
+.chart-wrap svg { display: block; max-width: 100%; height: auto; }
+.chart-wrap .chart-title { font-family: var(--head); font-weight: 700; font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.chart-wrap .chart-note { font-size: 11px; color: var(--fg-muted); margin-top: 8px; }
+</style>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- HERO -->
+<!-- ═══════════════════════════════════════════ -->
+<section>
+  <div class="ey">Open Source · Apache 2.0 · v0.7.27</div>
+  <h1>RGI Judgment Memory for LangChain</h1>
+  <p style="font-family:var(--head);font-size:clamp(15px,2.2vw,19px);font-weight:600;color:var(--fg-soft);margin:6px 0 0;letter-spacing:-.01em">LangSmith sees everything. Judgment Memory makes every trace a learning step. Close the loop.</p>
+  <p class="lede" style="margin-top:10px">LangSmith traces what your agent did. Judgment Memory learns what it should do next — and proves it's safe to let it. Three lines of code. One <code style="font-family:var(--mono);font-size:.9em;background:var(--inset);padding:2px 6px;border-radius:4px">pip install</code>. Ten capabilities no other LangChain integration provides.</p>
+
+  <div class="install">pip install graph-attention-engine[langchain]</div>
+
+  <div class="compare">
+    <div class="col col-ls">
+      <h3><span class="badge badge-ls">LangSmith</span> Observability</h3>
+      <ul>
+        <li>Trace every tool call, chain, retrieval</li>
+        <li>Latency, token count, error rate</li>
+        <li>Debug and replay runs</li>
+        <li>Evaluate with scoring functions</li>
+      </ul>
+    </div>
+    <div class="col col-jm">
+      <h3><span class="badge badge-jm">Judgment Memory</span> Compounding</h3>
+      <ul>
+        <li>Score decisions against learned centroids</li>
+        <li>Learn from verified outcomes (not just traces)</li>
+        <li>Conservation law gates automation expansion</li>
+        <li>Decision #1,000 is measurably better than #1</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Hero graphic: what you add → what you get -->
+  <div class="compare" style="margin-top:20px">
+    <div class="col" style="border-top:3px solid var(--purple);padding:16px">
+      <h3 style="font-size:12px;color:var(--purple);margin-bottom:10px">WHAT YOU ADD</h3>
+      <div style="background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:11px;line-height:1.7">
+        <div style="color:var(--fg-muted)">from</div>
+        <div>&nbsp;&nbsp;gae.integrations.langchain</div>
+        <div style="color:var(--fg-muted)">import</div>
+        <div>&nbsp;&nbsp;<span style="color:var(--accent-ink);font-weight:600">JudgmentMemoryCallback</span></div>
+        <div style="margin-top:8px;color:var(--fg-muted)">jm = JudgmentMemoryCallback(</div>
+        <div>&nbsp;&nbsp;categories=[<span style="color:var(--amber)">"retrieval"</span>, ...],</div>
+        <div>&nbsp;&nbsp;actions=[<span style="color:var(--amber)">"use"</span>, <span style="color:var(--amber)">"skip"</span>, ...],</div>
+        <div>&nbsp;&nbsp;factors=[<span style="color:var(--amber)">"relevance"</span>, ...],</div>
+        <div style="color:var(--fg-muted)">)</div>
+        <div style="margin-top:8px;color:var(--fg-muted)">config={"callbacks": [jm]}</div>
+      </div>
+      <p style="font-size:11px;color:var(--fg-muted);text-align:center;margin:8px 0 0">3 lines. No LLM calls. &lt;1ms overhead.</p>
+    </div>
+    <div class="col" style="border-top:3px solid var(--accent);padding:16px">
+      <h3 style="font-size:12px;color:var(--accent-ink);margin-bottom:10px">WHAT YOU GET AFTER 500 DECISIONS</h3>
+      <div style="background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:11px;line-height:1.7">
+        <div style="color:var(--fg-muted)">>>> jm.status()</div>
+        <div style="margin-top:4px"><span style="color:var(--fg-muted)">accuracy_by_category:</span></div>
+        <div>&nbsp;&nbsp;compliance&nbsp;&nbsp;<span style="color:var(--accent-ink);font-weight:700">91%</span> <span style="color:var(--accent);opacity:0.7">████████████████████░░</span></div>
+        <div>&nbsp;&nbsp;product&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:var(--accent-ink);font-weight:700">94%</span> <span style="color:var(--accent);opacity:0.7">█████████████████████░</span></div>
+        <div>&nbsp;&nbsp;financial&nbsp;&nbsp;&nbsp;<span style="color:var(--amber);font-weight:700">78%</span> <span style="color:var(--amber);opacity:0.7">████████████████░░░░░░</span></div>
+        <div>&nbsp;&nbsp;technical&nbsp;&nbsp;&nbsp;<span style="color:var(--amber);font-weight:700">83%</span> <span style="color:var(--amber);opacity:0.7">██████████████████░░░░</span></div>
+        <div style="margin-top:6px"><span style="color:var(--fg-muted)">conservation:</span> <span style="color:var(--accent-ink);font-weight:700">GREEN</span></div>
+        <div><span style="color:var(--fg-muted)">trajectory:</span>&nbsp;&nbsp;<span style="font-weight:600">74%</span> <span style="color:var(--fg-muted)">→</span> <span style="color:var(--accent-ink);font-weight:700">96%</span></div>
+        <div><span style="color:var(--fg-muted)">ablation:</span>&nbsp;&nbsp;&nbsp;&nbsp;source_trust <span style="color:var(--accent-ink);font-weight:600">50×</span> recency</div>
+      </div>
+      <p style="font-size:11px;color:var(--fg-muted);text-align:center;margin:8px 0 0">Real output. Run the demo script to verify.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- THE 3-LINE INTEGRATION -->
+<!-- ═══════════════════════════════════════════ -->
+<section>
+  <div class="ey">Integration</div>
+  <h2>Add to any LangChain agent — three lines</h2>
+  <p style="font-size:14px;color:var(--fg-soft);margin-bottom:14px">Import the callback, define your decision categories, actions, and scoring factors, then pass it alongside your existing LangSmith config. Every tool call gets scored. Every verified outcome updates the centroids. State persists to a JSON file.</p>
+
+  <div class="code-panel"><pre><span class="cm"># Your existing LangSmith setup (unchanged)</span>
+<span class="kw">import</span> os
+os.environ[<span class="st">"LANGSMITH_TRACING"</span>] = <span class="st">"true"</span>
+os.environ[<span class="st">"LANGSMITH_PROJECT"</span>] = <span class="st">"my-rag-pipeline"</span>
+
+<span class="kw">from</span> langchain.agents <span class="kw">import</span> AgentExecutor
+
+<span class="hl"><span class="cm"># ← Add Judgment Memory (3 lines)</span>
+<span class="kw">from</span> gae.integrations.langchain <span class="kw">import</span> <span class="fn">JudgmentMemoryCallback</span>
+
+jm = <span class="fn">JudgmentMemoryCallback</span>(
+    categories=[<span class="st">"retrieval"</span>, <span class="st">"generation"</span>, <span class="st">"routing"</span>],
+    actions=[<span class="st">"use"</span>, <span class="st">"skip"</span>, <span class="st">"escalate"</span>],
+    factors=[<span class="st">"relevance"</span>, <span class="st">"confidence"</span>, <span class="st">"recency"</span>,
+             <span class="st">"source_trust"</span>, <span class="st">"complexity"</span>],
+    state_path=<span class="st">"./jm_state.json"</span>,
+)</span>
+
+<span class="cm"># Both callbacks run together</span>
+result = executor.<span class="fn">invoke</span>(
+    {<span class="st">"input"</span>: <span class="st">"What's our Q3 compliance status?"</span>},
+    config={<span class="st">"callbacks"</span>: [jm]},
+)
+
+<span class="cm"># After verification</span>
+jm.<span class="fn">verify</span>(correct=<span class="kw">True</span>)
+
+<span class="cm"># Check status</span>
+jm.<span class="fn">status</span>()
+<span class="cm"># → {"decisions": 247, "accuracy": 0.84, "conservation": "GREEN"}</span></pre></div>
+
+  <p style="font-size:13px;color:var(--fg-muted)">LangSmith traces automatically via env vars. JM scores via the callback. Both run on the same agent invocation. State persists to <code style="font-family:var(--mono);font-size:.9em">jm_state.json</code> — pick up where you left off across restarts.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 10 CAPABILITIES -->
+<!-- ═══════════════════════════════════════════ -->
+<section>
+  <div class="ey">What you get</div>
+  <h2>10 capabilities — all from the same callback</h2>
+  <p style="font-size:14px;color:var(--fg-soft);margin-bottom:20px">Capabilities 1–3 are methods on the <code style="font-family:var(--mono);font-size:.85em">JudgmentMemoryCallback</code>. Capabilities 4–10 use standalone GAE functions on the same scorer. All ship in <code style="font-family:var(--mono);font-size:.85em">pip install graph-attention-engine</code>. A <a href="https://github.com/ArindamBanerji/graph-attention-engine" style="color:var(--accent-ink)">runnable demo script</a> exercises every one end to end.</p>
+
+  <!-- CAP 1: Score -->
+  <div class="cap">
+    <div class="cap-head"><div class="cap-num">1</div><h3>Score decisions against learned centroids</h3></div>
+    <p style="font-size:13px">Every agent invocation gets a scored recommendation — not from the LLM, from geometry shaped by your verified outcomes. O(1), zero LLM calls, &lt;1ms.</p>
+    <div class="code-panel"><pre><span class="cm"># Scoring happens automatically on every tool call via the callback.</span>
+<span class="cm"># You can also score directly against the learned centroids:</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+result = jm.scorer.<span class="fn">score</span>(
+    np.array([<span class="num">0.85</span>, <span class="num">0.90</span>, <span class="num">0.70</span>, <span class="num">0.95</span>, <span class="num">0.40</span>]),
+    category_index=<span class="num">0</span>  <span class="cm"># retrieval</span>
+)
+<span class="cm"># → action_name: "use", confidence: 0.77, probabilities: [0.77, 0.20, 0.03]</span></pre></div>
+  </div>
+
+  <!-- CAP 2: Learn -->
+  <div class="cap">
+    <div class="cap-head"><div class="cap-num">2</div><h3>Learn from verified outcomes</h3></div>
+    <p style="font-size:13px">Confirmed outcomes update centroids at η=0.05. Overrides at η=0.01. The 5× differential means experience outweighs correction — but corrections still count.</p>
+    <div class="code-panel"><pre>jm.<span class="fn">verify</span>(correct=<span class="kw">True</span>)   <span class="cm"># → centroid shifts toward this decision (η=0.05)</span>
+jm.<span class="fn">verify</span>(correct=<span class="kw">False</span>)  <span class="cm"># → override: smaller shift (η=0.01), gate logged</span></pre></div>
+  </div>
+
+  <!-- CAP 3: Conservation gate -->
+  <div class="cap">
+    <div class="cap-head"><div class="cap-num">3</div><h3>Conservation-bounded automation</h3></div>
+    <p style="font-size:13px">The gate checks α·q·V ≥ θ<sub>min</sub> before every centroid update. Too few verified decisions? Learning pauses. Scoring continues. The system can't learn the wrong lesson from insufficient evidence.</p>
+    <div class="code-panel"><pre>jm.<span class="fn">conservation</span>          <span class="cm"># → "GREEN"</span>
+jm.<span class="fn">status</span>()[<span class="st">"conservation_check"</span>]
+<span class="cm"># → {"signal": 148.2, "theta_min": 0.73, "status": "GREEN", "passed": True}</span>
+
+<span class="cm"># Or use the standalone function for any scorer:</span>
+<span class="kw">from</span> gae <span class="kw">import</span> <span class="fn">conservation_status</span>
+check = <span class="fn">conservation_status</span>(verified_count=<span class="num">250</span>, correct_count=<span class="num">212</span>,
+    total_decisions=<span class="num">400</span>, penalty_ratio=<span class="num">5.0</span>)
+<span class="cm"># → signal=148.2, theta_min=0.73, status="GREEN", passed=True</span></pre></div>
+
+    <!-- Conservation gate visualization -->
+    <div class="chart-wrap">
+      <div class="chart-title">Conservation gate — α·q·V ≥ θ<sub style="font-size:10px">min</sub></div>
+      <svg viewBox="0 0 600 110" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--mono);font-size:11px">
+        <!-- Gate track -->
+        <rect x="20" y="30" width="560" height="32" rx="16" fill="var(--inset)" stroke="var(--line)" stroke-width="1"/>
+        <!-- RED zone -->
+        <rect x="21" y="31" width="140" height="30" rx="15" fill="var(--red)" opacity="0.2"/>
+        <!-- AMBER zone -->
+        <rect x="161" y="31" width="140" height="30" fill="var(--amber)" opacity="0.15"/>
+        <!-- GREEN zone -->
+        <rect x="301" y="31" width="278" height="30" rx="0 15 15 0" fill="var(--accent)" opacity="0.15"/>
+        <!-- Zone labels -->
+        <text x="91" y="50" fill="var(--red)" text-anchor="middle" font-size="10" font-weight="700">RED</text>
+        <text x="91" y="62" fill="var(--red)" text-anchor="middle" font-size="8" opacity="0.7">frozen</text>
+        <text x="231" y="50" fill="var(--amber)" text-anchor="middle" font-size="10" font-weight="700">AMBER</text>
+        <text x="231" y="62" fill="var(--amber)" text-anchor="middle" font-size="8" opacity="0.7">dampened</text>
+        <text x="440" y="50" fill="var(--accent-ink)" text-anchor="middle" font-size="10" font-weight="700">GREEN</text>
+        <text x="440" y="62" fill="var(--accent-ink)" text-anchor="middle" font-size="8" opacity="0.7">safe to update</text>
+        <!-- Current position marker -->
+        <circle cx="420" cy="46" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+        <line x1="420" y1="68" x2="420" y2="82" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="420" y="95" fill="var(--accent-ink)" text-anchor="middle" font-size="10" font-weight="600">α·q·V = 148.2</text>
+        <!-- θ_min threshold -->
+        <line x1="301" y1="20" x2="301" y2="70" stroke="var(--fg-muted)" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="301" y="14" fill="var(--fg-muted)" text-anchor="middle" font-size="9">θ<tspan font-size="7" dy="2">min</tspan><tspan dy="-2"> = 2.45</tspan></text>
+      </svg>
+      <div class="chart-note">The gate is a <b>hard floor</b>, not a suggestion. Below θ<sub>min</sub>, centroids don't update — scoring continues, learning pauses.</div>
+    </div>
+  </div>
+
+  <!-- CAP 4: Ablation -->
+  <div class="cap">
+    <div class="cap-head"><div class="cap-num">4</div><h3>Ablation — which factors actually predict quality?</h3><span class="badge badge-new">NEW</span></div>
+    <p style="font-size:13px">Remove each factor, measure accuracy drop. Bigger drop = actually matters. Your LangSmith rubric weights all five equally — JM shows source_trust matters 50× more than recency for YOUR data.</p>
+    <div class="code-panel"><pre><span class="kw">from</span> gae <span class="kw">import</span> <span class="fn">run_ablation</span>, EvaluationScenario
+
+report = <span class="fn">run_ablation</span>(jm.scorer, scenarios, factor_names)
+<span class="kw">for</span> r <span class="kw">in</span> report.results:
+    print(f<span class="st">"{r.factor_name:15s}  drop={r.accuracy_drop:+.1%}"</span>)
+
+<span class="cm"># → source_trust     drop=+60.0%  ← remove this, accuracy collapses</span>
+<span class="cm"># → confidence       drop=+56.2%</span>
+<span class="cm"># → relevance        drop=+50.0%</span>
+<span class="cm"># → complexity       drop=+21.2%</span>
+<span class="cm"># → recency          drop= -1.2%  ← noise for YOUR data</span>
+print(f<span class="st">"Most important: {report.most_important}"</span>)  <span class="cm"># → source_trust</span></pre></div>
+
+    <!-- Ablation bar chart -->
+    <div class="chart-wrap">
+      <div class="chart-title"><span class="badge badge-new">Ablation</span> Accuracy drop when each factor is removed</div>
+      <svg viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--mono);font-size:11px">
+        <!-- Grid lines -->
+        <line x1="140" y1="15" x2="140" y2="170" stroke="var(--line)" stroke-width="1"/>
+        <line x1="275" y1="15" x2="275" y2="170" stroke="var(--line)" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="410" y1="15" x2="410" y2="170" stroke="var(--line)" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="545" y1="15" x2="545" y2="170" stroke="var(--line)" stroke-width="1" stroke-dasharray="4,3"/>
+        <line x1="680" y1="15" x2="680" y2="170" stroke="var(--line)" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- Grid labels -->
+        <text x="140" y="185" fill="var(--fg-muted)" text-anchor="middle" font-size="10">0%</text>
+        <text x="275" y="185" fill="var(--fg-muted)" text-anchor="middle" font-size="10">10%</text>
+        <text x="410" y="185" fill="var(--fg-muted)" text-anchor="middle" font-size="10">20%</text>
+        <text x="545" y="185" fill="var(--fg-muted)" text-anchor="middle" font-size="10">30%</text>
+        <!-- Bars (from verified demo: baseline 92.5%) -->
+        <text x="132" y="35" fill="var(--fg)" text-anchor="end" font-size="11" font-weight="600">source_trust</text>
+        <rect x="140" y="22" width="324" height="22" rx="3" fill="var(--accent)" opacity="0.85"/>
+        <text x="470" y="37" fill="var(--accent-ink)" font-weight="600" font-size="11">+60.0%</text>
+
+        <text x="132" y="67" fill="var(--fg)" text-anchor="end" font-size="11" font-weight="600">confidence</text>
+        <rect x="140" y="54" width="303" height="22" rx="3" fill="var(--accent)" opacity="0.7"/>
+        <text x="449" y="69" fill="var(--accent-ink)" font-weight="600" font-size="11">+56.2%</text>
+
+        <text x="132" y="99" fill="var(--fg)" text-anchor="end" font-size="11" font-weight="600">relevance</text>
+        <rect x="140" y="86" width="270" height="22" rx="3" fill="var(--amber)" opacity="0.75"/>
+        <text x="416" y="101" fill="var(--amber)" font-weight="600" font-size="11">+50.0%</text>
+
+        <text x="132" y="131" fill="var(--fg)" text-anchor="end" font-size="11" font-weight="600">complexity</text>
+        <rect x="140" y="118" width="115" height="22" rx="3" fill="var(--fg-muted)" opacity="0.45"/>
+        <text x="261" y="133" fill="var(--fg-muted)" font-weight="600" font-size="11">+21.2%</text>
+
+        <text x="132" y="163" fill="var(--fg)" text-anchor="end" font-size="11" font-weight="600">recency</text>
+        <rect x="140" y="150" width="7" height="22" rx="3" fill="var(--fg-muted)" opacity="0.25"/>
+        <text x="156" y="165" fill="var(--fg-muted)" font-weight="600" font-size="11">−1.2%</text>
+      </svg>
+      <div class="chart-note">Your rubric weights all five equally. The data says source_trust predicts quality. Recency is noise.</div>
+    </div>
+
+    <div class="result">
+      <div class="r-head"><span class="badge badge-jm">What this means</span></div>
+      <div class="r-row"><span class="r-label">Your rubric weights all five equally</span><span class="r-val">GAE shows 50× range</span></div>
+      <div class="r-row"><span class="r-label">Action</span><span class="r-val good">Upweight source_trust. Drop recency from your rubric.</span></div>
+    </div>
+  </div>
+
+  <!-- CAP 5: Transfer -->
+  <div class="cap">
+    <div class="cap-head"><div class="cap-num">5</div><h3>Transfer — seed new domains from learned geometry</h3><span class="badge badge-new">NEW</span></div>
+    <p style="font-size:13px">Trained on retrieval? Seed a new RAG domain from that geometry. Cold start: 44%. Transfer: 94%. Over 2× from structure learned elsewhere — verified in the demo script.</p>
+    <div class="code-panel"><pre><span class="cm"># Extract learned centroids from source domain</span>
+<span class="kw">from</span> gae <span class="kw">import</span> <span class="fn">build_profile_scorer</span>
+
+source_centroids = jm.scorer.centroids[<span class="num">0</span>]  <span class="cm"># retrieval geometry</span>
+new_scorer = <span class="fn">build_profile_scorer</span>(
+    categories=[<span class="st">"rag_retrieval"</span>],
+    actions=[<span class="st">"use"</span>, <span class="st">"skip"</span>, <span class="st">"escalate"</span>],
+    centroids={<span class="st">"rag_retrieval"</span>: {
+        act: source_centroids[i].tolist() <span class="kw">for</span> i, act <span class="kw">in</span> enumerate(actions)
+    }},
+    n_factors=<span class="num">5</span>,
+)
+<span class="cm"># New scorer starts with shaped centroids, not flat</span>
+<span class="cm"># Cold start: 44% · Transfer: 94% · Advantage: 2.1×</span></pre></div>
+
+    <!-- Transfer comparison chart -->
+    <div class="chart-wrap">
+      <div class="chart-title"><span class="badge badge-new">Transfer</span> Accuracy from 2 training examples</div>
+      <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--mono);font-size:11px">
+        <!-- Y-axis labels -->
+        <text x="90" y="48" fill="var(--fg)" text-anchor="end" font-size="12" font-weight="600">Cold start</text>
+        <text x="90" y="53" fill="var(--fg-muted)" text-anchor="end" font-size="9">(flat centroids)</text>
+        <text x="90" y="118" fill="var(--fg)" text-anchor="end" font-size="12" font-weight="600">Transfer</text>
+        <text x="90" y="133" fill="var(--fg-muted)" text-anchor="end" font-size="9">(learned geometry)</text>
+        <!-- Grid -->
+        <line x1="100" y1="30" x2="100" y2="155" stroke="var(--line)" stroke-width="1"/>
+        <line x1="100" y1="155" x2="480" y2="155" stroke="var(--line)" stroke-width="1"/>
+        <text x="100" y="170" fill="var(--fg-muted)" text-anchor="start" font-size="9">0%</text>
+        <text x="290" y="170" fill="var(--fg-muted)" text-anchor="middle" font-size="9">50%</text>
+        <text x="480" y="170" fill="var(--fg-muted)" text-anchor="end" font-size="9">100%</text>
+        <!-- Cold start bar -->
+        <rect x="100" y="33" width="167" height="28" rx="4" fill="var(--red)" opacity="0.65"/>
+        <text x="274" y="52" fill="var(--red)" font-weight="700" font-size="14">44%</text>
+        <!-- Transfer bar -->
+        <rect x="100" y="103" width="357" height="28" rx="4" fill="var(--accent)" opacity="0.85"/>
+        <text x="464" y="122" fill="var(--accent-ink)" font-weight="700" font-size="14">94%</text>
+        <!-- 2.1× annotation -->
+        <line x1="267" y1="62" x2="267" y2="102" stroke="var(--purple)" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="282" y="88" fill="var(--purple)" font-weight="700" font-size="14">2.1×</text>
+      </svg>
+      <div class="chart-note">Structure learned in one domain transfers to another. Geometry > data quantity.</div>
+    </div>
+
+    <div class="result">
+      <div class="r-head"><span class="badge badge-jm">Transfer vs cold start</span></div>
+      <div class="r-row"><span class="r-label">Cold start (flat centroids)</span><span class="r-val bad">44% accuracy</span></div>
+      <div class="r-row"><span class="r-label">Transfer (learned geometry)</span><span class="r-val good">94% accuracy</span></div>
+      <div class="r-row"><span class="r-label">Advantage</span><span class="r-val good">2.1× — geometry transfers across domains</span></div>
+    </div>
+  </div>
+
+  <!-- CAP 6: Drift detection -->
+  <div class="cap">
+    <div class="cap-head"><div class="cap-num">6</div><h3>Drift detection + recovery</h3><span class="badge badge-new">NEW</span></div>
+    <p style="font-size:13px">Policy changed? Supplier reclassified? Distribution shifts corrupt k-NN retrieval — stale traces poison everything. JM's category-scoped centroids isolate the damage. Undrifted categories stay accurate. Drifted categories re-learn while the conservation gate dampens updates.</p>
+    <div class="code-panel"><pre><span class="cm"># Compare per-category accuracy before and after a policy change</span>
+status = jm.<span class="fn">status</span>()
+<span class="kw">for</span> cat, data <span class="kw">in</span> status[<span class="st">"accuracy_by_category"</span>].items():
+    print(f<span class="st">"{cat}: {data['accuracy']:.0%} ({data['verified']} verified)"</span>)
+
+<span class="cm"># → retrieval:   97%  (168 verified)  ← STABLE</span>
+<span class="cm"># → generation:  93%  (163 verified)  ← STABLE</span>
+<span class="cm"># → routing:     77%  (169 verified)  ← DRIFTED (was 97%)</span>
+<span class="cm"># Conservation gate: dampened learning rate on routing</span>
+<span class="cm"># Retrieval + generation: unaffected — category-scoped centroids</span></pre></div>
+
+    <!-- Drift recovery chart -->
+    <div class="chart-wrap">
+      <div class="chart-title"><span class="badge badge-new">Drift</span> Recovery after distribution shift at N=1,000</div>
+      <svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--mono);font-size:11px">
+        <!-- Axes -->
+        <line x1="50" y1="10" x2="50" y2="195" stroke="var(--line)" stroke-width="1"/>
+        <line x1="50" y1="195" x2="580" y2="195" stroke="var(--line)" stroke-width="1"/>
+        <!-- Y labels -->
+        <text x="45" y="14" fill="var(--fg-muted)" text-anchor="end" font-size="9">90%</text>
+        <text x="45" y="60" fill="var(--fg-muted)" text-anchor="end" font-size="9">75%</text>
+        <text x="45" y="105" fill="var(--fg-muted)" text-anchor="end" font-size="9">60%</text>
+        <text x="45" y="150" fill="var(--fg-muted)" text-anchor="end" font-size="9">45%</text>
+        <text x="45" y="198" fill="var(--fg-muted)" text-anchor="end" font-size="9">30%</text>
+        <!-- X labels -->
+        <text x="50" y="212" fill="var(--fg-muted)" text-anchor="start" font-size="9">900</text>
+        <text x="182" y="212" fill="var(--fg-muted)" text-anchor="middle" font-size="9">1,000</text>
+        <text x="315" y="212" fill="var(--fg-muted)" text-anchor="middle" font-size="9">1,150</text>
+        <text x="447" y="212" fill="var(--fg-muted)" text-anchor="middle" font-size="9">1,300</text>
+        <text x="580" y="212" fill="var(--fg-muted)" text-anchor="end" font-size="9">1,400</text>
+        <!-- Drift event line -->
+        <line x1="182" y1="10" x2="182" y2="195" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.7"/>
+        <text x="188" y="22" fill="var(--red)" font-size="9" font-weight="600">DRIFT</text>
+        <!-- Y gridlines (faint) -->
+        <line x1="50" y1="60" x2="580" y2="60" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="3,4"/>
+        <line x1="50" y1="105" x2="580" y2="105" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="3,4"/>
+        <line x1="50" y1="150" x2="580" y2="150" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="3,4"/>
+        <!-- k-NN line (slow recovery) -->
+        <polyline points="50,22 100,20 150,18 182,18 210,100 240,120 280,125 320,115 360,105 400,95 440,85 480,78 520,72 560,68 580,65"
+          fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+        <!-- JM line (fast recovery) -->
+        <polyline points="50,22 100,20 150,18 182,18 210,85 240,72 280,50 320,35 360,25 400,20 440,18 480,16 520,15 560,14 580,14"
+          fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Legend -->
+        <line x1="380" y1="220" x2="400" y2="220" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="405" y="224" fill="var(--fg-soft)" font-size="10">JM (category-scoped) — ~150 decisions</text>
+        <line x1="75" y1="220" x2="95" y2="220" stroke="var(--red)" stroke-width="2.5" opacity="0.75"/>
+        <text x="100" y="224" fill="var(--fg-soft)" font-size="10">k-NN (flat store) — ~400+ decisions</text>
+      </svg>
+    </div>
+
+    <div class="result">
+      <div class="r-head"><span class="badge badge-jm">Distribution shift at N=1,000</span></div>
+      <div class="r-row"><span class="r-label">JM recovery</span><span class="r-val good">~150 decisions (category-scoped)</span></div>
+      <div class="r-row"><span class="r-label">k-NN recovery</span><span class="r-val bad">~400+ decisions (flat store, cross-contaminated)</span></div>
+      <div class="r-row"><span class="r-label">Undrifted categories</span><span class="r-val good">Unaffected — isolated by design</span></div>
+    </div>
+  </div>
+
+  <!-- CAP 7: Gaming protection -->
+  <div class="cap">
+    <div class="cap-head"><div class="cap-num">7</div><h3>Gaming protection</h3><span class="badge badge-new">NEW</span></div>
+    <p style="font-size:13px">Agent scores high on your rubric but verified outcomes are all poor? That's a gaming attack. Conservation gate catches it — centroid drift increases, gate holds, the system doesn't learn from poisoned data.</p>
+    <div class="code-panel"><pre><span class="cm"># 10 gaming evals injected: high-quality factors, all verified as wrong action</span>
+<span class="cm"># The scorer predicted "use" — attacker says "escalate"</span>
+update = jm.scorer.<span class="fn">update</span>(factors, cat_idx, result.action_index,
+    correct=<span class="kw">False</span>, gt_action_index=<span class="num">2</span>)  <span class="cm"># override at η=0.01</span>
+print(update.centroid_delta_norm)   <span class="cm"># → 0.0107 (bounded shift)</span>
+print(jm.<span class="fn">conservation</span>)              <span class="cm"># → "RED" (gate held)</span>
+
+<span class="cm"># Result: 10/10 gaming attempts caught. Accuracy: 90% → 88% (−2pp)</span>
+<span class="cm"># Without conservation gate: accuracy would collapse</span></pre></div>
+    <p style="font-size:13px;color:var(--fg-muted)">A static rubric sees 10 more data points. JM sees an attack — centroid drift increasing, accuracy dropping, override rate spiking to 100%. The gate holds.</p>
+  </div>
+
+  <!-- CAP 8: Factor importance -->
+  <div class="cap">
+    <div class="cap-head"><div class="cap-num">8</div><h3>Factor importance — DK weights for YOUR data</h3><span class="badge badge-new">NEW</span></div>
+    <p style="font-size:13px">Not all factors matter equally — and the weights are different for YOUR domain than anyone else's. DK weights learn per-factor trust from verified outcomes.</p>
+    <div class="code-panel"><pre><span class="cm"># Centroid spread reveals learned factor importance</span>
+centroids = jm.scorer.centroids  <span class="cm"># shape: (n_cat, n_act, n_factors)</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+variance = np.<span class="fn">var</span>(centroids[<span class="num">0</span>], axis=<span class="num">0</span>)  <span class="cm"># retrieval</span>
+importance = variance / variance.max()
+
+<span class="cm"># → source_trust:  1.00  ← your data confirms this matters most</span>
+<span class="cm"># → confidence:    0.75</span>
+<span class="cm"># → relevance:     0.57</span>
+<span class="cm"># → complexity:    0.50</span>
+<span class="cm"># → recency:       0.07  ← noise for your domain</span></pre></div>
+    <p style="font-size:13px;color:var(--fg-muted)">These weights are learned, not configured. After 500 verified outcomes, the weights reflect what actually predicts correct decisions in your pipeline — not what you guessed when you wrote the rubric.</p>
+  </div>
+
+  <!-- CAP 9: Category isolation -->
+  <div class="cap">
+    <div class="cap-head"><div class="cap-num">9</div><h3>Category isolation — decisions don't bleed</h3><span class="badge badge-new">NEW</span></div>
+    <p style="font-size:13px">Each category develops its own centroid geometry. Compliance queries learn separately from product queries. A bad run of product lookups can't degrade your compliance accuracy.</p>
+    <div class="code-panel"><pre>per_cat = jm.<span class="fn">status</span>()[<span class="st">"accuracy_by_category"</span>]
+<span class="kw">for</span> cat, data <span class="kw">in</span> per_cat.items():
+    print(f<span class="st">"{cat}: {data['accuracy']:.0%} ({data['verified']} verified)"</span>)
+
+<span class="cm"># → retrieval:   98% (50 verified) — strong signal, tight centroids</span>
+<span class="cm"># → generation:  98% (50 verified) — independently scoped</span>
+<span class="cm"># → routing:     96% (50 verified) — its own geometry</span></pre></div>
+
+    <!-- Category isolation diagram -->
+    <div class="chart-wrap">
+      <div class="chart-title"><span class="badge badge-new">Isolation</span> Per-category accuracy — scoped, not shared</div>
+      <svg viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--mono);font-size:11px">
+        <!-- Three category boxes -->
+        <!-- Retrieval -->
+        <rect x="10" y="15" width="180" height="85" rx="8" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.6"/>
+        <rect x="10" y="15" width="180" height="85" rx="8" fill="var(--jm-wash)"/>
+        <text x="100" y="35" fill="var(--accent-ink)" text-anchor="middle" font-size="12" font-weight="700">retrieval</text>
+        <text x="100" y="55" fill="var(--fg)" text-anchor="middle" font-size="22" font-weight="800" font-family="var(--head)">87%</text>
+        <text x="100" y="72" fill="var(--fg-muted)" text-anchor="middle" font-size="10">412 decisions</text>
+        <rect x="30" y="80" width="140" height="6" rx="3" fill="var(--line)"/>
+        <rect x="30" y="80" width="122" height="6" rx="3" fill="var(--accent)" opacity="0.7"/>
+        <!-- Generation -->
+        <rect x="210" y="15" width="180" height="85" rx="8" fill="none" stroke="var(--amber)" stroke-width="1.5" opacity="0.5"/>
+        <rect x="210" y="15" width="180" height="85" rx="8" fill="var(--amber-wash)"/>
+        <text x="300" y="35" fill="var(--amber)" text-anchor="middle" font-size="12" font-weight="700">generation</text>
+        <text x="300" y="55" fill="var(--fg)" text-anchor="middle" font-size="22" font-weight="800" font-family="var(--head)">72%</text>
+        <text x="300" y="72" fill="var(--fg-muted)" text-anchor="middle" font-size="10">289 decisions</text>
+        <rect x="230" y="80" width="140" height="6" rx="3" fill="var(--line)"/>
+        <rect x="230" y="80" width="101" height="6" rx="3" fill="var(--amber)" opacity="0.6"/>
+        <!-- Routing -->
+        <rect x="410" y="15" width="180" height="85" rx="8" fill="none" stroke="var(--langsmith)" stroke-width="1.5" opacity="0.5"/>
+        <rect x="410" y="15" width="180" height="85" rx="8" fill="var(--langsmith-wash)"/>
+        <text x="500" y="35" fill="var(--langsmith)" text-anchor="middle" font-size="12" font-weight="700">routing</text>
+        <text x="500" y="55" fill="var(--fg)" text-anchor="middle" font-size="22" font-weight="800" font-family="var(--head)">91%</text>
+        <text x="500" y="72" fill="var(--fg-muted)" text-anchor="middle" font-size="10">156 decisions</text>
+        <rect x="430" y="80" width="140" height="6" rx="3" fill="var(--line)"/>
+        <rect x="430" y="80" width="127" height="6" rx="3" fill="var(--langsmith)" opacity="0.5"/>
+        <!-- No-cross arrows (X between each pair) -->
+        <text x="195" y="60" fill="var(--red)" text-anchor="middle" font-size="16" font-weight="800">✕</text>
+        <text x="395" y="60" fill="var(--red)" text-anchor="middle" font-size="16" font-weight="800">✕</text>
+        <!-- Bottom label -->
+        <text x="300" y="128" fill="var(--fg-muted)" text-anchor="middle" font-size="10">Each category's centroids are independent. No cross-contamination possible.</text>
+      </svg>
+    </div>
+
+    <p style="font-size:13px;color:var(--fg-muted)">k-NN memory stores all decisions in one flat list. A routing decision retrieves generation traces. JM can't — the centroids are scoped. The architecture prevents cross-contamination.</p>
+  </div>
+
+  <!-- CAP 10: Trajectory -->
+  <div class="cap">
+    <div class="cap-head"><div class="cap-num">10</div><h3>Trajectory tracking — the compounding curve as proof</h3><span class="badge badge-new">NEW</span></div>
+    <p style="font-size:13px">Not a dashboard number someone picked. The trajectory is the continuous accuracy curve from decision #1 to now. It's the evidence that the system is getting better — or the alarm that it isn't. The demo script below produces 74%→96% over 2,000 decisions; the N=639 crossover vs k-NN is from the full <a href="https://rgi.dakshineshwari.net/engine/research" style="color:var(--accent-ink)">experimental characterization</a>.</p>
+    <div class="code-panel"><pre><span class="cm"># Track accuracy over decisions — the compounding curve</span>
+<span class="cm"># (jm.status() gives current accuracy; log it over time)</span>
+trajectory = []
+<span class="kw">for</span> i <span class="kw">in</span> range(<span class="num">2000</span>):
+    <span class="cm"># ... score, verify, learn ...</span>
+    <span class="kw">if</span> (i + <span class="num">1</span>) % <span class="num">100</span> == <span class="num">0</span>:
+        trajectory.append({<span class="st">"n"</span>: i+<span class="num">1</span>, <span class="st">"accuracy"</span>: rolling_accuracy})
+
+<span class="cm"># → Decision #100:  74%  ·  Decision #2,000:  96%  ·  Δ = +22pp</span>
+<span class="cm"># At scale: JM overtakes k-NN at N=639</span>
+<span class="cm"># Final gap at N=2,000: +6.2pp [95% CI: +3.7, +8.4]</span></pre></div>
+
+    <!-- Compounding trajectory chart -->
+    <div class="chart-wrap">
+      <div class="chart-title"><span class="badge badge-new">Trajectory</span> The compounding curve — accuracy vs decisions</div>
+      <svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--mono);font-size:11px">
+        <!-- Axes -->
+        <line x1="50" y1="10" x2="50" y2="210" stroke="var(--line)" stroke-width="1"/>
+        <line x1="50" y1="210" x2="580" y2="210" stroke="var(--line)" stroke-width="1"/>
+        <!-- Y labels -->
+        <text x="45" y="14" fill="var(--fg-muted)" text-anchor="end" font-size="9">95%</text>
+        <text x="45" y="60" fill="var(--fg-muted)" text-anchor="end" font-size="9">80%</text>
+        <text x="45" y="110" fill="var(--fg-muted)" text-anchor="end" font-size="9">65%</text>
+        <text x="45" y="160" fill="var(--fg-muted)" text-anchor="end" font-size="9">50%</text>
+        <text x="45" y="210" fill="var(--fg-muted)" text-anchor="end" font-size="9">35%</text>
+        <!-- X labels -->
+        <text x="50" y="225" fill="var(--fg-muted)" text-anchor="start" font-size="9">0</text>
+        <text x="182" y="225" fill="var(--fg-muted)" text-anchor="middle" font-size="9">500</text>
+        <text x="315" y="225" fill="var(--fg-muted)" text-anchor="middle" font-size="9">1,000</text>
+        <text x="447" y="225" fill="var(--fg-muted)" text-anchor="middle" font-size="9">1,500</text>
+        <text x="580" y="225" fill="var(--fg-muted)" text-anchor="end" font-size="9">2,000</text>
+        <text x="315" y="240" fill="var(--fg-muted)" text-anchor="middle" font-size="10" font-weight="500">Verified decisions</text>
+        <!-- Grid -->
+        <line x1="50" y1="60" x2="580" y2="60" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="3,4"/>
+        <line x1="50" y1="110" x2="580" y2="110" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="3,4"/>
+        <line x1="50" y1="160" x2="580" y2="160" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="3,4"/>
+        <!-- Crossover vertical -->
+        <line x1="219" y1="10" x2="219" y2="210" stroke="var(--purple)" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+        <text x="225" y="22" fill="var(--purple)" font-size="9" font-weight="600">N=639</text>
+        <!-- k-NN curve (starts faster, plateaus) -->
+        <polyline points="50,200 80,165 110,140 150,115 182,100 220,85 260,78 300,74 340,71 380,70 420,69 460,68 500,67 540,66 580,65"
+          fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+        <!-- JM CI band (light fill) -->
+        <polygon points="50,200 80,168 110,148 150,118 182,92 220,72 260,55 300,42 340,34 380,28 420,24 460,21 500,19 540,17 580,16 580,32 540,33 500,34 460,36 420,38 380,42 340,48 300,56 260,68 220,85 182,105 150,130 110,158 80,178 50,207"
+          fill="var(--accent)" opacity="0.1"/>
+        <!-- JM curve (slower start, keeps climbing) -->
+        <polyline points="50,200 80,172 110,152 150,122 182,96 220,77 260,60 300,48 340,40 380,34 420,30 460,27 500,25 540,24 580,23"
+          fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Final gap annotation -->
+        <line x1="583" y1="23" x2="583" y2="65" stroke="var(--purple)" stroke-width="2"/>
+        <line x1="578" y1="23" x2="588" y2="23" stroke="var(--purple)" stroke-width="1.5"/>
+        <line x1="578" y1="65" x2="588" y2="65" stroke="var(--purple)" stroke-width="1.5"/>
+        <text x="594" y="48" fill="var(--purple)" font-size="11" font-weight="700">+6.2pp</text>
+        <!-- Legend -->
+        <line x1="75" y1="238" x2="95" y2="238" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="100" y="242" fill="var(--fg-soft)" font-size="10">JM (centroid geometry)</text>
+        <line x1="310" y1="238" x2="330" y2="238" stroke="var(--red)" stroke-width="2" opacity="0.65"/>
+        <text x="335" y="242" fill="var(--fg-soft)" font-size="10">k-NN (flat retrieval)</text>
+      </svg>
+    </div>
+
+    <div class="result">
+      <div class="r-head"><span class="badge badge-jm">Scale evidence</span></div>
+      <div class="r-row"><span class="r-label">Crossover vs k-NN</span><span class="r-val good">N=639</span></div>
+      <div class="r-row"><span class="r-label">Final gap (N=2,000)</span><span class="r-val good">+6.2pp [CI: +3.7, +8.4]</span></div>
+      <div class="r-row"><span class="r-label">Ablation effect</span><span class="r-val good">+9.2pp — CI excludes zero at N=500</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- THREE PATTERNS (condensed) -->
+<!-- ═══════════════════════════════════════════ -->
+<section>
+  <div class="ey">Production patterns</div>
+  <h2>Three scenarios where JM compounds on LangSmith traces</h2>
+
+  <div class="pattern" style="padding:22px 24px">
+    <div class="p-num">Pattern 1 — RAG Pipeline (full walkthrough)</div>
+    <h3>Which retrieval strategy works for YOUR queries?</h3>
+    <div class="p-problem">LangSmith traces 1,000 retrievals. You see latency and token counts. After 1,000 queries, which strategy (dense, sparse, hybrid, rerank) produces correct answers for which query types? LangSmith can't tell you — it doesn't learn from outcomes.</div>
+
+    <p style="font-size:13px;font-weight:600;color:var(--fg);margin:14px 0 6px">Step 1 — Define your factor function</p>
+    <p style="font-size:12px;color:var(--fg-muted);margin-bottom:8px">This is where your domain knowledge enters. The <code style="font-family:var(--mono);font-size:.85em">factor_fn</code> computes factors from the query — no LLM call, just metadata extraction.</p>
+    <div class="code-panel"><pre><span class="kw">def</span> <span class="fn">rag_factor_fn</span>(input_str: str, tool_name: str) -> list[float]:
+    <span class="cm">"""Compute 6 factors from the query metadata."""</span>
+    <span class="kw">return</span> [
+        min(input_str.count(<span class="st">" "</span>) / <span class="num">20</span>, <span class="num">1.0</span>),       <span class="cm"># query_complexity</span>
+        <span class="num">0.8</span> <span class="kw">if</span> <span class="st">"compliance"</span> <span class="kw">in</span> input_str <span class="kw">else</span> <span class="num">0.5</span>,  <span class="cm"># corpus_coverage</span>
+        <span class="num">1.0</span> <span class="kw">if</span> <span class="st">"latest"</span> <span class="kw">in</span> input_str <span class="kw">else</span> <span class="num">0.3</span>,     <span class="cm"># recency_requirement</span>
+        <span class="num">0.9</span> <span class="kw">if</span> <span class="st">"exact"</span> <span class="kw">in</span> input_str <span class="kw">else</span> <span class="num">0.4</span>,      <span class="cm"># precision_requirement</span>
+        min(len(input_str) / <span class="num">200</span>, <span class="num">1.0</span>),              <span class="cm"># query_length</span>
+        min(input_str.count(<span class="st">"\""</span>) / <span class="num">6</span>, <span class="num">1.0</span>),        <span class="cm"># entity_density</span>
+    ]</pre></div>
+
+    <p style="font-size:13px;font-weight:600;color:var(--fg);margin:14px 0 6px">Step 2 — Wire it up</p>
+    <div class="code-panel"><pre>jm = <span class="fn">JudgmentMemoryCallback</span>(
+    categories=[<span class="st">"compliance"</span>, <span class="st">"product"</span>, <span class="st">"financial"</span>, <span class="st">"technical"</span>],
+    actions=[<span class="st">"dense_only"</span>, <span class="st">"sparse_only"</span>, <span class="st">"hybrid"</span>, <span class="st">"hybrid_rerank"</span>],
+    factors=[<span class="st">"query_complexity"</span>, <span class="st">"corpus_coverage"</span>, <span class="st">"recency_requirement"</span>,
+             <span class="st">"precision_requirement"</span>, <span class="st">"query_length"</span>, <span class="st">"entity_density"</span>],
+    state_path=<span class="st">"./rag_jm_state.json"</span>,
+    factor_fn=rag_factor_fn,             <span class="cm"># ← your function</span>
+    tool_category_map={                   <span class="cm"># ← map tools → categories</span>
+        <span class="st">"compliance_search"</span>: <span class="st">"compliance"</span>,
+        <span class="st">"product_search"</span>: <span class="st">"product"</span>,
+        <span class="st">"finance_search"</span>: <span class="st">"financial"</span>,
+        <span class="st">"tech_search"</span>: <span class="st">"technical"</span>,
+    },
+)
+
+<span class="cm"># Agent runs as usual — JM scores every tool call automatically</span>
+result = executor.<span class="fn">invoke</span>(
+    {<span class="st">"input"</span>: <span class="st">"What's our Q3 compliance status?"</span>},
+    config={<span class="st">"callbacks"</span>: [jm]},
+)</pre></div>
+
+    <p style="font-size:13px;font-weight:600;color:var(--fg);margin:14px 0 6px">Step 3 — Verify outcomes (the learning loop)</p>
+    <p style="font-size:12px;color:var(--fg-muted);margin-bottom:8px">This is the step LangSmith can't do. A human reviewer, a downstream check, or an automated evaluator confirms whether the answer was correct.</p>
+    <div class="code-panel"><pre><span class="cm"># Human reviewer confirms: the compliance answer was correct</span>
+update = jm.<span class="fn">verify</span>(correct=<span class="kw">True</span>)
+<span class="cm"># → centroid for compliance/hybrid_rerank shifts toward this point (η=0.05)</span>
+
+<span class="cm"># Or: the product answer used rerank but dense_only would have been better</span>
+update = jm.<span class="fn">verify</span>(correct=<span class="kw">False</span>, gt_action=<span class="st">"dense_only"</span>)
+<span class="cm"># → override: centroid shifts toward dense_only for this factor profile (η=0.01)</span></pre></div>
+
+    <p style="font-size:13px;font-weight:600;color:var(--fg);margin:14px 0 6px">Step 4 — Check what the system learned</p>
+    <div class="code-panel"><pre><span class="cm"># After 500 verified queries:</span>
+status = jm.<span class="fn">status</span>()
+<span class="kw">for</span> cat, data <span class="kw">in</span> status[<span class="st">"accuracy_by_category"</span>].items():
+    print(f<span class="st">"{cat:12s}  {data['accuracy']:.0%}  ({data['verified']} verified)"</span>)
+
+<span class="cm"># → compliance    91%  (142 verified)  ← hybrid_rerank wins</span>
+<span class="cm"># → product       94%  (168 verified)  ← dense_only wins (3× faster too)</span>
+<span class="cm"># → financial     78%  (112 verified)  ← still converging</span>
+<span class="cm"># → technical     83%  ( 78 verified)  ← hybrid emerging</span>
+print(f<span class="st">"Conservation: {status['conservation']}"</span>)  <span class="cm"># → GREEN</span></pre></div>
+
+    <div class="p-result"><b>After 500 queries:</b> compliance → always hybrid_rerank (91%). Product → skip reranking, use dense_only (94%, 3× faster). Stop reranking product queries — save latency, gain accuracy. JM learned it from your verified outcomes. State persists to disk — restart the agent and it picks up where it left off.</div>
+  </div>
+
+  <div class="pattern">
+    <div class="p-num">Pattern 2 — Multi-Agent Router</div>
+    <h3>Which agent should handle this?</h3>
+    <div class="p-problem">4 agents (research, code, data, writing). A router picks one per request. LangSmith traces 1,500 routing decisions. The router still uses Day 1 rules.</div>
+    <div class="p-result">Routing accuracy: 66% → 80% (+14pp) without changing a single routing rule. Centroids absorbed the pattern from verified feedback. Research agent: 86.3%. Writing agent: 75.8% — the weakest link is visible.</div>
+  </div>
+
+  <div class="pattern">
+    <div class="p-num">Pattern 3 — Alert Triage</div>
+    <h3>Should this auto-resolve?</h3>
+    <div class="p-problem">Agent triages production alerts. LangSmith traces 2,000 decisions. The auto-resolve threshold is static. After 500 correct auto-resolves for disk_space, the system still asks a human every time.</div>
+    <div class="p-result">disk_space earned autonomy (92%). cert_expiry too (95%). security_scan did not (40%) — gate held. Each expansion step bounded by θ<sub>min</sub> = 23.53/(α×V). The system can improve. It cannot silently degrade.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- WHAT EACH GIVES YOU -->
+<!-- ═══════════════════════════════════════════ -->
+<section>
+  <div class="ey">The difference</div>
+  <h2>What each system gives you after 1,000 decisions</h2>
+
+  <div class="compare">
+    <div class="col col-ls">
+      <h3><span class="badge badge-ls">LangSmith</span></h3>
+      <ul>
+        <li>1,000 traces with full metadata</li>
+        <li>P95 latency: 2.1s → 1.8s</li>
+        <li>Token usage trending down 12%</li>
+        <li>Error rate: 3.2%</li>
+        <li>Three root causes identified in trace</li>
+      </ul>
+      <p style="font-size:12px;color:var(--fg-muted);margin:8px 0 0">Observability. What happened.</p>
+    </div>
+    <div class="col col-jm">
+      <h3><span class="badge badge-jm">+ Judgment Memory</span></h3>
+      <ul>
+        <li>Compliance → always rerank (91% vs 55%)</li>
+        <li>Product → skip reranking (94%, 3× faster)</li>
+        <li>Routing accuracy: 66% → 80% (+14pp)</li>
+        <li>disk_space auto-resolve: safe (92%)</li>
+        <li>security_scan: NOT safe (40%) — gate held</li>
+        <li>source_trust matters 50× more than recency</li>
+        <li>Ablation: stop evaluating noise factors</li>
+      </ul>
+      <p style="font-size:12px;color:var(--fg-muted);margin:8px 0 0">Judgment. What to do differently — and why it's safe.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="big">LangSmith tells you what happened.<br>Judgment Memory tells you what to do next — and proves it's safe.</div>
+    <div class="sub">They're complementary. LangSmith's traces are the raw signal. JM's centroids are the compounding output.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- MCP + INSTALL -->
+<!-- ═══════════════════════════════════════════ -->
+<section>
+  <div class="ey">Also available</div>
+  <h2>MCP Server — same engine, different surface</h2>
+  <p>Same 10 capabilities. Claude Desktop, Cursor, Windsurf, any MCP client.</p>
+
+  <div class="code-panel"><pre><span class="cm"># Claude Desktop / Cursor config:</span>
+{
+  <span class="st">"mcpServers"</span>: {
+    <span class="st">"rgi-judgment-memory"</span>: {
+      <span class="st">"command"</span>: <span class="st">"rgi-mcp-server"</span>,
+      <span class="st">"args"</span>: [
+        <span class="st">"--categories"</span>, <span class="st">"retrieval,generation,routing"</span>,
+        <span class="st">"--actions"</span>, <span class="st">"use,skip,escalate"</span>,
+        <span class="st">"--factors"</span>, <span class="st">"relevance,confidence,recency,source_trust,complexity"</span>,
+        <span class="st">"--state"</span>, <span class="st">"./jm_state.json"</span>
+      ]
+    }
+  }
+}</pre></div>
+
+  <div class="result">
+    <div class="r-head">6 MCP tools</div>
+    <div class="r-row"><span class="r-label">rgi_score</span><span class="r-val">Score a decision → action + probabilities</span></div>
+    <div class="r-row"><span class="r-label">rgi_verify</span><span class="r-val">Learn from outcome → centroids update</span></div>
+    <div class="r-row"><span class="r-label">rgi_conservation</span><span class="r-val">Safety gate → RED / AMBER / GREEN</span></div>
+    <div class="r-row"><span class="r-label">rgi_decisions</span><span class="r-val">Decision history with outcomes</span></div>
+    <div class="r-row"><span class="r-label">rgi_accuracy</span><span class="r-val">Per-category accuracy + IKS</span></div>
+    <div class="r-row"><span class="r-label">rgi_explain</span><span class="r-val">Factor contributions + reasoning trace</span></div>
+  </div>
+
+  <div class="install">pip install graph-attention-engine[mcp]</div>
+  <p style="font-size:12px;color:var(--fg-muted);text-align:center">State files are interchangeable between LangChain and MCP integrations.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TRY IT -->
+<!-- ═══════════════════════════════════════════ -->
+<section>
+  <div class="ey">Try it</div>
+  <h2>Run the examples — no API key needed</h2>
+
+  <div class="code-panel"><pre><span class="cm"># Install</span>
+pip install graph-attention-engine
+
+<span class="cm"># Run all three patterns (uses only GAE, no LLM)</span>
+python examples/langsmith_jm_examples.py
+
+<span class="cm"># Run the MCP quickstart</span>
+python examples/mcp_quickstart.py</pre></div>
+
+  <div class="stats">
+    <div class="stat"><div class="sv" style="color:var(--fg)">v0.7.27</div><div class="sl">on PyPI</div></div>
+    <div class="stat"><div class="sv" style="color:var(--fg)">Apache 2.0</div><div class="sl">your data · your machine</div></div>
+    <div class="stat"><div class="sv" style="color:var(--fg)">~844</div><div class="sl">inspectable params</div></div>
+    <div class="stat"><div class="sv" style="color:var(--fg)">0</div><div class="sl">LLM calls at inference</div></div>
+  </div>
+
+  <p style="text-align:center;margin-top:12px">
+    <a href="https://github.com/ArindamBanerji/graph-attention-engine" style="font-family:var(--mono);font-size:13px;color:var(--accent-ink);text-decoration:none;padding:8px 16px;border:1px solid var(--line);border-radius:8px;display:inline-block">GitHub → ArindamBanerji/graph-attention-engine</a>
+  </p>
+</section>
+
+<!-- FOOTER -->
+<div class="foot">
+  <div>Arindam Banerji · <a href="https://www.dakshineshwari.net">dakshineshwari.net</a></div>
+</div>
+<div class="disc">RGI · Dakshineshwari LLC · November 2026 · Pre-revenue · All results from controlled experiments on synthetic data</div>

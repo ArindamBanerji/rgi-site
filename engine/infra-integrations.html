@@ -1,0 +1,637 @@
+<title>RGI Infrastructure</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAFAF7; --fg: #1A1F26; --fg-dim: #6B7580;
+  --surface: #FFFFFF; --border: #E4E0D6;
+  --accent: #0C8367; --accent-bg: #0C836710; --accent-border: #0C836725;
+  --k8s: #326CE5; --k8s-bg: #326CE510;
+  --airflow: #017CEE; --airflow-bg: #017CEE10;
+  --code-bg: #F3F1EB; --code-border: #E4E0D6;
+  --tag-bg: #F0EDE6; --red: #B91C1C; --yellow: #9A6B16; --green: #0A6B54;
+  --chart-gray: #6B7580; --chart-line1: #2a78d6; --chart-line2: #eb6834; --chart-line3: #1baf7a;
+  --heading: "Archivo", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14161A; --fg: #E8E6E1; --fg-dim: #8B8F96;
+    --surface: #1C1E24; --border: #2E3038;
+    --accent: #2DD4A8; --accent-bg: #2DD4A812; --accent-border: #2DD4A825;
+    --k8s: #6FA2F7; --k8s-bg: #6FA2F712;
+    --airflow: #5EAEF7; --airflow-bg: #5EAEF712;
+    --code-bg: #1A1C22; --code-border: #2E3038;
+    --tag-bg: #252730; --red: #F87171; --yellow: #F5C842; --green: #2DD4A8;
+    --chart-gray: #8B8F96; --chart-line1: #3987e5; --chart-line2: #d95926; --chart-line3: #199e70;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14161A; --fg: #E8E6E1; --fg-dim: #8B8F96;
+  --surface: #1C1E24; --border: #2E3038;
+  --accent: #2DD4A8; --accent-bg: #2DD4A812; --accent-border: #2DD4A825;
+  --k8s: #6FA2F7; --k8s-bg: #6FA2F712;
+  --airflow: #5EAEF7; --airflow-bg: #5EAEF712;
+  --code-bg: #1A1C22; --code-border: #2E3038;
+  --tag-bg: #252730; --red: #F87171; --yellow: #F5C842; --green: #2DD4A8;
+  --chart-gray: #8B8F96; --chart-line1: #3987e5; --chart-line2: #d95926; --chart-line3: #199e70;
+  color-scheme: dark;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 48px 64px; }
+.hero { margin-bottom: 40px; }
+.hero-eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+h1 { font-family: var(--heading); font-weight: 800; font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; margin-bottom: 12px; }
+.hero-sub { font-size: 17px; color: var(--fg-dim); max-width: 620px; line-height: 1.5; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tag { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 6px; }
+.tag-k8s { background: var(--k8s-bg); color: var(--k8s); border: 1px solid color-mix(in srgb, var(--k8s) 25%, transparent); }
+.tag-airflow { background: var(--airflow-bg); color: var(--airflow); border: 1px solid color-mix(in srgb, var(--airflow) 25%, transparent); }
+.tag-rgi { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+section { margin-bottom: 44px; }
+h2 { font-family: var(--heading); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; margin-bottom: 6px; text-wrap: balance; }
+.section-sub { font-size: 14px; color: var(--fg-dim); margin-bottom: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 16px; }
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.card-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+.card-icon-k8s { background: var(--k8s-bg); color: var(--k8s); }
+.card-icon-airflow { background: var(--airflow-bg); color: var(--airflow); }
+.card-icon-rgi { background: var(--accent-bg); color: var(--accent); }
+.card-title { font-family: var(--heading); font-weight: 700; font-size: 16px; }
+.card ul { margin: 0; padding-left: 20px; font-size: 14px; color: var(--fg-dim); line-height: 1.6; }
+.card li { margin-bottom: 4px; }
+.card li strong { color: var(--fg); font-weight: 600; }
+.code-block { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 8px; padding: 16px 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; overflow-x: auto; white-space: pre; }
+.code-block .kw { color: #1A56DB; font-weight: 600; } .code-block .fn { color: var(--accent); font-weight: 600; }
+.code-block .st { color: #9A6B16; } .code-block .cm { color: var(--fg-dim); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .code-block .kw { color: #6FA2F7; } :root:not([data-theme="light"]) .code-block .st { color: #D4A843; } }
+:root[data-theme="dark"] .code-block .kw { color: #6FA2F7; } :root[data-theme="dark"] .code-block .st { color: #D4A843; }
+.pattern-label { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-dim); background: var(--tag-bg); padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 10px; }
+.map-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.map-table th { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-dim); text-align: left; padding: 8px 12px; border-bottom: 2px solid var(--border); }
+.map-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.map-table tr:last-child td { border-bottom: none; }
+.shipped { color: var(--accent); font-weight: 600; }
+.chart-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; }
+.chart-title { font-family: var(--heading); font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.chart-sub { font-family: var(--mono); font-size: 12px; color: var(--fg-dim); margin-bottom: 14px; }
+.chart-wrap svg { display: block; width: 100%; height: auto; }
+.explainer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+.explainer-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+.explainer-num { font-family: var(--heading); font-weight: 800; font-size: 28px; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+.explainer-label { font-family: var(--heading); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.explainer-desc { font-size: 13px; color: var(--fg-dim); line-height: 1.5; }
+.conservation-flow { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; margin: 16px 0 8px; }
+.cf-node { font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 8px 16px; border-radius: 8px; text-align: center; line-height: 1.3; }
+.cf-arrow { font-size: 18px; color: var(--fg-dim); padding: 0 6px; }
+.cf-red { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); border: 1.5px solid color-mix(in srgb, var(--red) 30%, transparent); }
+.cf-yellow { background: color-mix(in srgb, var(--yellow) 12%, transparent); color: var(--yellow); border: 1.5px solid color-mix(in srgb, var(--yellow) 30%, transparent); }
+.cf-green { background: color-mix(in srgb, var(--green) 12%, transparent); color: var(--green); border: 1.5px solid color-mix(in srgb, var(--green) 30%, transparent); }
+.callout { background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; }
+.callout-title { font-family: var(--heading); font-weight: 700; font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.callout-body { font-size: 14px; color: var(--fg-dim); line-height: 1.55; }
+.callout-body strong { color: var(--fg); }
+.footer { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 44px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.footer-brand { font-family: var(--heading); font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.footer-links { font-size: 13px; color: var(--fg-dim); display: flex; gap: 16px; }
+.footer-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.pip-badge { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 600; background: var(--accent-bg); padding: 5px 12px; border-radius: 6px; border: 1px solid var(--accent-border); }
+.perf-line { font-family: var(--mono); font-size: 13px; color: var(--fg-dim); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 18px; margin-bottom: 16px; text-align: center; }
+.perf-line strong { color: var(--accent); font-weight: 700; }
+.surface3-label { font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--airflow); background: var(--airflow-bg); padding: 2px 6px; border-radius: 3px; margin-left: 4px; vertical-align: middle; }
+@media (max-width: 600px) {
+  .explainer { grid-template-columns: 1fr; }
+  .wrap { padding-block: 32px 48px; } .card { padding: 18px; }
+  .code-block { font-size: 11.5px; padding: 12px 14px; }
+  .footer { flex-direction: column; align-items: flex-start; }
+  .conservation-flow { gap: 4px; }
+  .scenario-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">RGI · Infrastructure</div>
+    <h1>Kubernetes + Airflow for Decision-Quality Infrastructure</h1>
+    <div class="hero-sub">Argo Rollouts and Flagger promote on any Prometheus metric — but you need a metric that measures whether the new version <em>decides better</em>. Airflow retries per-task — but the retry policy doesn't learn from outcomes. RGI supplies both.</div>
+    <div class="hero-tags">
+      <span class="tag tag-k8s">Kubernetes</span>
+      <span class="tag tag-airflow">Airflow</span>
+      <span class="tag tag-rgi">GAE v0.8.0</span>
+      <span class="tag tag-rgi">Zero LLM · CPU only</span>
+    </div>
+  </div>
+
+  <!-- What is RGI — 3 concepts -->
+  <div class="explainer">
+    <div class="explainer-item">
+      <div class="explainer-num">1</div>
+      <div class="explainer-label">Score + Verify</div>
+      <div class="explainer-desc">Every agent/pipeline decision scored by learned centroid geometry. After the outcome is known, verify — centroids update. No LLM. Sub-millisecond. CPU only.</div>
+    </div>
+    <div class="explainer-item">
+      <div class="explainer-num">2</div>
+      <div class="explainer-label">Conservation Law</div>
+      <div class="explainer-desc">Learning is bounded: <strong>α·q·V ≥ θ_min</strong> (accuracy α × decision count q × category volume V ≥ deployment-specific floor). Cannot over-learn from thin evidence.</div>
+    </div>
+    <div class="explainer-item">
+      <div class="explainer-num">3</div>
+      <div class="explainer-label">Three Surfaces</div>
+      <div class="explainer-desc"><strong>Decision</strong> — the scorer improves. <strong>System</strong> — AgentEvolver promotes better variants (K8s). <strong>Target</strong> — the pipeline rewires itself from learned outcomes (Airflow).</div>
+    </div>
+  </div>
+
+  <!-- FIX #1: Conservation gate moved up — directly after explainer (it IS concept #2) -->
+  <div class="card" style="margin-bottom:24px">
+    <div class="card-header"><div class="card-icon card-icon-rgi">&#x2696;</div><div class="card-title">Conservation gate — on every code path below</div></div>
+    <div class="conservation-flow">
+      <div class="cf-node cf-red">RED<br><span style="font-size:10px;font-weight:400">too thin — blocked</span></div>
+      <div class="cf-arrow">→</div>
+      <div class="cf-node cf-yellow">YELLOW<br><span style="font-size:10px;font-weight:400">accumulating</span></div>
+      <div class="cf-arrow">→</div>
+      <div class="cf-node cf-green">GREEN<br><span style="font-size:10px;font-weight:400">safe to change</span></div>
+    </div>
+    <div style="font-size:13px;color:var(--fg-dim);margin-top:10px;text-align:center">Canary has 87 verified decisions. θ_min for this deployment = 150. Status: YELLOW. 63 more before promotion. No shortcut.</div>
+  </div>
+
+  <!-- FIX #5: Verification source promoted to its own callout -->
+  <div class="callout">
+    <div class="callout-title">How verification works</div>
+    <div class="callout-body">Ground truth comes from <strong>downstream outcome observation</strong> — did the approved data cause issues? Did the flagged item turn out correct? Typical lag: <strong>1–24h</strong> depending on pipeline. At 10% canary traffic, ~200 verified decisions ≈ 2–5 days.</div>
+  </div>
+
+  <!-- Shipped table -->
+  <section>
+    <h2>What's shipped</h2>
+    <div class="section-sub">GAE v0.8.0 · pip install graph-attention-engine · Apache 2.0 · 1,376 tests</div>
+    <div class="card" style="overflow-x:auto">
+      <table class="map-table">
+        <tr><th>Layer</th><th>Integration</th><th>Status</th></tr>
+        <tr><td>Scoring engine</td><td>GAE v0.8.0 (<code>pip install</code>)</td><td class="shipped">Shipped</td></tr>
+        <tr><td>Agent framework</td><td>LangChain callback</td><td class="shipped">Shipped</td></tr>
+        <tr><td>IDE / copilot</td><td>MCP server (6 tools)</td><td class="shipped">Shipped</td></tr>
+        <tr><td>Persistence</td><td>Redis / PostgreSQL StateBackend (per-category CAS)</td><td class="shipped">Shipped</td></tr>
+        <tr><td>Observability</td><td>Prometheus exporter (<code>RGIMetrics</code> — 6 metrics)</td><td class="shipped">Shipped</td></tr>
+        <tr><td>Comparison</td><td>AgentEvolver (ALL / WEIGHTED / ANY modes)</td><td class="shipped">Shipped</td></tr>
+        <tr><td>Pipeline</td><td>Airflow operators (<code>RGIScoreOperator</code> + <code>RGIVerifyOperator</code>)</td><td class="shipped">Shipped</td></tr>
+        <tr><td>Orchestration</td><td>K8s canary + AgentEvolver + Argo AnalysisTemplate</td><td style="font-weight:600">Pattern</td></tr>
+        <tr><td>Evolution</td><td>Surface 3 — pipeline rewires from learned geometry</td><td style="font-weight:600">Pattern</td></tr>
+        <tr><td>Deployment</td><td>AgentVariant CRD + operator</td><td style="font-weight:600">Roadmap</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Perf — one line, not a section -->
+  <div class="perf-line">
+    score() <strong>&lt;1ms p50</strong> · <strong>&lt;3ms p99</strong> · CPU only · ~50MB/pod · 0 API egress · deterministic &nbsp;·&nbsp; <span style="font-size:11px">benchmarked on single-core, ~844 parameter geometry</span>
+  </div>
+
+  <!-- FIX #2: Charts section title renamed to something concrete -->
+  <section>
+    <h2>Accuracy trajectories</h2>
+    <div class="section-sub">Simulated scorer learning curves and comparison verdicts</div>
+
+    <!-- Chart 1: Compounding accuracy — 3 lines for 3 categories -->
+    <div class="chart-wrap">
+      <div class="chart-title">Accuracy compounds with verified decisions</div>
+      <div class="chart-sub">Simulated · 3 categories · conservation-bounded · penalty_ratio 10:1 · verification lag ~4h</div>
+      <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+        <line x1="60" y1="30" x2="60" y2="240" stroke="var(--border)" stroke-width="1"/>
+        <line x1="60" y1="240" x2="680" y2="240" stroke="var(--border)" stroke-width="1"/>
+        <line x1="60" y1="198" x2="680" y2="198" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 3"/>
+        <line x1="60" y1="156" x2="680" y2="156" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 3"/>
+        <line x1="60" y1="114" x2="680" y2="114" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 3"/>
+        <line x1="60" y1="72" x2="680" y2="72" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 3"/>
+        <line x1="60" y1="30" x2="680" y2="30" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 3"/>
+        <!-- Y-axis -->
+        <text x="52" y="244" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">50%</text>
+        <text x="52" y="202" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">60%</text>
+        <text x="52" y="160" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">70%</text>
+        <text x="52" y="118" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">80%</text>
+        <text x="52" y="76" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">90%</text>
+        <text x="52" y="34" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">100%</text>
+        <!-- X-axis -->
+        <text x="60" y="258" text-anchor="middle" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">0</text>
+        <text x="215" y="258" text-anchor="middle" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">500</text>
+        <text x="370" y="258" text-anchor="middle" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">1,000</text>
+        <text x="525" y="258" text-anchor="middle" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">1,500</text>
+        <text x="680" y="258" text-anchor="middle" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">2,000</text>
+        <text x="370" y="275" text-anchor="middle" font-size="11" fill="var(--fg-dim)">verified decisions</text>
+        <!-- Conservation threshold marker at ~150 decisions -->
+        <line x1="106" y1="30" x2="106" y2="240" stroke="var(--fg-dim)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="110" y="26" font-size="9" fill="var(--fg-dim)" font-family="var(--mono)">θ_min (GREEN)</text>
+        <!-- Ingestion (blue) — 56% → 84% -->
+        <polyline points="60,223 75,220 90,218 106,212 122,208 140,200 160,194 180,186 200,180 220,174 240,170 260,164 280,158 300,154 320,148 340,146 360,140 380,136 400,130 420,128 440,124 460,120 480,116 500,114 520,110 540,108 560,104 580,102 600,100 620,98 640,96 660,94 680,92" fill="none" stroke="var(--chart-line1)" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Validation (orange) — 52% → 78% -->
+        <polyline points="60,232 75,230 90,226 106,222 122,218 140,212 160,206 180,200 200,194 220,188 240,184 260,178 280,174 300,170 320,166 340,162 360,158 380,154 400,150 420,148 440,144 460,142 480,138 500,136 520,134 540,132 560,130 580,128 600,126 620,124 640,122 660,120 680,118" fill="none" stroke="var(--chart-line2)" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Routing (green) — 54% → 81% -->
+        <polyline points="60,228 75,226 90,222 106,218 122,214 140,208 160,202 180,196 200,190 220,184 240,178 260,174 280,168 300,164 320,160 340,156 360,152 380,148 400,144 420,140 440,138 460,134 480,132 500,128 520,126 540,122 560,120 580,118 600,116 620,114 640,112 660,110 680,108" fill="none" stroke="var(--chart-line3)" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Direct labels -->
+        <text x="618" y="86" font-size="11" font-weight="600" fill="var(--chart-line1)" font-family="var(--body)">ingestion 84%</text>
+        <text x="618" y="103" font-size="11" font-weight="600" fill="var(--chart-line3)" font-family="var(--body)">routing 81%</text>
+        <text x="618" y="134" font-size="11" font-weight="600" fill="var(--chart-line2)" font-family="var(--body)">validation 78%</text>
+      </svg>
+    </div>
+
+    <!-- Chart 2: AgentEvolver comparison — base vs canary -->
+    <div class="chart-wrap">
+      <div class="chart-title">AgentEvolver verdict: base vs canary</div>
+      <div class="chart-sub">Simulated · ALL_CATEGORIES mode · 200 min decisions · conservation GREEN · no significance test (see note)</div>
+      <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+        <line x1="120" y1="170" x2="680" y2="170" stroke="var(--border)" stroke-width="1"/>
+        <line x1="120" y1="30" x2="680" y2="30" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 3"/>
+        <line x1="120" y1="65" x2="680" y2="65" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 3"/>
+        <line x1="120" y1="100" x2="680" y2="100" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 3"/>
+        <line x1="120" y1="135" x2="680" y2="135" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="4 3"/>
+        <text x="112" y="174" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">0%</text>
+        <text x="112" y="139" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">25%</text>
+        <text x="112" y="104" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">50%</text>
+        <text x="112" y="69" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">75%</text>
+        <text x="112" y="34" text-anchor="end" font-size="10" fill="var(--fg-dim)" font-family="var(--mono)">100%</text>
+        <!-- Ingestion: base 75%, canary 82% -->
+        <rect x="160" y="65" width="50" height="105" rx="3" fill="var(--chart-gray)" opacity="0.25"/>
+        <rect x="218" y="55.6" width="50" height="114.4" rx="3" fill="var(--accent)" opacity="0.7"/>
+        <text x="185" y="58" text-anchor="middle" font-size="10" fill="var(--fg-dim)" font-weight="600" font-family="var(--mono)">75%</text>
+        <text x="243" y="49" text-anchor="middle" font-size="10" fill="var(--accent)" font-weight="700" font-family="var(--mono)">82%</text>
+        <text x="214" y="190" text-anchor="middle" font-size="11" fill="var(--fg)" font-weight="600">ingestion</text>
+        <!-- Validation: base 70%, canary 78% -->
+        <rect x="340" y="72" width="50" height="98" rx="3" fill="var(--chart-gray)" opacity="0.25"/>
+        <rect x="398" y="60.8" width="50" height="109.2" rx="3" fill="var(--accent)" opacity="0.7"/>
+        <text x="365" y="65" text-anchor="middle" font-size="10" fill="var(--fg-dim)" font-weight="600" font-family="var(--mono)">70%</text>
+        <text x="423" y="54" text-anchor="middle" font-size="10" fill="var(--accent)" font-weight="700" font-family="var(--mono)">78%</text>
+        <text x="394" y="190" text-anchor="middle" font-size="11" fill="var(--fg)" font-weight="600">validation</text>
+        <!-- Routing: base 80%, canary 85% -->
+        <rect x="520" y="58" width="50" height="112" rx="3" fill="var(--chart-gray)" opacity="0.25"/>
+        <rect x="578" y="51" width="50" height="119" rx="3" fill="var(--accent)" opacity="0.7"/>
+        <text x="545" y="51" text-anchor="middle" font-size="10" fill="var(--fg-dim)" font-weight="600" font-family="var(--mono)">80%</text>
+        <text x="603" y="44" text-anchor="middle" font-size="10" fill="var(--accent)" font-weight="700" font-family="var(--mono)">85%</text>
+        <text x="574" y="190" text-anchor="middle" font-size="11" fill="var(--fg)" font-weight="600">routing</text>
+        <!-- Legend -->
+        <rect x="160" y="10" width="10" height="10" rx="2" fill="var(--chart-gray)" opacity="0.25"/>
+        <text x="176" y="19" font-size="10" fill="var(--fg-dim)">base</text>
+        <rect x="220" y="10" width="10" height="10" rx="2" fill="var(--accent)" opacity="0.7"/>
+        <text x="236" y="19" font-size="10" fill="var(--accent)" font-weight="600">canary</text>
+        <rect x="580" y="6" width="90" height="20" rx="10" fill="var(--accent-bg)"/>
+        <text x="625" y="20" text-anchor="middle" font-size="11" fill="var(--accent)" font-weight="700">→ promoted</text>
+      </svg>
+      <div style="font-size:12px;color:var(--fg-dim);margin-top:8px"><strong>Note:</strong> GAE's AgentEvolver uses conservation gate + point accuracy comparison. The SDK's <code>PromotionGate</code> adds paired-bootstrap significance testing (p&lt;0.05, Δ&gt;3pp). Production deployments should use both.</div>
+    </div>
+  </section>
+
+  <!-- Before/after scenarios — make the table land -->
+  <div class="scenario-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px">
+    <div class="card" style="margin-bottom:0;border-left:3px solid var(--k8s)">
+      <div style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--k8s);margin-bottom:10px">Kubernetes · the promotion problem</div>
+      <div style="font-size:13px;color:var(--fg-dim);line-height:1.6">
+        <div style="margin-bottom:10px"><strong style="color:var(--fg)">Without RGI:</strong> Your canary has lower latency and fewer 5xx errors. Argo promotes it. But it's routing 40% of fraud cases to the wrong action — and your Prometheus metrics can't see that because they measure <em>infrastructure health</em>, not <em>decision quality</em>.</div>
+        <div><strong style="color:var(--accent)">With RGI:</strong> That canary stays in YELLOW until <code>rgi_accuracy{category="fraud"}</code> clears your threshold AND conservation says GREEN. It proves it decides better — not just runs faster.</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:0;border-left:3px solid var(--airflow)">
+      <div style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--airflow);margin-bottom:10px">Airflow · the retry problem</div>
+      <div style="font-size:13px;color:var(--fg-dim);line-height:1.6">
+        <div style="margin-bottom:10px"><strong style="color:var(--fg)">Without RGI:</strong> Ingestion task fails → retry 3× → alert. Same policy for every source, every failure type. Schema mismatches burn retries just like transient timeouts.</div>
+        <div><strong style="color:var(--accent)">With RGI:</strong> Task fails → <code>RGIScoreOperator</code> scores the decision → outcome verified 4h later → centroids learn this source's schema mismatches aren't transient. Next time: escalate immediately, zero wasted retries.</div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>With and without RGI</h2>
+    <div class="section-sub">What changes when RGI supplies decision-quality metrics and operators</div>
+
+    <div class="card" style="overflow-x:auto">
+      <table class="map-table" style="font-size:13px">
+        <tr>
+          <th style="width:22%">Capability</th>
+          <th style="width:10%">Infra</th>
+          <th style="width:32%">Without RGI</th>
+          <th style="width:36%">With RGI</th>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Canary promotion metric</td>
+          <td><span style="color:var(--k8s);font-weight:600">K8s</span></td>
+          <td>Error rate, latency, CPU (Argo/Flagger)</td>
+          <td><strong>Per-category decision accuracy</strong> via <code>rgi_accuracy</code> Prometheus metric</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Promotion gate</td>
+          <td><span style="color:var(--k8s);font-weight:600">K8s</span></td>
+          <td>Threshold on health metrics</td>
+          <td><strong>Conservation-bounded</strong> — requires GREEN + min_decisions</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Fleet improvement</td>
+          <td><span style="color:var(--k8s);font-weight:600">K8s</span></td>
+          <td>Centralized retrain → redeploy</td>
+          <td><strong>AgentEvolver</strong> compares scorer instances, promotes best geometry</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Rollback</td>
+          <td><span style="color:var(--k8s);font-weight:600">K8s</span></td>
+          <td>Reverts image + config — all state lost</td>
+          <td>Reverts variant — <strong>learned geometry persists</strong> in StateBackend</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Autoscaling signal</td>
+          <td><span style="color:var(--k8s);font-weight:600">K8s</span></td>
+          <td>CPU / memory (HPA/KEDA)</td>
+          <td><strong><code>rgi_accuracy</code> + <code>rgi_conservation_status</code></strong> as custom KEDA metrics</td>
+        </tr>
+        <tr style="border-top:2px solid var(--border)">
+          <td style="font-weight:600">Score + verify</td>
+          <td><span style="color:var(--airflow);font-weight:600">Airflow</span></td>
+          <td>No decision-quality feedback loop</td>
+          <td><strong>RGIScoreOperator + RGIVerifyOperator</strong> — shipped operators, per-execution scorer</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Retry strategy <span class="surface3-label">Surface 3</span></td>
+          <td><span style="color:var(--airflow);font-weight:600">Airflow</span></td>
+          <td>Per-task <code>retries=N</code>, static</td>
+          <td><strong>Learned per task/source</strong> — transient → retry, schema mismatch → escalate</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Data quality thresholds <span class="surface3-label">Surface 3</span></td>
+          <td><span style="color:var(--airflow);font-weight:600">Airflow</span></td>
+          <td>Hardcoded (GE / dbt), same per source</td>
+          <td><strong>Learned from downstream outcomes</strong> — different thresholds per source</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Scheduling <span class="surface3-label">Surface 3</span></td>
+          <td><span style="color:var(--airflow);font-weight:600">Airflow</span></td>
+          <td>Cron / Datasets trigger</td>
+          <td><strong>Adapts to actual data readiness patterns</strong> per source</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Root cause</td>
+          <td><span style="color:var(--airflow);font-weight:600">Airflow</span></td>
+          <td>Per-DAG diagnosis</td>
+          <td><strong>Cross-DAG computation</strong> via cross-graph attention</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600">Auto-approve expansion <span class="surface3-label">Surface 3</span></td>
+          <td><span style="color:var(--airflow);font-weight:600">Airflow</span></td>
+          <td>Human-set threshold, never changes</td>
+          <td><strong>Earned</strong> — only after conservation GREEN + sufficient verified outcomes</td>
+        </tr>
+      </table>
+    </div>
+    <div style="font-size:12px;color:var(--fg-dim);margin-top:6px;text-align:center"><span class="surface3-label">Surface 3</span> rows use shipped scorer APIs (<code>accuracy()</code>, <code>conservation_status</code>) in an evolution DAG pattern — see Pattern 3 below.</div>
+  </section>
+
+  <!-- Domain Scenarios -->
+  <section>
+    <h2>Domain scenarios</h2>
+    <div class="section-sub">Same substrate, different learned geometries — all results modeled from simulated copilot outcomes, not production deployments</div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon card-icon-rgi">$</div><div class="card-title">Fintech — 50 payment processors</div></div>
+      <ul>
+        <li><strong>K8s:</strong> <code>rgi_accuracy{category="fraud"}</code> in Argo AnalysisTemplate — promotes on fraud-detection accuracy, not error rate</li>
+        <li><strong>Airflow:</strong> Learned retry per processor (Stripe: retry 429, legacy: escalate any error)</li>
+        <li><strong>Modeled result:</strong> Auto-approve rate 40% → 65% over 6 months</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon card-icon-rgi">&#x1F6D2;</div><div class="card-title">E-commerce — recommendation service</div></div>
+      <ul>
+        <li><strong>K8s:</strong> AgentEvolver compares 10 pods' learned geometries; promotes best per category to fleet</li>
+        <li><strong>Airflow:</strong> Catalog ingestion learns images always late Mondays; adjusts schedule</li>
+        <li><strong>Modeled result:</strong> Click-through +12% from category-aware fleet promotion</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon card-icon-rgi">&#x2695;</div><div class="card-title">Healthcare — EHR + labs + claims ETL</div></div>
+      <ul>
+        <li><strong>K8s:</strong> Rollback on claims pod preserves lab pod's learned geometry in StateBackend</li>
+        <li><strong>Airflow:</strong> Lab freshness dominant for clinical; claims schema_match for billing — independent learning</li>
+        <li><strong>Modeled result:</strong> Clinical 78% → 91%, billing 85% → 94% (1,200 verified outcomes)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pattern 1: Argo + AgentEvolver -->
+  <section>
+    <h2>Pattern 1: Argo Rollouts + RGI</h2>
+    <div class="section-sub">The migration path — add RGI metrics to your existing Argo AnalysisTemplate</div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon card-icon-k8s">K</div><div class="card-title">AnalysisTemplate using RGI Prometheus metrics</div></div>
+      <ul style="margin-bottom:14px">
+        <li>RGI supplies <code>rgi_accuracy</code> and <code>rgi_conservation_status</code> as Prometheus gauges</li>
+        <li>Argo Rollouts queries them via its existing AnalysisTemplate mechanism</li>
+        <li>No changes to your Rollout spec — add one AnalysisTemplate</li>
+      </ul>
+      <span class="pattern-label">Integration pattern — uses shipped Prometheus metrics</span>
+      <div class="code-block"><span class="cm"># Argo AnalysisTemplate — queries RGI's shipped Prometheus metrics</span>
+<span class="kw">apiVersion:</span> argoproj.io/v1alpha1
+<span class="kw">kind:</span> AnalysisTemplate
+<span class="kw">metadata:</span>
+  <span class="kw">name:</span> <span class="st">rgi-decision-quality</span>
+<span class="kw">spec:</span>
+  <span class="kw">metrics:</span>
+  - <span class="kw">name:</span> <span class="st">accuracy-gate</span>
+    <span class="kw">provider:</span>
+      <span class="kw">prometheus:</span>
+        <span class="kw">address:</span> <span class="st">http://prometheus:9090</span>
+        <span class="kw">query:</span> |
+          <span class="st">min(rgi_accuracy{scorer_id="{{args.scorer-id}}"}) >= 0.75</span>
+    <span class="kw">successCondition:</span> <span class="st">"result[0] == 1"</span>
+  - <span class="kw">name:</span> <span class="st">conservation-gate</span>
+    <span class="kw">provider:</span>
+      <span class="kw">prometheus:</span>
+        <span class="kw">address:</span> <span class="st">http://prometheus:9090</span>
+        <span class="kw">query:</span> |
+          <span class="st">min(rgi_conservation_status{scorer_id="{{args.scorer-id}}"}) == 2</span>
+    <span class="kw">successCondition:</span> <span class="st">"result[0] == 1"</span>  <span class="cm"># 2 = GREEN</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon card-icon-rgi">&#x2713;</div><div class="card-title">AgentEvolver — scorer-level comparison</div></div>
+      <ul style="margin-bottom:14px">
+        <li>Compares base vs canary scorer accuracy per category</li>
+        <li>Three modes: ALL_CATEGORIES / WEIGHTED_AVERAGE / ANY_IMPROVEMENT</li>
+        <li>Returns verdict only — caller handles K8s action</li>
+      </ul>
+      <span class="pattern-label">Uses shipped AgentEvolver API (v0.8.0)</span>
+      <div class="code-block"><span class="kw">from</span> gae <span class="kw">import</span> <span class="fn">build_profile_scorer</span>, <span class="fn">AgentEvolver</span>, <span class="fn">ComparisonMode</span>
+<span class="kw">from</span> gae.state <span class="kw">import</span> <span class="fn">RedisStateBackend</span>
+
+backend = <span class="fn">RedisStateBackend</span>(url=<span class="st">"redis://redis:6379"</span>)
+cats = [<span class="st">"ingestion"</span>, <span class="st">"validation"</span>, <span class="st">"routing"</span>]
+acts = [<span class="st">"approve"</span>, <span class="st">"flag"</span>, <span class="st">"retry"</span>]
+facs = [<span class="st">"freshness"</span>, <span class="st">"schema_match"</span>, <span class="st">"null_rate"</span>]
+
+base = <span class="fn">build_profile_scorer</span>(categories=cats, actions=acts,
+    factors=facs, backend=backend, scorer_id=<span class="st">"base"</span>)
+canary = <span class="fn">build_profile_scorer</span>(categories=cats, actions=acts,
+    factors=facs, backend=backend, scorer_id=<span class="st">"canary"</span>)
+
+result = <span class="fn">AgentEvolver</span>(base, canary,
+    min_decisions=<span class="st">200</span>,
+    comparison_mode=ComparisonMode.<span class="st">ALL_CATEGORIES</span>).<span class="fn">evaluate</span>()
+<span class="cm"># result.verdict: "promoted" | "rolled_back" | "waiting" | "timeout"</span>
+<span class="cm"># result.delta: {"ingestion": +0.07, "validation": +0.08, ...}</span></div>
+    </div>
+  </section>
+
+  <!-- Pattern 2: Airflow operators -->
+  <section>
+    <h2>Pattern 2: Airflow operators</h2>
+    <div class="section-sub">Score pipeline decisions, verify downstream outcomes — shipped in v0.8.0</div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon card-icon-airflow">A</div><div class="card-title">RGIScoreOperator + RGIVerifyOperator</div></div>
+      <ul style="margin-bottom:14px">
+        <li><code>pip install graph-attention-engine[airflow]</code></li>
+        <li>Per-execution scorer from StateBackend — no module-global state</li>
+        <li>XCom-compatible output: action, decision_id, conservation_status</li>
+        <li>Verify replays scored vector into <code>update()</code> — centroids adapt via CAS</li>
+      </ul>
+      <span class="pattern-label">Shipped operators (v0.8.0)</span>
+      <div class="code-block"><span class="kw">from</span> gae.integrations.airflow <span class="kw">import</span> <span class="fn">RGIScoreOperator</span>, <span class="fn">RGIVerifyOperator</span>
+<span class="kw">from</span> gae.state <span class="kw">import</span> <span class="fn">RedisStateBackend</span>
+
+SCORER_CONFIG = <span class="kw">dict</span>(
+    categories=[<span class="st">"ingestion"</span>, <span class="st">"transformation"</span>, <span class="st">"validation"</span>],
+    actions=[<span class="st">"approve"</span>, <span class="st">"flag"</span>, <span class="st">"retry"</span>, <span class="st">"escalate"</span>],
+    factors=[<span class="st">"freshness"</span>, <span class="st">"schema_match"</span>, <span class="st">"null_rate"</span>],
+    backend=<span class="fn">RedisStateBackend</span>(url=<span class="st">"redis://redis:6379"</span>),
+    scorer_id=<span class="st">"pipeline-prod"</span>)
+
+score = <span class="fn">RGIScoreOperator</span>(task_id=<span class="st">"score"</span>,
+    scorer_config=SCORER_CONFIG, category=<span class="st">"ingestion"</span>,
+    factors_callable=compute_factors)
+
+verify = <span class="fn">RGIVerifyOperator</span>(task_id=<span class="st">"verify"</span>,
+    scorer_config=SCORER_CONFIG,
+    outcome_callable=check_outcome)</div>
+    </div>
+  </section>
+
+  <!-- FIX #4: Pattern 3 — run_ablation labeled as planned API -->
+  <section>
+    <h2>Pattern 3: Surface 3 — pipeline rewires itself</h2>
+    <div class="section-sub">DAG parameters adapt from learned geometry</div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon card-icon-rgi">3</div><div class="card-title">Verified outcomes reshape pipeline parameters</div></div>
+      <ul style="margin-bottom:14px">
+        <li>Daily evolution DAG reads what the scorer learned</li>
+        <li>Schema validation relaxes when schema_match is noise</li>
+        <li>Retry counts increase where accuracy is low</li>
+        <li>Auto-approve expands only when conservation says GREEN</li>
+      </ul>
+      <span class="pattern-label">Illustrative — shipped APIs + planned run_ablation()</span>
+      <div class="code-block"><span class="kw">@task</span>
+<span class="kw">def</span> <span class="fn">read_intelligence</span>():
+    scorer = <span class="fn">build_profile_scorer</span>(**SCORER_CONFIG)
+    ablation = scorer.<span class="fn">run_ablation</span>()  <span class="cm"># planned API — factor importance via leave-one-out</span>
+    <span class="kw">return</span> {
+        <span class="st">"factor_importance"</span>: {f: ablation[f][<span class="st">"impact"</span>] <span class="kw">for</span> f <span class="kw">in</span> ablation},
+        <span class="st">"category_accuracy"</span>: {i: scorer.<span class="fn">accuracy</span>(i)  <span class="cm"># shipped (v0.8.0)</span>
+            <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(scorer.categories))},
+        <span class="st">"conservation"</span>: scorer.conservation_status}  <span class="cm"># shipped (v0.8.0)</span>
+
+<span class="kw">@task</span>
+<span class="kw">def</span> <span class="fn">adjust_pipeline</span>(intel):
+    <span class="kw">if</span> intel[<span class="st">"factor_importance"</span>].get(<span class="st">"schema_match"</span>, <span class="st">1.0</span>) &lt; <span class="st">0.1</span>:
+        Variable.<span class="fn">set</span>(<span class="st">"schema_strictness"</span>, <span class="st">"relaxed"</span>)
+    <span class="kw">if</span> intel[<span class="st">"conservation"</span>] == <span class="st">"GREEN"</span>:
+        <span class="kw">if</span> intel[<span class="st">"category_accuracy"</span>].get(<span class="st">"validation"</span>, <span class="st">0</span>) > <span class="st">0.95</span>:
+            Variable.<span class="fn">set</span>(<span class="st">"auto_approve_threshold"</span>, <span class="st">"0.85"</span>)</div>
+    </div>
+  </section>
+
+  <!-- State + concurrency -->
+  <section>
+    <h2>State + concurrency</h2>
+    <div class="section-sub">Shipped in v0.8.0</div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon card-icon-rgi">S</div><div class="card-title">StateBackend — pluggable persistence</div></div>
+      <ul>
+        <li><strong>InMemoryStateBackend</strong> — test / single-process</li>
+        <li><strong>RedisStateBackend</strong> — WATCH/MULTI CAS per category. <code>[redis]</code> extra</li>
+        <li><strong>PostgresStateBackend</strong> — UPDATE WHERE version. <code>[postgres]</code> extra</li>
+        <li>Per-category CAS: different categories update concurrently; same-category uses reload-and-replay</li>
+        <li>No <code>backend=</code> → pickle on filesystem (v0.7.27 behavior, zero breaking changes)</li>
+        <li><strong>Redis down:</strong> save_category raises — the scorer does NOT fail open. Local state is restored to pre-update snapshot. Next call retries.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon card-icon-rgi">&#x1F4CA;</div><div class="card-title">Observability — RGIMetrics</div></div>
+      <ul>
+        <li><code>rgi_conservation_status{category}</code> — GREEN(2)/YELLOW(1)/RED(0) per category</li>
+        <li><code>rgi_accuracy{category}</code> — per-category accuracy gauge</li>
+        <li><code>rgi_verified_count{category}</code> — total verified decisions</li>
+        <li><code>rgi_centroid_drift{category}</code> — centroid movement (regime shift detector)</li>
+        <li><code>rgi_score_latency_seconds</code> — p50/p99 histogram</li>
+        <li><code>rgi_agentevolver_phase{variant}</code> — Shadowing/Promoted/RolledBack</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FIX #6: CRD compressed — folded into shipped table's roadmap row context -->
+  <section>
+    <h2>Roadmap: AgentVariant CRD</h2>
+    <div class="section-sub">K8s-native conservation-gated evolution — codifies the Pattern 1 workflow as a custom resource</div>
+    <div class="card" style="padding-bottom:16px">
+      <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <div class="code-block" style="margin:0"><span class="kw">apiVersion:</span> rgi.dakshineshwari.net/v1alpha1
+<span class="kw">kind:</span> AgentVariant
+<span class="kw">spec:</span>
+  <span class="kw">base:</span> <span class="st">scoring-agent</span>
+  <span class="kw">candidate:</span>
+    <span class="kw">config:</span> { <span class="kw">PENALTY_RATIO:</span> <span class="st">"8"</span>, <span class="kw">Q_WINDOW:</span> <span class="st">"600"</span> }
+  <span class="kw">trafficSplit:</span> <span class="st">10</span>
+  <span class="kw">conservationGate:</span>
+    <span class="kw">minDecisions:</span> <span class="st">200</span>
+    <span class="kw">requiredStatus:</span> <span class="st">GREEN</span>
+    <span class="kw">timeoutHours:</span> <span class="st">48</span>
+<span class="kw">status:</span>
+  <span class="kw">phase:</span> <span class="st">Shadowing</span>
+  <span class="kw">verifiedCount:</span> <span class="st">87</span>
+  <span class="kw">conservation:</span> <span class="st">YELLOW</span></div>
+        </div>
+        <div style="flex:0 0 220px;font-size:13px;color:var(--fg-dim);line-height:1.55">
+          <div style="font-weight:600;color:var(--fg);margin-bottom:6px">What it replaces</div>
+          <ul style="padding-left:16px;margin:0">
+            <li>Manual Argo AnalysisTemplate wiring</li>
+            <li>Script-driven AgentEvolver invocation</li>
+            <li>Separate conservation status checks</li>
+          </ul>
+          <div style="margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--accent)">Planned after production validation of Pattern 1</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-brand">RGI · Recursive Graph Improvement</div>
+    <div class="pip-badge">pip install graph-attention-engine==0.8.0</div>
+    <div class="footer-links">
+      <a href="https://rgi.dakshineshwari.net">rgi.dakshineshwari.net</a>
+      <a href="https://github.com/ArindamBanerji/graph-attention-engine">GitHub</a>
+      <span>Apache 2.0 · v0.8.0 · 1,376 tests</span>
+    </div>
+  </div>
+
+</div>

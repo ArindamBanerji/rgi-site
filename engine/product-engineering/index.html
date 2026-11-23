@@ -1,0 +1,532 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>AI Product Engineering &amp; Economics</title>
+<meta name="description" content="AI Product Engineering & Economics — build defensible AI products with a small team. Your customer shouldn't be your first experiment. Modeled before/after costs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F7F5F1; --surface:#FFFFFF; --surface2:#FBFAF8; --ink:#1F2937; --muted:#6B7280;
+  --line:#E7E3DC; --line2:#F0EDE7;
+  --accent:#B2740F; --accent-soft:#FBF1DF; --accent-line:#EAD6AE;
+  --good:#059669; --bad:#B91C1C;
+  --radius:16px; --shadow:0 8px 28px rgba(31,41,55,.06); --maxw:1180px;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --serif:"Fraunces",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17160F; --surface:#211F16; --surface2:#1C1A12; --ink:#F0ECE2; --muted:#B0A896;
+  --line:#352F22; --line2:#2A2619; --accent:#E0A542; --accent-soft:#2A2213; --accent-line:#4A3C20; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#17160F; --surface:#211F16; --surface2:#1C1A12; --ink:#F0ECE2; --muted:#B0A896;
+  --line:#352F22; --line2:#2A2619; --accent:#E0A542; --accent-soft:#2A2213; --accent-line:#4A3C20; color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-block:30px;padding-inline:20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:500}
+section{margin-top:44px}
+.sechead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sechead h2{font-size:clamp(20px,2.6vw,26px)}
+.sechead .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.lead{color:var(--muted);font-size:15px;max-width:74ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.grid2{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.chip{display:inline-block;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;font-family:var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.deliverbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.deliverbar .dlabel{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin-right:2px}
+.chip.d{background:var(--surface);border-color:var(--line);color:var(--ink);font-weight:500}
+.tag{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.b{font-weight:700}
+ul{margin:8px 0 0;padding-left:18px}
+.frags{list-style:none;margin:10px 0 0;padding-left:0;display:grid;gap:7px}
+.frags li{position:relative;padding-left:20px;font-size:14px;color:var(--ink);margin:0}
+.frags li::before{content:"—";position:absolute;left:0;color:var(--accent);font-weight:600}
+li{margin:6px 0}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(24px,4vw,38px)}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:8px 0 4px;line-height:1.02}
+.hero .std{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.hero .tagline{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(17px,2.6vw,23px);color:var(--ink);margin:12px 0 14px}
+.hero .promise{font-size:clamp(14px,2vw,16px);color:var(--ink);max-width:66ch}
+.hero .sub{color:var(--muted);font-size:14px;margin-top:8px;max-width:72ch}
+.hero .herocta{margin-top:16px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink);max-width:72ch}
+.hero a.prooflink{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+/* buyer pains */
+.pains{display:grid;gap:12px;grid-template-columns:1fr;margin:14px 0 2px}
+@media(min-width:720px){.pains{grid-template-columns:1fr 1fr}}
+.pain{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.pain b{color:var(--accent)}
+/* process moves */
+.moves{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.moves{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.moves{grid-template-columns:1fr 1fr 1fr}}
+.move{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 18px 16px;overflow:hidden}
+.move .num{font-family:var(--serif);font-weight:700;font-size:46px;line-height:.9;color:var(--accent);letter-spacing:-.02em}
+.move .step{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+.move h3{font-size:16.5px;margin:10px 0 6px}
+.move p{margin:0}
+.move .exp{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.move .exp .b{color:var(--ink)}
+.move.chain{background:linear-gradient(180deg,var(--accent-soft),var(--surface));border-color:var(--accent-line)}
+.move.chain .num{font-size:40px}
+/* figures */
+.figure{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface2)}
+.figure img{display:block;width:100%;height:auto}
+.figcap{font-size:12px;color:var(--muted);margin-top:8px}
+/* big number */
+.bignum{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.bignum .x{font-family:var(--mono);font-size:clamp(36px,8vw,64px);font-weight:600;color:var(--accent);line-height:1}
+.math{font-family:var(--mono);font-size:13px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto}
+/* what to look for / outcomes */
+.outs{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:720px){.outs{grid-template-columns:1fr 1fr}}
+.out{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px;border-left:3px solid var(--accent)}
+.out .lf{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.out h3{font-size:16px;margin:4px 0 6px}
+.out p{margin:0;font-size:13.5px;color:var(--muted)}
+.out .ans{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink)}
+.out .ans b{font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);white-space:nowrap}
+/* what you walk away with — shippable product */
+.gets{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.gets{grid-template-columns:1fr 1fr}}
+.gets3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:860px){.gets3{grid-template-columns:1fr 1fr 1fr}}
+.get{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
+.get h3{font-size:15.5px;margin:0 0 5px}
+.get p{margin:0;font-size:13.5px;color:var(--muted)}
+/* engine building-blocks grid (capstone) */
+.engine{display:grid;gap:8px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:620px){.engine{grid-template-columns:1fr 1fr}}
+.eb{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.eb b{color:var(--accent);font-family:var(--mono);font-size:12.5px;display:block;margin-bottom:2px}
+.eb span{color:var(--muted)}
+/* the enemy — frame */
+.enemybody{display:grid;gap:14px;grid-template-columns:1fr;margin-top:4px}
+.enemybody p{margin:0;font-size:15px;color:var(--ink);max-width:80ch}
+.enemybody p.two{color:var(--muted)}
+/* large-codebase proof tiles */
+.codebase{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:14px}
+@media(min-width:720px){.codebase{grid-template-columns:repeat(4,1fr)}}
+.cb{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;box-shadow:var(--shadow)}
+.cb b{display:block;font-family:var(--mono);font-size:26px;color:var(--accent);font-weight:600;line-height:1}
+.cb span{font-size:12.5px;color:var(--muted);display:block;margin-top:6px}
+/* chain of accountability — stacked rows */
+.chainrows{display:grid;gap:0;margin-top:16px;max-width:860px}
+.crow{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px;position:relative}
+.crow+.crow{margin-top:28px}
+.crow+.crow::before{content:"↓";position:absolute;top:-24px;left:22px;font-family:var(--mono);color:var(--accent);font-size:19px;font-weight:600}
+.crow .lbl{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);display:block;margin-bottom:4px}
+.crow .val{font-size:14px;color:var(--ink)}
+.crow .val .m{font-family:var(--mono);font-size:13px}
+.crow .id{font-family:var(--mono);font-size:11px;color:var(--muted)}
+/* tomorrow list */
+.tomorrow{counter-reset:t;list-style:none;margin:10px 0 0;padding-left:0;display:grid;gap:12px}
+.tomorrow li{position:relative;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px 14px 44px;font-size:14px;color:var(--ink)}
+.tomorrow li::before{counter-increment:t;content:counter(t);position:absolute;left:16px;top:14px;font-family:var(--serif);font-weight:700;font-size:18px;color:var(--accent);line-height:1}
+.tomorrow li .m{font-family:var(--mono);font-size:12.5px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+/* protocols */
+.protos{counter-reset:p;list-style:none;margin:12px 0 0;padding-left:0}
+.protos li{position:relative;padding:9px 0 9px 32px;border-top:1px solid var(--line2);font-size:14px;color:var(--ink)}
+.protos li:first-child{border-top:none}
+.protos li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:9px;font-family:var(--mono);font-weight:600;color:var(--accent)}
+/* changed product economics grid */
+.econ{display:grid;gap:14px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:720px){.econ{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.econ{grid-template-columns:1fr 1fr 1fr}}
+.ec{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
+.ec h3{font-size:15px;margin:0 0 8px}
+.ec p{margin:0;font-size:13.5px}
+.ec .chg{color:var(--muted)}
+.ec .ans{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);color:var(--ink)}
+.ec .lbl{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:3px}
+.ec .ans .lbl{color:var(--accent)}
+/* modeled cost table */
+.costwrap{overflow-x:auto;margin-top:14px}
+.costmodel{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+.costmodel th,.costmodel td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.costmodel thead th{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500}
+.costmodel td.dim{font-weight:600;color:var(--ink)}
+.costmodel td.before{color:var(--muted)}
+.costmodel td.after{color:var(--ink);font-weight:600}
+.costmodel td.delta{font-family:var(--mono);color:var(--good);font-weight:600;white-space:nowrap}
+.modeled-badge{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:999px;padding:3px 10px}
+/* credibility */
+.cred{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px;color:var(--ink)}
+.cred .tag{margin-bottom:6px;display:block}
+/* press quotes */
+.quotes{display:grid;gap:14px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:820px){.quotes{grid-template-columns:1fr 1fr 1fr}}
+.quote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent-line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.quote p{margin:0;font-size:13.5px;font-style:italic;color:var(--ink);line-height:1.5}
+.quote .who{margin-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.4}
+.cta{background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--radius);padding:18px}
+.subblock{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px;margin-top:16px}
+.subblock h3{font-size:16.5px;margin:0 0 6px}
+.facts{display:grid;grid-template-columns:1fr;gap:0;margin-top:4px}
+.facts .f{display:grid;grid-template-columns:168px 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line2);font-size:13.5px;align-items:baseline}
+.facts .f:first-child{border-top:none}
+.facts .fk{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);font-weight:600}
+.facts .fv{color:var(--ink);line-height:1.45}
+.ph{background:var(--accent-soft);border:1px dashed var(--accent-line);border-radius:5px;padding:0 5px;font-family:var(--mono);font-size:11.5px;color:var(--accent);font-weight:600}
+.sprintwk{display:grid;grid-template-columns:1fr;gap:0;margin-top:6px}
+.sprintwk .d{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:8px 0;border-top:1px solid var(--line2);font-size:13.5px;align-items:baseline}
+.sprintwk .d:first-child{border-top:none}
+.sprintwk .dd{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:560px){.facts .f,.sprintwk .d{grid-template-columns:1fr;gap:2px}}
+.foot{margin-top:46px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Services · A product-design process for AI</div>
+    <h1>AI Product Engineering &amp; Economics</h1>
+    <p class="tagline">Your customer shouldn't be your first experiment.</p>
+    <div class="promise">Most AI products start from <span class="b">someone else's math</span> — a transformer, a RAG pipeline, an agent framework — configured, built on, shipped. We asked three frontier models how to improve ours; all three said tune the weights, and it bought <span class="b">+0.01</span> points. Questioning the mechanism itself bought <span class="b">+36.89</span>. If your product runs on a mechanism you didn't formulate from your own problem, that gap is your exposure.</div>
+    <div class="sub">We formulate the math for your product, prove it on synthetic data before a customer sees it, build it on a shared engine you keep, and leave your team the method. For founders and product leads betting real money on an agent, a copilot, a generative or a decision feature — in weeks, with a 2–3 person team. A model vendor leaves you a capability; a design shop leaves screens; a consultancy leaves a deck. Here it's one product, with the proof attached.</div>
+    <div class="chips">
+      <span class="chip">the math for your mechanism, derived</span>
+      <span class="chip">proven before a customer sees it</span>
+      <span class="chip">a shared engine you keep</span>
+      <span class="chip">the method stays with your team</span>
+    </div>
+    
+    <div class="herocta"><span class="b">Start with a free 30-minute consult.</span> Tell me what you're building and where the risk is — you'll leave with the experiment that would prove your core mechanism, and a straight read on whether this is worth your time. <span class="b">banerji.arindam@gmail.com</span></div>
+  </div>
+
+  <div class="deliverbar">
+    <span class="dlabel">You walk away with</span>
+    <span class="chip d">a working demo</span>
+    <span class="chip d">a product roadmap</span>
+    <span class="chip d">interface flow &amp; screens</span>
+    <span class="chip d">the theoretical basis</span>
+    <span class="chip d">validated competitive claims</span>
+    <span class="chip d">a claims registry</span>
+    <span class="chip d">the engine, kept in-house</span>
+  </div>
+
+  <section>
+    <div class="sechead"><h2>Your AI gives you the best answer inside the frame you hand it</h2><span class="k">AI optimizes within frames · experiments break frames</span></div>
+    <div class="enemybody">
+      <p>Your coding agent and your AI advisors will give you the best answer <span class="b">within whatever frame you present</span>. They will not tell you the frame is wrong — that is the human's job, and the method's job is to force the frame-breaking experiment. Vibe coding is this failure at speed: a working demo in a weekend, built on a mechanism nobody questioned, with claims nobody can defend — and the customer as the first real test.</p>
+      <p class="two">The answer is not slower. It is the <span class="b" style="color:var(--ink)">same speed with the frame examined first</span>: the mechanism formulated from your problem, tested against a fundamentally different alternative, and built on a shared engine by coding agents that hold the whole codebase. Most of vibe coding's speed, none of its debt.</p>
+    </div>
+    <div class="codebase">
+      <div class="cb"><b>6</b><span>repositories</span></div>
+      <div class="cb"><b>5</b><span>copilots on one shared engine</span></div>
+      <div class="cb"><b>~2,500</b><span>files in the copilot SDK alone</span></div>
+      <div class="cb"><b>1,244</b><span>tests in the open-source GAE substrate</span></div>
+    </div>
+    <p class="figcap" style="margin-top:12px">Built and maintained this way from the start — a shared engine plus coding agents that hold the whole codebase is what keeps vibe-coding speed without the vibe-coding debt.</p>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Why teams bring us in</h2><span class="k">the bet you're making</span></div>
+    <p class="lead">You're putting real money and your reputation on an AI product. The usual way to build it — code, demo, ship — turns your customer into the first real experiment. That's the bet we take off the table.</p>
+    <div class="pains">
+      <div class="pain">It <b>demos beautifully</b> — and no one can tell you whether it survives production.</div>
+      <div class="pain">Your <b>claims outrun what engineering can defend</b> — risky in front of customers, auditors, investors.</div>
+      <div class="pain">You're <b>tuning and re-tuning</b> with no real gains, and can't see why.</div>
+      <div class="pain">You don't want to be the <b>95% that never ships</b> — learning the hard way, live.</div>
+    </div>
+    <div class="figure"><img src="img_pe_02_e7bbe9eb.jpg" alt="Three Approaches to Building Enterprise AI" loading="lazy"></div>
+    <div class="figcap">Intuition-first and research-first both push the risk onto the customer. The method moves it upstream, into ~194 experiments run before anyone buys.</div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>The process, in five moves</h2><span class="k">concurrent, not sequential</span></div>
+    <div class="moves">
+      <div class="move"><div class="num">01</div><div class="step">Step one</div><h3>Formulate the math first</h3><p class="exp">Equations precede the code and serve as the spec. During development the learning rule moved <span class="b">every</span> centroid away from a wrong decision instead of only the wrong one — the tests passed; the equation didn't. Corrected against the equation: <span class="b">−9.0pp became +2.7pp</span>, an 11.7pp swing no test found.</p></div>
+      <div class="move"><div class="num">02</div><div class="step">Step two</div><h3>Test the mechanism, not the config</h3><p class="exp">Three frontier models, given the full setup, all prescribed the textbook fix — tune the gating weights: <span class="b">+0.01pp</span>. A 390-cell factorial that questioned the mechanism replaced the kernel with L2 distance: <span class="b">+36.89pp</span>. AI optimizes within the frame; the experiment breaks it.</p></div>
+      <div class="move"><div class="num">03</div><div class="step">Step three</div><h3>Know what's true — and forbidden</h3><p class="exp">The confidence gate — "if the AI is unsure, escalate to a human," the feature every team ships first — tested at <span class="b">14% precision</span>; 86% of escalations would have wasted analyst time. Killed before a customer saw it. Six features killed; 70+ claims, each with an ID, a status and a scope.</p></div>
+      <div class="move"><div class="num">04</div><div class="step">Step four</div><h3>Products from buyer problems</h3><p class="exp">The capability-forward plan for procurement produced a <span class="b">$39.5M portfolio</span> — half of it achievable by any competitor with process mining and an LLM. Sixteen before/after scenarios in the buyer's own words replaced it: "My exception rate was 20% three years ago. It's still 20%." The scenarios set the features; the features exposed 14 architectural gaps.</p></div>
+      <div class="move"><div class="num">05</div><div class="step">Step five</div><h3>The operating system</h3><p class="exp">A result that looked like a disproof traced to a parameter changed in another session — the apparatus was running at chance. <span class="b">Protocol 4, shared session state</span>, exists because of it. Every failure in the project traced to a protocol breakdown, not a model limit. One PM, seven reasoning systems, four protocols.</p></div>
+      <div class="move chain"><div class="num">↻</div><div class="step">The through-line</div><h3>Accountability, end to end</h3><p class="lead">The five moves connect into one traceable chain: every product claim walks back to the experiment that earned it.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>What this looks like for an LLM agent</h2><span class="k">the method, on your product — not ours</span></div>
+    <div class="card" style="background:var(--accent-soft);border-color:var(--accent-line)">
+      <p class="lead" style="color:var(--ink);margin:0">Building an LLM support agent? The mechanism isn't the model — it's the <span class="b">decision</span> the agent makes, and that's what we formulate:</p>
+      <div class="math" style="margin-top:12px">refund_approved = f(policy_tier, claim_value, customer_history, fraud_score)&nbsp; + &nbsp;the failure each input must prevent</div>
+      <div class="gets3" style="margin-top:14px">
+        <div class="get"><h3>The gate, before the build</h3><p>Name the ground truth that decides "correct" — the verification source — <span class="b">before</span> you write the agent, not after a customer disputes a refund.</p></div>
+        <div class="get"><h3>The experiment</h3><p>Rules-only routing vs LLM-confidence routing vs both stacked, on <span class="b">200 synthetic claims across nine personas</span>. The gate, written first: escalation precision <span class="b">≥ your human baseline</span> — or the feature doesn't ship.</p></div>
+        <div class="get"><h3>The forbidden feature, caught early</h3><p>The first thing most teams ship — "if the agent is unsure, escalate to a human." On our own apparatus that gate ran at <span class="b">14% precision</span>; 86% of escalations would have wasted analyst time. Killed before a customer saw it.</p></div>
+      </div>
+      <p class="lead" style="color:var(--ink);margin-top:14px">That's the review — the equation, the experiment, the boundary — run on <span class="b">your</span> agent, in your buyer's language.</p>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="sechead"><h2>What a $1,500 review looks like</h2><span class="k">a worked sample · RGI Trading (post-trade)</span></div>
+    <p class="lead">The same method, run end to end on our own open-source copilot — so you see the shape of the page before you pay for yours: the mechanism as an equation, the one experiment that proves or kills it, and three before/after scenarios in the buyer's words.</p>
+    <div class="figure" style="background:var(--surface2)"><img src="review_g1.png" alt="Sample mechanism review — the consistency equation, its four terms, and the one oracle-separated experiment that proves or kills it" loading="lazy"></div>
+    <div class="figure" style="background:var(--surface2);margin-top:16px"><img src="review_g2.png" alt="Sample mechanism review — three before/after scenarios in the trader's own words" loading="lazy"></div>
+    <p class="figcap" style="margin-top:10px">Illustrative, on our own open-source copilot — no customer implied. Your review is this shape, on your product.</p>
+    <p style="margin-top:12px;font-size:14px"><a href="sample_mechanism_review_v1.pdf" style="color:var(--accent);font-weight:600">Download the sample review (PDF, 2 pages) ↓</a> — the same content, to read in full or forward to a cofounder.</p>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Tested before it touches you — on real math</h2><span class="k">synthetic validation · public derivations</span></div>
+    <p class="lead">The obvious question for any pre-revenue method — <span class="b">am I your first experiment?</span> No. Every mechanism is stress-tested on a synthetic harness before it ever sees your real data or a customer. That's how ~194 experiments run before customer #1 — and why you're the beneficiary, not the test.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <div class="tag">The trap most teams miss</div>
+        <p style="margin:6px 0 0;font-size:14px">Synthetic data done naively <span class="b">lies</span>. Let an LLM generate your test data and it smuggles in its own competence — you end up measuring the model's opinion, not your mechanism. We learned this the hard way; three frontier models confirmed it's a structural identifiability problem, not a prompt-engineering one.</p>
+      </div>
+      <div class="card">
+        <div class="tag" style="color:var(--accent)">How we do it</div>
+        <p style="margin:6px 0 0;font-size:14px"><span class="b">Oracle separation</span>: the model only proposes; a math oracle judges every answer against ground truth. The test measures <span class="b">your mechanism</span>, not the model. And when synthetic can't settle a claim, we prove it analytically and stage the real measurement to the pilot — no claim ships on a number the method can't defend.</p>
+      </div>
+    </div>
+    <div class="codebase" style="margin-top:16px">
+      <div class="cb"><b>6</b><span>original mathematical results</span></div>
+      <div class="cb"><b>~194</b><span>experiments · 59 primary + ~1,890 cells across the program</span></div>
+      <div class="cb"><b>4</b><span>frontier models cross-check each claim</span></div>
+      <div class="cb"><b>3</b><span>independent proof paths confirm the core theorem</span></div>
+    </div>
+    <div class="math" style="margin-top:12px">conservation gate&nbsp; α·q·V ≥ θ_min &nbsp;(fail-closed)&nbsp; · &nbsp;attention&nbsp; P(a | f, c) = softmax(−‖f − μ‖² ⁄ τ)&nbsp; · &nbsp;full synopsis in the open-source GAE repo</div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Every claim walks back to the experiment that earned it</h2><span class="k">the chain of accountability</span></div>
+    <p class="lead">One claim, traced end to end — the way every claim on the platform is.</p>
+    <div class="chainrows">
+      <div class="crow"><span class="lbl">Claim</span><div class="val">"~92% accuracy from Day 2 morning" <span class="id">· CLAIM-ACC-01</span></div></div>
+      <div class="crow"><span class="lbl">Validated by</span><div class="val">a 390-cell factorial, cross-domain confirmation within 0.5pp</div></div>
+      <div class="crow"><span class="lbl">Gated on</span><div class="val">direction confirmed · p &lt; 0.05 · cross-domain gap ≤ 0.5pp — <span class="b">the gate written before the experiment ran</span></div></div>
+      <div class="crow"><span class="lbl">Grounded in</span><div class="val"><span class="m">P(a | f, c) = softmax(−d(f, μ)² / τ)</span>, three-judge reviewed</div></div>
+      <div class="crow"><span class="lbl">Made deployable by</span><div class="val"><span class="m">θ_min = 23.53 / (α·V)</span>, the self-calibrating deployment formula</div></div>
+    </div>
+    <p class="lead" style="margin-top:16px">Proven · conditional · forbidden — every claim carries its tier. <span class="b">The forbidden tier is what makes the other two trustworthy.</span></p>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Five things you can do tomorrow — without us</h2><span class="k">the method, portable</span></div>
+    <ol class="tomorrow">
+      <li><span class="b">Write the equation before the code</span> — any formal invariant counts; see the refund agent above. When a bug appears, check the code against the spec, not only the tests.</li>
+      <li><span class="b">Start a claims registry.</span> Three columns: Claim · Status (unconditional / conditional / forbidden) · Evidence. Track what you proved doesn't work with the same formality as what does. A spreadsheet is enough.</li>
+      <li><span class="b">Generate synthetic personas.</span> Three frontier models × three industry archetypes = nine personas, 200 decisions each. Under a dollar, under five minutes. Look at the gap between your best persona and your worst.</li>
+      <li><span class="b">Write the gate before the experiment.</span> Mechanism gates ("does this work?"), not outcome gates ("does it hit the number?").</li>
+      <li><span class="b">Write fifteen before/after scenarios in your buyer's words.</span> If the buyer can't point at one and say "that's my problem," it's the wrong scenario. Let the clusters set feature priority.</li>
+    </ol>
+    <p class="lead" style="margin-top:14px"><span class="b" style="color:var(--ink)">That's the method. The service is running it on your product — in a week.</span></p>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Why a small team can do this — the economics</h2><span class="k">what changed · and how we answer it</span></div>
+    <p class="lead">The money in software just moved. The largest firms — AWS, Microsoft, and Oracle among them — are pouring capital into data centers and cutting development headcount by the thousands. Compute is the new capex, so every cost of building <span class="b">and running</span> a product is under pressure. Here's what changed — and how this approach answers each.</p>
+    <div class="econ">
+      <div class="ec"><h3>Developer cost</h3><p class="chg"><span class="lbl">Changed</span>A 20-person AI team is a luxury few can still justify.</p><p class="ans"><span class="lbl">Our answer</span>The engine plus coding agents that hold a large codebase let a <span class="b">small team</span> do what used to need a large one.</p></div>
+      <div class="ec"><h3>Maintenance cost</h3><p class="chg"><span class="lbl">Changed</span>AI-generated code becomes a maintenance nightmare; upkeep dominates the lifetime bill.</p><p class="ans"><span class="lbl">Our answer</span>Built on a tested mechanism, a shared engine, and a claims registry — maintainable by design, not a growing liability.</p></div>
+      <div class="ec"><h3>Update velocity &amp; risk</h3><p class="chg"><span class="lbl">Changed</span>Every change can silently degrade an AI product; safe updates are slow and scary.</p><p class="ans"><span class="lbl">Our answer</span>A fail-closed gate and mechanism tests mean updates can't silently regress; the system learns online, no retraining.</p></div>
+      <div class="ec"><h3>Time to ship</h3><p class="chg"><span class="lbl">Changed</span>Months to a first product, months per feature after.</p><p class="ans"><span class="lbl">Our answer</span>Days, not months, for a new product on the engine — the hard parts are already built and reused.</p></div>
+      <div class="ec"><h3>Risk of shipping unproven AI</h3><p class="chg"><span class="lbl">Changed</span>One bad AI call reaches a customer, a regulator, or your brand.</p><p class="ans"><span class="lbl">Our answer</span>Synthetic validation and a claims registry make it defensible before it ships — the customer isn't the experiment.</p></div>
+      <div class="ec"><h3>Team &amp; coordination</h3><p class="chg"><span class="lbl">Changed</span>Big teams carry big coordination overhead, and the knowledge walks out the door.</p><p class="ans"><span class="lbl">Our answer</span>One PM, seven reasoning systems, four protocols — and the operating system stays with your team.</p></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <h3 style="font-size:17px">The cost of one AI product, year 1</h3>
+      <span class="modeled-badge">Modeled · Illustrative</span>
+    </div>
+    <p class="lead" style="margin-top:8px"><span class="b">The promise in one line: most of the speed of vibe coding, without the maintenance debt — at a fraction of a big team's cost.</span> Here's the three-way comparison.</p>
+    <div class="figure" style="background:var(--surface);max-width:780px;margin-left:auto;margin-right:auto"><img src="img_pe_01_8931029e.jpg" alt="The cost of one AI product, year 1 — three-way comparison: vibe coding, a big team, and this approach" loading="lazy"></div>
+    <p class="figcap" style="margin-top:10px">Vibe coding wins the first demo and loses everything after it; a big team wins defensibility at several times the cost.</p>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>What makes us different</h2><span class="k">vs the field</span></div>
+    <p class="lead">The market is full of AI product agencies, fixed-price "AI sprint" shops, and pilot-to-production consultancies — most will de-risk a build and hand you an eval harness. A few things here are hard to find anywhere else.</p>
+    <div class="costwrap">
+      <table class="costmodel">
+        <thead><tr><th>&nbsp;</th><th>Most AI product shops</th><th>AI Product Engineering &amp; Economics</th></tr></thead>
+        <tbody>
+          <tr><td class="dim">What you leave with</td><td class="before">a bespoke, one-off build</td><td class="after">a product <span class="b">and the engine that builds the next one</span> — yours to keep</td></tr>
+          <tr><td class="dim">The second product</td><td class="before">start from scratch again</td><td class="after">days, on the same engine — your product line compounds</td></tr>
+          <tr><td class="dim">How far the proof goes</td><td class="before">an eval harness + "known failure conditions"</td><td class="after">math-first spec, oracle-separated synthetic validation, original results</td></tr>
+          <tr><td class="dim">The math for your mechanism</td><td class="before">tune a model — no one derives it</td><td class="after">we <span class="b">build the math for your product</span> — a derived spec, then proven</td></tr>
+          <tr><td class="dim">What it's built around</td><td class="before">de-risking the pilot, governance</td><td class="after">the economics — a small team, a fraction of the cost</td></tr>
+          <tr><td class="dim">What it costs</td><td class="before">"book a call, we'll propose"</td><td class="after">posted: $1,500 review · $12,500 one-week sprint</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figcap" style="margin-top:10px">Category patterns as publicly described by AI product agencies and fixed-price AI-sprint firms; no competitor metrics asserted.</p>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>The engine you keep</h2><span class="k">the moat no competitor hands you</span></div>
+    <div class="card" style="background:var(--accent-soft);border-color:var(--accent-line)">
+      <h3 style="font-size:18px">A model and engine for consistent product growth</h3>
+      <p class="lead" style="color:var(--ink);margin-top:6px"><span class="b">If your product makes repeated decisions against verifiable outcomes, you also get the engine. If it doesn't, you get the method and the registry — and none of the dependency.</span></p>
+      <p class="lead" style="color:var(--ink);margin-top:6px">This isn't a promise — it's how we build. Five copilots — SOC, S2P, Trading, Purchasing, DataOps — run on <span class="b">one shared engine</span>. A new copilot now takes <span class="b">days, not months</span>, because the hard parts are already built and reused:</p>
+      <div class="engine">
+        <div class="eb"><b>GAE</b><span>the open-source graph-attention substrate — score · gate · update</span></div>
+        <div class="eb"><b>The context graph</b><span>enrichment and situation analysis for each decision</span></div>
+        <div class="eb"><b>AgentEvolver</b><span>runtime evolution on live deployments</span></div>
+        <div class="eb"><b>Shared platform repos</b><span>the reusable copilot scaffolding</span></div>
+        <div class="eb"><b>The compounding loops</b><span>enrich → decide → act → verify → evolve</span></div>
+        <div class="eb"><b>The claims registry</b><span>what's proven, conditional, forbidden — carried forward</span></div>
+      </div>
+      <p class="lead" style="color:var(--ink);margin-top:12px">You get the <span class="b">same engine</span>, not a one-off build:</p>
+      <ul class="frags">
+        <li>assemble the blocks, add your domain — your next product is days, not a restart</li>
+        <li>your product line compounds instead of starting from zero each time</li>
+        <li>one person built five products on this engine — a small team ships defensible AI without a big-team budget</li>
+      </ul>
+      <p class="lead" style="color:var(--ink);margin-top:10px"><span class="b">That's the leverage</span> — Compounding Intelligence, turned on your own roadmap.</p>
+      <p class="lead" style="color:var(--ink);margin-top:10px"><span class="b">And no lock-in.</span> The engine is GAE — Apache-2.0, pip-installable, no license fee and no hosted service: it's yours to keep and fork. The method, registry, and protocols stand on their own even if you never touch GAE again.</p>
+    </div>
+  </section>
+
+  <div style="margin-top:28px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:14px;padding:15px 18px;font-size:14.5px;color:var(--ink);max-width:82ch">
+    <span class="b">We build the math for your product.</span> Not advice. Not a tuned model. A derived spec for one core mechanism. Almost no one else does this — the $1,500 review, the $12,500 sprint.
+  </div>
+
+  <section>
+    <div class="sechead"><h2>What to look for — and what you get</h2><span class="k">how to judge a service like this</span></div>
+    <p class="lead">If you're buying a process to de-risk an AI product, here's what a careful buyer should demand of anyone — us included. We built the service to clear every bar.</p>
+    <div class="outs" style="margin-top:16px">
+      <div class="out">
+        <div class="lf">Look for</div>
+        <h3>That it works on <i>your</i> product</h3>
+        <p>Does the method transfer to your domain — or only theirs?</p>
+        <div class="ans"><b>Here</b><span>The process is domain-agnostic. We start by running it on one of your own mechanisms, so you see it on your problem before you commit.</span></div>
+      </div>
+      <div class="out">
+        <div class="lf">Look for</div>
+        <h3>That you keep the capability</h3>
+        <p>Do you own the method afterward — or depend on the provider forever?</p>
+        <div class="ans"><b>Here</b><span>We leave the operating system, protocols, and registry with your team — repeatable for the next product, not a retainer.</span></div>
+      </div>
+      <div class="out">
+        <div class="lf">Look for</div>
+        <h3>Evidence you can inspect — not take on faith</h3>
+        <p>Can you check the claims yourself, or only trust the pitch?</p>
+        <div class="ans"><b>Here</b><span>The substrate is open source and the experiments are public — the results reproduce on our own apparatus. The product is the evidence; our own examples carry every claim.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>What you walk away with</h2><span class="k">a product you can ship — not a report</span></div>
+    <p class="lead">The whole package, each piece backed by an experiment:</p>
+    <ul class="frags">
+      <li>a working demo</li>
+      <li>a product roadmap</li>
+      <li>the theoretical basis — why it works, not just that it does</li>
+      <li>experimentally-validated competitive claims</li>
+      <li>a buyer-problem product definition</li>
+      <li>a claims registry</li>
+    </ul>
+    <p class="lead" style="margin-top:12px">Two are worth spelling out, because a label doesn't convey them:</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="get"><h3>Interface flow &amp; screens</h3><p>The screens and flow your buyer moves through, generated from the buyer scenarios and reviewed with you — not a designer's mock, and not bolted on after the mechanism.</p></div>
+      <div class="get"><h3>The operating system — kept in-house</h3><p>The protocols and the method, so your team keeps shipping this way after we're gone. The capability doesn't leave with us.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Who it's for, and how to start</h2><span class="k">the on-ramp</span></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="tag">Who</div>
+        <ul>
+          <li>Teams building an AI product where a wrong call reaches a customer or a dollar.</li>
+          <li>Founders who need a defensible claim set before they raise or sell.</li>
+          <li>Delivery partners who want a repeatable way to ship AI that lands.</li>
+        </ul>
+        <p style="margin:12px 0 0;font-size:13.5px;color:var(--muted)"><span class="b" style="color:var(--ink)">Not for you if</span> you're pre-idea and still finding the product; you're tuning a model whose mechanism is already settled; or you need a dev shop to ship a UI.</p>
+      </div>
+      <div class="cta">
+        <div class="tag" style="color:var(--accent)">Start small — each step earns the next</div>
+        <p style="margin:8px 0 0;font-size:14px"><span class="b">Free 30-min consult</span> — what you're building and where the risk is. You leave with the experiment that would prove your core mechanism.</p>
+        <p style="margin:8px 0 0;font-size:14px"><span class="b">Mechanism review · $1,500 · within a week</span> — your core mechanism written as an equation, the one experiment that would prove or kill it, and three before/after scenarios in your buyer's language — a page you can hand a cofounder. Then a straight read on whether a sprint is worth it. <a href="#sample" style="color:var(--accent);font-weight:600;white-space:nowrap">See a worked sample ↑</a></p>
+        <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted)">What you send: a one-page description of the core decision your product makes, plus a sample of inputs and outputs. NDA by default · one 45-minute call · written review in five working days.</p>
+        <p style="margin:8px 0 0;font-size:14px"><span class="b">Mechanism sprint · 1 week · $12,500 fixed</span> — the mechanism formulated as math, the first experiment on a synthetic harness, and your first claims-registry entries. <span style="color:var(--muted)">Optional <span class="b" style="color:var(--ink)">+$2,500</span>: a narrated, clickable look-and-feel on your scenario, shareable with a customer or board.</span></p>
+        <p style="margin:8px 0 0;font-size:14px"><span class="b">Working demo · typically 2 weeks · priced after the sprint</span> — the mechanism actually running on your scenario, with the experiment suite and claim set behind it.</p>
+        <p style="margin:8px 0 0;font-size:14px"><span class="b">Product pilot · 6–8 weeks · scoped after the sprint</span> — the full mechanism through the chain: demo, front-end, roadmap, claims registry — plus the engine set up for your next product.</p>
+        <p style="margin:11px 0 0;font-size:13px;color:var(--muted)">Fixed-scope, fixed-fee; later steps run only if the one before earns it. The entry is low because the engine does the heavy lifting, not because the work is — a comparable PoC elsewhere runs $15–40K over 3–6 weeks.</p>
+        <p style="margin:10px 0 0;font-size:14px"><span class="b">dakshineshwari.net</span> · Arindam Banerji, PhD · banerji.arindam@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <h3>A sprint week, day by day</h3>
+      <p class="lead" style="color:var(--ink)">The review is the sample; the sprint is the real purchase. One week, fixed:</p>
+      <div class="sprintwk">
+        <div class="d"><span class="dd">Mon</span><span>Your mechanism written as an equation; the gate written before any experiment runs.</span></div>
+        <div class="d"><span class="dd">Tue–Wed</span><span>The synthetic harness and nine personas built — oracle-separated, so the test measures your mechanism, not the model.</span></div>
+        <div class="d"><span class="dd">Thu</span><span>The frame-breaking experiment — your mechanism against a fundamentally different alternative.</span></div>
+        <div class="d"><span class="dd">Fri</span><span>First claims-registry entries and a readout: what's proven, what's conditional, what's forbidden.</span></div>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <h3>Practicalities — before you email</h3>
+      <div class="facts">
+        <div class="f"><span class="fk">Your team's time</span><span class="fv">Review: ~45 min of one engineer, plus a call with you. Sprint: ~½–¾ day of an engineer and ~½ day of your PM. Demo: ~a day of an engineer, plus some PM coordination. Pilot: typically a couple of engineer-days a week; scoped per project.</span></div>
+        <div class="f"><span class="fk">Your data</span><span class="fv">Review &amp; sprint: no customer data — a description plus sample inputs/outputs is enough. Demo: a sample you choose. Pilot: scoped.</span></div>
+        <div class="f"><span class="fk">Your stack</span><span class="fv">The method and the experiment harness are stack-agnostic; the demo lands in <span class="b">your</span> repo; the engine is Python and optional.</span></div>
+        <div class="f"><span class="fk">Tooling</span><span class="fv">Runs on the Claude / Codex / ChatGPT seats you already have. Nothing to license.</span></div>
+        <div class="f"><span class="fk">Ownership</span><span class="fv">The equation, the experiments, the registry, the demo code — <span class="b">yours</span>, no retained rights.</span></div>
+        <div class="f"><span class="fk">Availability</span><span class="fv">Next review slot: within a week · sprint start scheduled depending on urgency and current load. A small number of engagements at a time.</span></div>
+        <div class="f"><span class="fk">If your mechanism is fine</span><span class="fv">If the review doesn't name an experiment that could change your roadmap, it says so. You don't get pushed into a sprint you don't need.</span></div>
+        <div class="f"><span class="fk">Why before launch</span><span class="fv">Before launch, questioning the mechanism is a week; after launch, it's a migration with customers on it.</span></div>
+      </div>
+    </div>
+
+    <div class="subblock">
+      <h3>What your team keeps — the operating system</h3>
+      <p class="lead" style="color:var(--ink)">One PM governs; seven reasoning systems execute under four protocols. The same four work for a 5-person team or a 20-person organization — the constraint is governance, not headcount.</p>
+      <ol class="protos">
+        <li><span class="b">One source of truth.</span> No session keeps its own queue; the plan is updated before anyone sees new work.</li>
+        <li><span class="b">Results before documents.</span> Nothing is written up from a result until it's reviewed for validity.</li>
+        <li><span class="b">Structured handoffs.</span> Experiment · result · gate verdict · numbers · what it unblocks. "It mostly worked" does not exist.</li>
+        <li><span class="b">Shared session state.</span> Active decisions, interface dependencies, running experiment assumptions — read first, updated last.</li>
+      </ol>
+      <p class="lead" style="color:var(--ink);margin-top:10px">It is the product's own pattern turned inward: propose, gate, promote — the record decides, not the proposer.</p>
+    </div>
+
+    <div class="cred" style="margin-top:16px">
+      <span class="tag">How delivery works</span>
+      Delivered by Arindam directly, working alongside your engineers — a small number of engagements at a time, with the reasoning systems doing the volume. No account-manager layer: the person who built the platform is in the room. Your team keeps the operating system, so you are never dependent on us to run it.
+    </div>
+    <div class="cred">
+      <span class="tag">Why trust it — the evidence is the product</span>
+      The best evidence isn't a résumé; it's what the process built. The five-copilot Compounding Intelligence platform, its open-source GAE substrate, and every measured result on this page all came out of this exact method — built by one person on the engine, which is itself the clearest proof of the leverage you'd get. Delivered by Arindam Banerji, PhD, who has spent over two decades shipping product after product — 8+ market-leading, several that created categories: SOA and e-Speak at HP Labs (e-Speak now in the Smithsonian Technology Collection), one of the first Analytics-as-a-Service products in supply chain, and the Accenture Insights Platform (an earliest full-stack AI/ML platform) — plus Sun Microsystems compilers, Infosys–Microsoft supply-chain offerings, and multiple startups. So &ldquo;one person built five copilots&rdquo; isn't a leap — it's the pattern.
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>What others said</h2><span class="k">about products he led — on the record</span></div>
+    <p class="lead">The CI platform is new, but the track record isn't. A few notes on products Arindam led to market earlier — at HP, CSC / Microsoft, and Infosys.</p>
+    <div class="quotes">
+      <div class="quote">
+        <p>&ldquo;HP's e-Speak is the universal compiler and translator … the Rosetta stone of the brave new everything-networked world. I repeat … e-Speak is universal. It is pure HP.&rdquo;</p>
+        <div class="who">Carly Fiorina · CEO, HP · 1999 — on e-Speak, which Arindam co-created</div>
+      </div>
+      <div class="quote">
+        <p>&ldquo;CSC's IML solution harnesses the power of the cloud with Microsoft Azure and advanced analytics … companies can take data that had previously been overlooked and give it real business value.&rdquo;</p>
+        <div class="who">Joseph Sirosh · CVP, Microsoft · 2017 — on the CSC–Microsoft industrial-ML offering Arindam led</div>
+      </div>
+      <div class="quote">
+        <p>&ldquo;Infosys and Microsoft, poised to capture the supply-visibility and collaboration opportunity.&rdquo;</p>
+        <div class="who">AMR Research — on the Infosys–Microsoft supply-chain offering Arindam led to market</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    AI Product Engineering &amp; Economics is one of two <b>Services</b> under RGI (Recursive Graph Improvement) — alongside Last-Mile AI Engineering — with the RGI / Compounding Intelligence platform as the credibility engine underneath. It's the process that built that platform: a five-copilot system whose results are controlled experiments on synthetic streams, no production customers yet. External figures (MIT, S&amp;P Global) are cited industry estimates; the 3,689× / +36.89pp results are measured on CI's own apparatus.
+    <br><br>Arindam Banerji, PhD · Compounding Intelligence · Dakshineshwari LLC · dakshineshwari.net
+  </div>
+
+</div>
+
+</body></html>

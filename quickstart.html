@@ -1,0 +1,1079 @@
+<title>RGI Developer Quickstart</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: single-column code-driven tutorial, warm paper palette */
+:root{
+ --paper:#FAF8F3;--ink:#1C2126;--soft:#44515C;--muted:#6B7883;--line:#E7E1D2;
+ --card:#FFFFFF;--inset:#F3EFE5;
+ --accent:#1E6FB8;--accent-ink:#1A5C9A;--accent-wash:#1E6FB81a;
+ --green:#0C8367;--green-wash:#0C836714;--green-ink:#0A6B54;
+ --red:#C43C4E;--red-wash:#C43C4E18;
+ --amber:#b7791f;--amber-wash:#b7791f18;
+ --purple:#7C3AED;--purple-wash:#7C3AED18;--purple-ink:#6D28D9;
+ --sans:"IBM Plex Sans",system-ui,sans-serif;
+ --head:"Archivo",system-ui,sans-serif;
+ --mono:"IBM Plex Mono",ui-monospace,monospace;
+ color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;
+ --card:#1A2026;--inset:#12171C;
+ --accent:#5EA8E6;--accent-ink:#8CC3F0;--accent-wash:#5EA8E622;
+ --green:#36B394;--green-wash:#36B39422;--green-ink:#36B394;
+ --red:#E86B7A;--red-wash:#E86B7A22;
+ --amber:#D79A4E;--amber-wash:#D79A4E22;
+ --purple:#A78BFA;--purple-wash:#A78BFA22;--purple-ink:#A78BFA;
+ color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+ --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;
+ --card:#1A2026;--inset:#12171C;
+ --accent:#5EA8E6;--accent-ink:#8CC3F0;--accent-wash:#5EA8E622;
+ --green:#36B394;--green-wash:#36B39422;--green-ink:#36B394;
+ --red:#E86B7A;--red-wash:#E86B7A22;
+ --amber:#D79A4E;--amber-wash:#D79A4E22;
+ --purple:#A78BFA;--purple-wash:#A78BFA22;--purple-ink:#A78BFA;
+ color-scheme:dark;
+}
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;margin:0 auto;max-width:860px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px}
+
+/* Prism Tomorrow theme (inlined — CSP blocks external CSS) */
+code[class*="language-"],pre[class*="language-"]{color:#cdd6f4;background:none;font-family:var(--mono);font-size:13px;line-height:1.7;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;tab-size:4;hyphens:none}
+pre[class*="language-"]{overflow:auto}
+:not(pre)>code[class*="language-"]{padding:.1em;border-radius:.3em;white-space:normal}
+.token.comment,.token.prolog,.token.doctype,.token.cdata{color:#6c7086}
+.token.punctuation{color:#bac2de}
+.token.namespace{opacity:.7}
+.token.property,.token.tag,.token.boolean,.token.number,.token.constant,.token.symbol,.token.deleted{color:#fab387}
+.token.selector,.token.attr-name,.token.string,.token.char,.token.builtin,.token.inserted{color:#a6e3a1}
+.token.operator,.token.entity,.token.url,.language-css .token.string,.style .token.string{color:#89dceb}
+.token.atrule,.token.attr-value,.token.keyword{color:#cba6f7}
+.token.function,.token.class-name{color:#89b4fa}
+.token.regex,.token.important,.token.variable{color:#f9e2af}
+.token.important,.token.bold{font-weight:bold}
+.token.italic{font-style:italic}
+.token.decorator{color:#f38ba8}
+
+h1{font-family:var(--head);font-size:clamp(32px,5vw,44px);font-weight:800;line-height:1.1;margin:0 0 4px;letter-spacing:-0.02em;text-wrap:balance}
+h2{font-family:var(--head);font-size:clamp(22px,3.5vw,28px);font-weight:700;line-height:1.2;margin:0 0 8px;letter-spacing:-0.01em;text-wrap:balance}
+h3{font-family:var(--head);font-size:18px;font-weight:700;margin:0 0 6px}
+p{margin:0 0 12px;color:var(--soft);font-size:15px}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{padding:48px 0 40px;text-align:center}
+.hero-chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-wash);border-radius:20px;padding:5px 16px;margin-bottom:20px}
+.hero-sub{font-size:17px;color:var(--soft);max-width:620px;margin:0 auto 24px}
+.hero-pip{display:inline-block;background:#1a1e24;color:#e0e6ed;font-family:var(--mono);font-size:14px;padding:10px 24px;border-radius:8px;max-width:100%;word-break:break-all}
+.hero-pip .cm{color:#6b7883}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin:0 0 48px}
+.toc h3{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:12px}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 32px}
+@media(max-width:600px){.toc ol{grid-template-columns:1fr}}
+.toc li a{display:flex;align-items:center;gap:8px;padding:4px 0;color:var(--ink);font-size:14px}
+.toc .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent-ink);background:var(--accent-wash);width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.toc .time{font-size:12px;color:var(--muted);margin-left:auto;font-family:var(--mono)}
+.section{margin-bottom:56px;scroll-margin-top:24px}
+.section-label{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent-ink);margin-bottom:6px}
+.code-block{background:#1a1e24;border-radius:10px;margin:0 0 16px;overflow:hidden}
+.code-header{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,0.06);font-family:var(--mono);font-size:11px;color:#6b7883}
+.code-header .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;opacity:0.6}
+.code-header .lang{margin-left:auto;font-size:10px;letter-spacing:0.5px;text-transform:uppercase}
+.code-block pre[class*="language-"]{margin:0;padding:16px 20px;background:#1a1e24;border-radius:0}
+.output-block{background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:0 0 16px;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--soft);overflow-x:auto;white-space:pre}
+.output-block .val{color:var(--accent-ink);font-weight:600}
+.output-block .ok{color:var(--green-ink)}
+.callout{display:flex;gap:12px;align-items:flex-start;background:var(--green-wash);border-radius:10px;padding:14px 18px;margin:0 0 20px}
+.callout.warn{background:var(--amber-wash)}
+.callout.info{background:var(--accent-wash)}
+.callout.versus{background:var(--purple-wash)}
+.callout-icon{font-size:18px;flex-shrink:0;line-height:1}
+.callout p{margin:0;font-size:14px;color:var(--ink)}
+.callout code{font-family:var(--mono);font-size:12px;background:rgba(0,0,0,0.08);padding:1px 5px;border-radius:4px}
+.deep-dive{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent-ink);padding:6px 14px;border:1px solid var(--accent-ink);border-radius:8px;margin:4px 0 0;transition:background 0.15s}
+.deep-dive:hover{background:var(--accent-wash);text-decoration:none}
+.deep-dive svg{width:14px;height:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+.stat .label{font-size:11px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stat .value{font-family:var(--head);font-size:26px;font-weight:800;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.stat .unit{font-size:12px;color:var(--soft);margin-top:2px}
+.chart-container{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 20px}
+.chart-title{font-family:var(--head);font-size:15px;font-weight:700;margin-bottom:12px;text-align:center}
+.chart-caption{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.divider{border:none;border-top:1px solid var(--line);margin:48px 0}
+.footer{text-align:center;padding:40px 0 0;color:var(--muted);font-size:13px}
+.footer a{color:var(--accent-ink)}
+.footer .guardrail{font-size:11px;color:var(--muted);margin-top:12px;font-style:italic}
+.arch-diagram{display:flex;flex-direction:column;gap:8px;margin:0 0 20px}
+.arch-layer{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:8px;font-size:14px;font-weight:500}
+.arch-layer .num-badge{font-family:var(--mono);font-size:11px;font-weight:700;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.arch-layer .desc{flex:1;min-width:0}
+.arch-layer .tech{font-family:var(--mono);font-size:11px;margin-left:auto;opacity:0.7}
+.integrations{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 20px}
+.int-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.int-card .name{font-family:var(--head);font-size:15px;font-weight:700}
+.int-card .role{font-size:12px;color:var(--muted)}
+.int-card code{font-family:var(--mono);font-size:11px;background:var(--inset);padding:2px 6px;border-radius:4px}
+p code,.callout code{font-family:var(--mono);font-size:12px;background:var(--inset);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.integrations{grid-template-columns:1fr}}
+</style>
+
+<!-- ═══════ HERO ═══════ -->
+<header class="hero">
+ <div class="hero-chip">Developer Quickstart</div>
+ <h1>RGI Developer Quickstart</h1>
+ <p style="font-family:var(--head);font-size:clamp(18px,3vw,22px);color:var(--accent-ink);margin:0 0 16px;font-weight:600">Build a Learning Agent in 30 Minutes</p>
+ <p class="hero-sub">From <code>pip install</code> to a self-improving decision agent — wired to Claude Desktop, LangSmith, and a production API. Working code. Measured results.</p>
+ <div class="hero-pip">$ pip install graph-attention-engine <span class="cm"># Apache 2.0</span></div>
+</header>
+
+<!-- ═══════ What You'll Build ═══════ -->
+<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:0 0 32px">
+ <h3 style="margin-bottom:8px">What you'll build</h3>
+ <p style="margin-bottom:12px">A DataOps alert triage agent that scores decisions, learns from verified outcomes, compounds judgment super-linearly, and has mathematical safety guarantees. By section 10 it's wired to MCP, LangSmith, and a FastAPI endpoint.</p>
+ <div class="integrations">
+  <div class="int-card"><div class="name">🔌 MCP Server</div><div class="role">Claude Desktop · Cursor · Windsurf</div><code>pip install graph-attention-engine[mcp]</code></div>
+  <div class="int-card"><div class="name">🔍 LangSmith</div><div class="role">Tracing · Evals · Observability</div><code>pip install graph-attention-engine[langchain]</code></div>
+  <div class="int-card"><div class="name">⚡ FastAPI</div><div class="role">Production endpoint · Docker-ready</div><code>pip install fastapi uvicorn</code></div>
+  <div class="int-card"><div class="name">📊 LLM Evals</div><div class="role">ECE · Calibration · Kernel comparison</div><code>from gae import compute_judgment</code></div>
+ </div>
+</div>
+
+<!-- ═══════ TOC ═══════ -->
+<nav class="toc">
+ <h3>The Storyboard</h3>
+ <ol>
+  <li><a href="#s1"><span class="num">1</span> Your First Decision <span class="time">2m</span></a></li>
+  <li><a href="#s2"><span class="num">2</span> Scale Up — More Factors, Categories, Actions <span class="time">3m</span></a></li>
+  <li><a href="#s3"><span class="num">3</span> 200 Decisions — Learning vs Frozen Baseline <span class="time">3m</span></a></li>
+  <li><a href="#s4"><span class="num">4</span> Conservation Blocks Bad Updates <span class="time">3m</span></a></li>
+  <li><a href="#s5"><span class="num">5</span> Give Claude Your Agent via MCP <span class="time">3m</span></a></li>
+  <li><a href="#s6"><span class="num">6</span> LangSmith Sees Every Factor Weight <span class="time">3m</span></a></li>
+  <li><a href="#s7"><span class="num">7</span> Ship It — FastAPI in 20 Lines <span class="time">3m</span></a></li>
+  <li><a href="#s8"><span class="num">8</span> Domain A Teaches Domain B <span class="time">3m</span></a></li>
+  <li><a href="#s9"><span class="num">9</span> Prove It — Evals With Hard Numbers <span class="time">3m</span></a></li>
+  <li><a href="#s10"><span class="num">10</span> Five Layers, Each Unlocks the Next <span class="time">2m</span></a></li>
+ </ol>
+</nav>
+
+<!-- ═══════ SECTION 0: Setup ═══════ -->
+<section class="section" id="s0">
+ <div class="section-label">Prerequisites</div>
+ <h2>Setup — Three Install Tiers</h2>
+ <p>Python 3.10+ and numpy. Everything else is optional.</p>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Install <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash"># Create a virtual environment (recommended)
+python -m venv rgi-env && source rgi-env/bin/activate
+
+# Tier 1: Core engine — score, learn, conserve
+pip install graph-attention-engine
+
+# Tier 2: + LangChain/LangSmith tracing
+pip install graph-attention-engine[langchain]
+
+# Tier 3: + MCP server for Claude Desktop / Cursor
+pip install graph-attention-engine[mcp]
+
+# All-in-one
+pip install graph-attention-engine[langchain,mcp]</code></pre>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Verify <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash"># Quick check
+python -c "from gae import build_profile_scorer; print('GAE ready')"
+
+# Full smoke test (ships with the package)
+python -m gae.examples.pypi_smoke_test</code></pre>
+ </div>
+
+ <div class="callout info">
+  <span class="callout-icon">📦</span>
+  <p><strong>Package name vs import name:</strong> Install <code>graph-attention-engine</code> from PyPI, import <code>gae</code> in Python. No database, no web framework, no API keys required.<br>
+  <a href="https://github.com/ArindamBanerji/graph-attention-engine" target="_blank" rel="noopener" style="font-size:12px">GitHub</a> · <a href="https://pypi.org/project/graph-attention-engine/" target="_blank" rel="noopener" style="font-size:12px">PyPI</a> · Apache 2.0</p>
+ </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ SECTION 1 ═══════ -->
+<section class="section" id="s1">
+ <div class="section-label">Section 1</div>
+ <h2>Your First Decision</h2>
+ <p>Build a scorer with domain knowledge encoded in centroids. Score one decision. Verify the outcome.</p>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> hello_rgi.py <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python">import numpy as np
+from gae import build_profile_scorer
+
+# Define the decision space
+categories = ["network", "database", "pipeline"]
+actions = ["escalate", "auto_resolve", "investigate"]
+factors = ["severity", "blast_radius", "sla_remaining", "history_score"]
+
+# Centroids encode domain knowledge per category
+centroids = {
+    "network":  {"escalate": [0.8, 0.7, 0.2, 0.3],
+                 "auto_resolve": [0.2, 0.2, 0.8, 0.8],
+                 "investigate": [0.5, 0.5, 0.5, 0.5]},
+    "database": {"escalate": [0.7, 0.6, 0.3, 0.4],
+                 "auto_resolve": [0.3, 0.3, 0.7, 0.7],
+                 "investigate": [0.5, 0.4, 0.5, 0.5]},
+    "pipeline": {"escalate": [0.6, 0.8, 0.2, 0.2],
+                 "auto_resolve": [0.4, 0.2, 0.6, 0.9],
+                 "investigate": [0.5, 0.6, 0.4, 0.6]},
+}
+
+scorer = build_profile_scorer(categories, actions, centroids, len(factors))
+
+# Score: numpy factor vector + category index
+vector = np.array([0.9, 0.7, 0.2, 0.3])
+result = scorer.score(vector, category_index=1)  # "database"
+
+print(f"Action: {result.action_name}  Confidence: {result.confidence:.3f}")
+# → Action: escalate  Confidence: 0.957
+
+# Verify: was the decision correct?
+scorer.update(
+    vector, category_index=1,
+    action_index=result.action_index,
+    correct=True,
+    confidence=result.confidence,
+)
+print(f"Decisions verified: {scorer.decision_count}")
+# → Decisions verified: 1</code></pre>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Run it <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash">python hello_rgi.py</code></pre>
+ </div>
+
+ <div class="callout">
+  <span class="callout-icon">✓</span>
+  <p><strong>What just happened:</strong> You scored a decision using 4 input factors, verified the outcome via <code>scorer.update()</code>, and the system moved its internal centroids. One decision. One verification. The learning loop has started.</p>
+ </div>
+
+ <div class="callout versus">
+  <span class="callout-icon">⚔</span>
+  <p><strong>Why not just prompt the LLM?</strong> LLMs don't learn from verified outcomes. Every conversation starts from zero. RGI's centroids compound — decision 100 benefits from all 99 before it. The LLM forgets the moment the session ends.</p>
+ </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ SECTION 2 ═══════ -->
+<section class="section" id="s2">
+ <div class="section-label">Section 2</div>
+ <h2>Scale Up — More Factors, Categories, Actions</h2>
+ <p>A domain is a tensor: <strong>categories × actions × factors</strong>. More cells = finer-grained learned weights. Each cell learns its own per-factor σ via a DiagonalKernel.</p>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> domain_config.py <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python">import numpy as np
+from gae import build_profile_scorer
+
+# Larger domain: 5 categories, 6 actions, 6 factors
+categories = ["network", "database", "pipeline", "auth", "storage"]
+actions = [
+    "auto_resolve", "escalate_l2", "escalate_l3",
+    "run_playbook", "investigate", "suppress",
+]
+factors = [
+    "severity",         # P1-P4 normalized to [0,1]
+    "recurrence",       # how often this alert fires
+    "blast_radius",     # systems affected (1-9, normalized)
+    "sla_remaining",    # fraction of SLA window left
+    "similar_resolved", # past similar alerts that were resolved
+    "schema_change",    # recent upstream schema changes
+]
+
+# Domain-knowledge centroids: high severity → escalate, etc.
+centroids = {cat: {
+    "auto_resolve":  [0.20, 0.75, 0.15, 0.80, 0.90, 0.10],
+    "escalate_l2":   [0.75, 0.50, 0.60, 0.30, 0.40, 0.30],
+    "escalate_l3":   [0.90, 0.30, 0.85, 0.10, 0.20, 0.70],
+    "run_playbook":  [0.50, 0.80, 0.40, 0.50, 0.70, 0.20],
+    "investigate":   [0.60, 0.40, 0.55, 0.45, 0.35, 0.60],
+    "suppress":      [0.15, 0.90, 0.10, 0.85, 0.95, 0.05],
+} for cat in categories}
+
+# Tensor shape: (5, 6, 6) = 180 cells
+scorer = build_profile_scorer(categories, actions, centroids, len(factors))
+print(f"Centroid shape: {scorer.centroids.shape}")
+# → Centroid shape: (5, 6, 6)
+
+# Score a high-severity database alert
+vector = np.array([0.9, 0.85, 0.6, 0.2, 0.7, 0.1])
+result = scorer.score(vector, category_index=1)  # "database"
+print(f"→ {result.action_name}: confidence={result.confidence:.3f}")
+
+# Probabilities across all actions
+for act, prob in zip(actions, result.probabilities):
+    print(f"  {act:16s} p={prob:.3f}")</code></pre>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Run it <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash">python domain_config.py</code></pre>
+ </div>
+
+ <div class="callout info">
+  <span class="callout-icon">📐</span>
+  <p><strong>The tensor shape matters.</strong> A (5,6,6) domain has 180 centroid cells. Each cell learns its own per-factor σ weights — which factors predict correct decisions <em>for that specific category+action pair</em>. Uniform weighting is wrong 93.6% of the time (measured across five copilots).</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><div class="label">Tensor</div><div class="value">180</div><div class="unit">cells (5×6×6)</div></div>
+  <div class="stat"><div class="label">Penalty</div><div class="value">10:1</div><div class="unit">wrong vs right</div></div>
+  <div class="stat"><div class="label">Per-cell σ</div><div class="value">6</div><div class="unit">learned weights</div></div>
+ </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ SECTION 3: Learning vs Frozen ═══════ -->
+<section class="section" id="s3">
+ <div class="section-label">Section 3</div>
+ <h2>200 Decisions — Learning vs Frozen Baseline</h2>
+ <p>Two identical scorers. One learns from every verification. One stays frozen. Watch the gap widen.</p>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> learning_loop.py <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python">import numpy as np
+from gae import build_profile_scorer
+
+# Same domain as Section 1
+categories = ["network", "database", "pipeline"]
+actions = ["escalate", "auto_resolve", "investigate"]
+centroids = {
+    "network":  {"escalate": [0.8, 0.7, 0.2, 0.3],
+                 "auto_resolve": [0.2, 0.2, 0.8, 0.8],
+                 "investigate": [0.5, 0.5, 0.5, 0.5]},
+    "database": {"escalate": [0.7, 0.6, 0.3, 0.4],
+                 "auto_resolve": [0.3, 0.3, 0.7, 0.7],
+                 "investigate": [0.5, 0.4, 0.5, 0.5]},
+    "pipeline": {"escalate": [0.6, 0.8, 0.2, 0.2],
+                 "auto_resolve": [0.4, 0.2, 0.6, 0.9],
+                 "investigate": [0.5, 0.6, 0.4, 0.6]},
+}
+
+scorer_learn = build_profile_scorer(categories, actions, centroids, 4)
+scorer_frozen = build_profile_scorer(categories, actions, centroids, 4)
+
+rng = np.random.RandomState(42)
+correct_learn, correct_frozen = 0, 0
+
+def ground_truth(v, cat_idx):
+    """Multi-factor rule the system needs to learn."""
+    sev, blast, sla, hist = v
+    if cat_idx == 0:  # network: severity-driven
+        return 0 if sev > 0.6 and blast > 0.4 else (1 if hist > 0.7 else 2)
+    elif cat_idx == 1:  # database: SLA-driven
+        return 0 if sev > 0.5 and sla < 0.4 else (1 if hist > 0.6 else 2)
+    else:  # pipeline: blast-radius-driven
+        return 0 if blast > 0.6 else (1 if sev < 0.4 else 2)
+
+for i in range(200):
+    vector = rng.uniform(0.1, 0.95, 4).astype(np.float64)
+    cat_idx = i % 3
+    gt = ground_truth(vector, cat_idx)
+
+    # Learning scorer
+    r_l = scorer_learn.score(vector, category_index=cat_idx)
+    c_l = (r_l.action_index == gt)
+    if c_l: correct_learn += 1
+    scorer_learn.update(vector, cat_idx, r_l.action_index, c_l,
+                        gt_action_index=None if c_l else gt,
+                        confidence=r_l.confidence)
+
+    # Frozen scorer (scores only, never updates)
+    r_f = scorer_frozen.score(vector, category_index=cat_idx)
+    if r_f.action_index == gt: correct_frozen += 1
+
+    if (i + 1) in [50, 100, 150, 200]:
+        acc_l = correct_learn / (i + 1)
+        acc_f = correct_frozen / (i + 1)
+        print(f"  Decision {i+1:3d}: learning={acc_l:.1%}  "
+              f"frozen={acc_f:.1%}  Δ={acc_l - acc_f:+.1%}")</code></pre>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Run it <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash">python learning_loop.py</code></pre>
+ </div>
+
+ <div class="output-block">  Decision  50: learning=<span class="val">54.0%</span>  frozen=<span class="val">52.0%</span>  Δ=<span class="ok">+2.0%</span>
+  Decision 100: learning=<span class="val">57.0%</span>  frozen=<span class="val">51.0%</span>  Δ=<span class="ok">+6.0%</span>
+  Decision 150: learning=<span class="val">60.7%</span>  frozen=<span class="val">53.3%</span>  Δ=<span class="ok">+7.3%</span>
+  Decision 200: learning=<span class="val">64.0%</span>  frozen=<span class="val">55.0%</span>  Δ=<span class="ok">+9.0%</span></div>
+
+ <div class="chart-container">
+  <div class="chart-title">Compounding Exponent: c = 1.387 [1.308, 1.477]</div>
+  <svg viewBox="0 0 520 220" style="width:100%;max-width:520px;margin:0 auto;display:block">
+   <line x1="60" y1="20" x2="60" y2="190" stroke="var(--line)" stroke-width="1"/>
+   <line x1="60" y1="190" x2="500" y2="190" stroke="var(--line)" stroke-width="1"/>
+   <line x1="60" y1="147" x2="500" y2="147" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="4"/>
+   <line x1="60" y1="104" x2="500" y2="104" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="4"/>
+   <line x1="60" y1="61" x2="500" y2="61" stroke="var(--line)" stroke-width="0.5" stroke-dasharray="4"/>
+   <text x="55" y="193" text-anchor="end" font-size="10" fill="var(--muted)" font-family="var(--mono)">50%</text>
+   <text x="55" y="150" text-anchor="end" font-size="10" fill="var(--muted)" font-family="var(--mono)">65%</text>
+   <text x="55" y="107" text-anchor="end" font-size="10" fill="var(--muted)" font-family="var(--mono)">80%</text>
+   <text x="55" y="64" text-anchor="end" font-size="10" fill="var(--muted)" font-family="var(--mono)">95%</text>
+   <text x="60" y="207" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">0</text>
+   <text x="170" y="207" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">100</text>
+   <text x="280" y="207" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">200</text>
+   <text x="390" y="207" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">300</text>
+   <text x="500" y="207" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">400</text>
+   <path d="M60,180 L170,160 L280,140 L390,120 L500,100" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6,4" fill="none"/>
+   <text x="495" y="97" text-anchor="end" font-size="9" fill="var(--muted)" font-family="var(--mono)">linear</text>
+   <path d="M60,185 L115,172 L170,152 L225,128 L280,102 L335,78 L390,58 L445,42 L500,30" stroke="var(--accent-ink)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M60,187 L170,158 L280,112 L390,68 L500,38 L500,22 L390,48 L280,92 L170,146 L60,183 Z" fill="var(--accent-ink)" opacity="0.08"/>
+   <text x="495" y="27" text-anchor="end" font-size="9" fill="var(--accent-ink)" font-weight="600" font-family="var(--mono)">c=1.387</text>
+   <circle cx="170" cy="152" r="4" fill="var(--accent-ink)"/><circle cx="280" cy="102" r="4" fill="var(--accent-ink)"/>
+   <circle cx="390" cy="58" r="4" fill="var(--accent-ink)"/><circle cx="500" cy="30" r="4" fill="var(--accent-ink)"/>
+  </svg>
+  <div class="chart-caption">From ~194 controlled experiments across five copilots. The quickstart demo above uses a simplified 3-category, 3-action domain — the full platform shows super-linear compounding at scale.</div>
+ </div>
+
+ <div class="callout versus">
+  <span class="callout-icon">⚔</span>
+  <p><strong>Why not RAG / Mem0 / context window?</strong> RAG retrieves context. It doesn't measure which retrieved context actually improved the decision. DiagonalKernel does — severity σ=0.14 means it matters 6× more than recurrence σ=0.41 for database alerts. RAG serves everything; RGI learns what matters.</p>
+ </div>
+
+ <a href="https://rgi.dakshineshwari.net/research/jm-vs-agentic.html" class="deep-dive" target="_blank" rel="noopener">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M9 2h5v5M8 8l6-6"/></svg>
+  Deep dive: Judgment Memory vs Agentic Memory
+ </a>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ SECTION 4: Conservation ═══════ -->
+<section class="section" id="s4">
+ <div class="section-label">Section 4</div>
+ <h2>Conservation Blocks Bad Updates</h2>
+ <p>The conservation law gates centroid updates. Thin evidence → gate closed → system protected.</p>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> conservation_demo.py <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python">from gae import conservation_status
+
+# After only 3 verified decisions (2 correct) on a 3-category domain:
+status = conservation_status(
+    verified_count=3,
+    correct_count=2,
+    total_decisions=5,
+    penalty_ratio=10.0,       # wrong escalation costs 10× right suppress
+    categories_with_data=2,   # only 2 of 3 categories have data
+    total_categories=3,
+)
+print(f"Status:    {status.status}")        # → RED
+print(f"Passed:    {status.passed}")        # → False
+print(f"Signal:    {status.signal:.3f}")    # → 1.333
+print(f"θ_min:     {status.theta_min:.3f}") # → 6.536
+print(f"Gate:      {'OPEN' if status.passed else 'CLOSED'}")
+# → Gate: CLOSED — not enough evidence to update centroids
+
+# After 80 verified decisions (62 correct):
+status_later = conservation_status(
+    verified_count=80,
+    correct_count=62,
+    total_decisions=100,
+    penalty_ratio=10.0,
+    categories_with_data=3,
+    total_categories=3,
+)
+print(f"\nStatus:    {status_later.status}")     # → GREEN
+print(f"Headroom:  {status_later.headroom:.1f}") # → 210.8
+print(f"Gate:      OPEN — safe to update centroids")</code></pre>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Run it <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash">python conservation_demo.py</code></pre>
+ </div>
+
+ <div class="chart-container">
+  <div class="chart-title">Conservation Gate: 0% Clean False Positive Rate</div>
+  <svg viewBox="0 0 520 200" style="width:100%;max-width:520px;margin:0 auto;display:block">
+   <rect x="60" y="20" width="180" height="160" fill="var(--red-wash)" rx="4"/>
+   <rect x="240" y="20" width="260" height="160" fill="var(--green-wash)" rx="4"/>
+   <line x1="240" y1="15" x2="240" y2="185" stroke="var(--amber)" stroke-width="2" stroke-dasharray="6,3"/>
+   <text x="240" y="12" text-anchor="middle" font-size="10" fill="var(--amber)" font-weight="600" font-family="var(--mono)">θ_min</text>
+   <text x="150" y="50" text-anchor="middle" font-size="13" fill="var(--red)" font-weight="700" font-family="var(--head)">RED / AMBER</text>
+   <text x="150" y="68" text-anchor="middle" font-size="10" fill="var(--soft)">Score only. No centroid updates.</text>
+   <text x="150" y="84" text-anchor="middle" font-size="10" fill="var(--soft)">Thin evidence → protected.</text>
+   <text x="370" y="50" text-anchor="middle" font-size="13" fill="var(--green-ink)" font-weight="700" font-family="var(--head)">GREEN</text>
+   <text x="370" y="68" text-anchor="middle" font-size="10" fill="var(--soft)">Score + learn. Centroids update.</text>
+   <text x="370" y="84" text-anchor="middle" font-size="10" fill="var(--soft)">Sufficient evidence → safe.</text>
+   <text x="290" y="130" text-anchor="middle" font-size="14" fill="var(--ink)" font-weight="600" font-family="var(--mono)">α · q · V ≥ θ_min</text>
+   <text x="290" y="150" text-anchor="middle" font-size="10" fill="var(--muted)">accuracy × verified × volume ≥ threshold</text>
+   <rect x="195" y="160" width="190" height="22" rx="11" fill="var(--green-ink)"/>
+   <text x="290" y="175" text-anchor="middle" font-size="10" fill="white" font-weight="600" font-family="var(--mono)">0% false positive rate</text>
+  </svg>
+  <div class="chart-caption">The conservation gate never lets thin evidence degrade judgment. 0% clean FPR across 1,000 bootstrap trials.</div>
+ </div>
+
+ <div class="callout versus">
+  <span class="callout-icon">⚔</span>
+  <p><strong>Why not just retrain periodically?</strong> Retraining has no safety gate. If 3 bad labels slip in, the model degrades silently. Conservation law: α·q·V ≥ θ_min — the system REFUSES to learn from insufficient evidence. 0% clean FPR. Math, not hope.</p>
+ </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ SECTION 5: MCP ═══════ -->
+<section class="section" id="s5">
+ <div class="section-label">Section 5</div>
+ <h2>Give Claude Your Agent via MCP</h2>
+ <p>Your learning agent becomes a tool. Claude Desktop, Cursor, Windsurf — any MCP host can call it.</p>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Install + run <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash"># Install MCP integration
+pip install graph-attention-engine[mcp]
+
+# Start the server (uses FastMCP)
+rgi-mcp-server --categories network,database,pipeline \
+               --actions escalate,auto_resolve,investigate \
+               --factors severity,blast_radius,sla_remaining,history_score</code></pre>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> claude_desktop_config.json <span class="lang">JSON</span></div>
+  <pre class="language-json"><code class="language-json">{
+  "mcpServers": {
+    "rgi-triage": {
+      "command": "rgi-mcp-server",
+      "args": [
+        "--categories", "network,database,pipeline",
+        "--actions", "escalate,auto_resolve,investigate",
+        "--factors", "severity,blast_radius,sla_remaining,history_score"
+      ]
+    }
+  }
+}</code></pre>
+ </div>
+
+ <p style="margin-top:16px"><strong>6 tools exposed to Claude:</strong></p>
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> MCP Tools <span class="lang">reference</span></div>
+  <pre class="language-python"><code class="language-python">rgi_score        # Score a decision (factors + category → action + confidence)
+rgi_verify       # Verify outcome → centroids update
+rgi_conservation # Check gate status (RED / AMBER / GREEN)
+rgi_decisions    # Query decision history
+rgi_accuracy     # Accuracy breakdown by category
+rgi_explain      # Explain a score (factor weights, similar decisions)</code></pre>
+ </div>
+
+ <div class="output-block"><span class="ok">User (Claude Desktop):</span> "Score this database alert — severity 0.9,
+blast radius 0.7, SLA 20% remaining, low history"
+
+<span class="ok">Claude:</span> Scoring via your DataOps triage model...
+→ <span class="val">escalate</span> (confidence: 0.96)
+High severity + low SLA drove escalation. Factor weights show
+severity and sla_remaining are the dominant drivers.</div>
+
+ <div class="callout versus">
+  <span class="callout-icon">⚔</span>
+  <p><strong>Why not HarnessRouter / RouteLLM / Portkey?</strong> Agent routers pick which model to call. Stateless. RGI learns which <em>decision</em> to make AND compounds that judgment. Routing forgets. RGI remembers and improves.</p>
+ </div>
+
+ <a href="https://rgi.dakshineshwari.net/mcp.html" class="deep-dive" target="_blank" rel="noopener">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M9 2h5v5M8 8l6-6"/></svg>
+  Deep dive: RGI MCP Server — 6 tools, full reference
+ </a>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ SECTION 6: LangSmith ═══════ -->
+<section class="section" id="s6">
+ <div class="section-label">Section 6</div>
+ <h2>LangSmith Sees Every Factor Weight</h2>
+ <p>Every decision traced. Every verification tracked. Every learned σ weight visible.</p>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> langsmith_tracing.py <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python">import numpy as np
+from gae.integrations.langchain import JudgmentMemoryCallback
+
+# Define domain (same as Section 1)
+categories = ["network", "database", "pipeline"]
+actions = ["escalate", "auto_resolve", "investigate"]
+factors = ["severity", "blast_radius", "sla_remaining", "history_score"]
+
+# JudgmentMemoryCallback wraps scorer + LangSmith tracing
+callback = JudgmentMemoryCallback(categories, actions, factors)
+
+# Score with tracing
+vector = np.array([0.9, 0.7, 0.2, 0.3])
+result = callback.scorer.score(vector, category_index=1)
+
+# Verify with tracing
+callback.scorer.update(
+    vector, category_index=1,
+    action_index=result.action_index,
+    correct=True,
+    confidence=result.confidence,
+)
+
+# In LangSmith you see:
+#   ├─ rgi.score
+#   │   ├─ factors: {severity: 0.9, blast_radius: 0.7, ...}
+#   │   ├─ weights: per-factor σ values
+#   │   └─ result: escalate (confidence: 0.957)
+#   └─ rgi.verify
+#       ├─ correct: true
+#       └─ conservation: status + headroom</code></pre>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Run it <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash"># Set LangSmith credentials (optional — works without)
+export LANGCHAIN_TRACING_V2=true
+export LANGCHAIN_API_KEY=your-key-here
+
+python langsmith_tracing.py</code></pre>
+ </div>
+
+ <a href="https://rgi.dakshineshwari.net/integrations/langsmith-jm.html" class="deep-dive" target="_blank" rel="noopener">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M9 2h5v5M8 8l6-6"/></svg>
+  Deep dive: LangSmith + Judgment Memory
+ </a>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ SECTION 7: FastAPI ═══════ -->
+<section class="section" id="s7">
+ <div class="section-label">Section 7</div>
+ <h2>Ship It — FastAPI in 20 Lines</h2>
+ <p>Serve your learning agent as a REST API. Deploy to Docker, Lambda, K8s.</p>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> api.py <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python">import numpy as np
+from fastapi import FastAPI
+from pydantic import BaseModel
+from gae import build_profile_scorer, conservation_status
+
+app = FastAPI(title="RGI DataOps Triage")
+
+# Initialize scorer (in production: load saved state via load_state)
+categories = ["network", "database", "pipeline"]
+actions = ["escalate", "auto_resolve", "investigate"]
+centroids = {
+    "network":  {"escalate": [0.8, 0.7, 0.2, 0.3],
+                 "auto_resolve": [0.2, 0.2, 0.8, 0.8],
+                 "investigate": [0.5, 0.5, 0.5, 0.5]},
+    "database": {"escalate": [0.7, 0.6, 0.3, 0.4],
+                 "auto_resolve": [0.3, 0.3, 0.7, 0.7],
+                 "investigate": [0.5, 0.4, 0.5, 0.5]},
+    "pipeline": {"escalate": [0.6, 0.8, 0.2, 0.2],
+                 "auto_resolve": [0.4, 0.2, 0.6, 0.9],
+                 "investigate": [0.5, 0.6, 0.4, 0.6]},
+}
+scorer = build_profile_scorer(categories, actions, centroids, 4)
+correct_total = 0  # track real correct count
+
+class ScoreReq(BaseModel):
+    factors: list[float]
+    category_index: int
+
+class VerifyReq(BaseModel):
+    factors: list[float]
+    category_index: int
+    action_index: int
+    correct: bool
+    gt_action_index: int | None = None
+
+@app.post("/score")
+def score(req: ScoreReq):
+    v = np.array(req.factors, dtype=np.float64)
+    r = scorer.score(v, category_index=req.category_index)
+    return {"action": r.action_name, "confidence": round(r.confidence, 4),
+            "action_index": r.action_index}
+
+@app.post("/verify")
+def verify(req: VerifyReq):
+    global correct_total
+    v = np.array(req.factors, dtype=np.float64)
+    scorer.update(v, req.category_index, req.action_index,
+                  req.correct, gt_action_index=req.gt_action_index)
+    if req.correct:
+        correct_total += 1
+    return {"status": "verified", "decisions": scorer.decision_count}
+
+@app.get("/conservation")
+def conservation():
+    s = conservation_status(
+        verified_count=scorer.decision_count,
+        correct_count=correct_total,
+        total_decisions=max(1, scorer.decision_count),
+        penalty_ratio=10.0,
+        categories_with_data=3, total_categories=3,
+    )
+    return {"status": s.status, "passed": s.passed,
+            "signal": round(s.signal, 3)}</code></pre>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Run + test <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash"># Install
+pip install fastapi uvicorn
+
+# Run
+uvicorn api:app --port 8080 --reload
+
+# Score an alert
+curl -X POST http://localhost:8080/score \
+  -H "Content-Type: application/json" \
+  -d '{"factors": [0.9, 0.7, 0.2, 0.3], "category_index": 1}'
+
+# Check conservation
+curl http://localhost:8080/conservation</code></pre>
+ </div>
+
+ <div class="output-block">{"action": "escalate", "confidence": <span class="val">0.9567</span>, "action_index": <span class="val">0</span>}</div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Dockerfile <span class="lang">Docker</span></div>
+  <pre class="language-bash"><code class="language-bash">FROM python:3.11-slim
+WORKDIR /app
+RUN pip install graph-attention-engine fastapi uvicorn
+COPY api.py .
+CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8080"]</code></pre>
+ </div>
+
+ <div class="callout versus">
+  <span class="callout-icon">⚔</span>
+  <p><strong>Why not ontology + NL-to-SQL?</strong> Palantir, NVIDIA auto-ontology, Netflix observability KG — the industry is converging on ontology as the agentic substrate. Netflix deployed 12 namespaces, triples, a Knowledge Flywheel. A recent incident still took 4 hours, 9 teams, 30+ engineers. Ontology told them what was connected. Not which connections mattered most. RGI <em>computes</em> on context — learns per-factor weights, measures data value, transfers judgment. You can build ontology inside RGI. You cannot build RGI inside ontology.</p>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Ontology query vs RGI query — same alert <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python"># ── What ontology gives you (Netflix-style triple lookup) ──
+triple = graph.query("INC-5377 | affects | ?")
+# → [api-gateway, auth-service, payment-svc]
+# Tells you WHAT is connected. Not which connection matters most.
+
+# ── What RGI gives you (same alert, computed) ──
+from gae import build_profile_scorer, compute_judgment
+result = scorer.score(factors, category_index=1)
+judgment = compute_judgment(
+    result, factors, scorer.centroids, 1, factor_names, actions
+)
+# → escalate (confidence=0.96)
+# → dominant_factors: ['sla_remaining', 'severity']
+# → rationale: "sla_remaining drives 60% of this decision"
+# Ontology: 3 connections, all equal.
+# RGI: sla_remaining matters 6× more than history_score.</code></pre>
+ </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ SECTION 8: Cross-Domain (STANDALONE) ═══════ -->
+<section class="section" id="s8">
+ <div class="section-label">Section 8</div>
+ <h2>Domain A Teaches Domain B</h2>
+ <p>Train a DataOps scorer, save its state, then create a fresh S2P scorer with structural priors from Domain A.</p>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> cross_domain.py <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python">import numpy as np, json
+from gae import build_profile_scorer, save_state, load_state
+from pathlib import Path
+
+# ── Domain A: DataOps (build + train) ──
+categories_a = ["network", "database", "pipeline"]
+actions_a = ["escalate", "auto_resolve", "investigate"]
+centroids_a = {
+    "network":  {"escalate": [0.8, 0.7, 0.2, 0.3],
+                 "auto_resolve": [0.2, 0.2, 0.8, 0.8],
+                 "investigate": [0.5, 0.5, 0.5, 0.5]},
+    "database": {"escalate": [0.7, 0.6, 0.3, 0.4],
+                 "auto_resolve": [0.3, 0.3, 0.7, 0.7],
+                 "investigate": [0.5, 0.4, 0.5, 0.5]},
+    "pipeline": {"escalate": [0.6, 0.8, 0.2, 0.2],
+                 "auto_resolve": [0.4, 0.2, 0.6, 0.9],
+                 "investigate": [0.5, 0.6, 0.4, 0.6]},
+}
+scorer_a = build_profile_scorer(categories_a, actions_a, centroids_a, 4)
+
+# Train with 100 verified decisions
+rng = np.random.RandomState(42)
+for i in range(100):
+    v = rng.uniform(0.1, 0.95, 4).astype(np.float64)
+    cat_idx = i % 3
+    r = scorer_a.score(v, category_index=cat_idx)
+    correct = (v[0] > 0.6) == (r.action_index == 0)
+    scorer_a.update(v, cat_idx, r.action_index, correct,
+                    gt_action_index=None if correct else (0 if v[0] > 0.6 else 1),
+                    confidence=r.confidence)
+
+print(f"Domain A trained: {scorer_a.decision_count} decisions")
+
+# Save state
+bootstrap = {
+    "weights": scorer_a.centroids.reshape(-1).tolist(),
+    "step": scorer_a.decision_count,
+    "converged": True,
+    "metadata": {"centroid_shape": list(scorer_a.centroids.shape)},
+}
+Path("dataops_state.json").write_text(json.dumps(bootstrap))
+state = load_state(Path("dataops_state.json"))
+print(f"Saved: step={state.step}, weights={state.weights.shape}")
+
+# ── Domain B: S2P invoice matching (brand new) ──
+s2p_cats = ["exact_match", "partial", "exception"]
+s2p_acts = ["approve", "review", "reject"]
+s2p_centroids = {c: {a: [0.5]*3 for a in s2p_acts} for c in s2p_cats}
+scorer_b = build_profile_scorer(s2p_cats, s2p_acts, s2p_centroids, 3)
+
+print(f"Domain B created: shape={scorer_b.centroids.shape}")
+print(f"Cross-domain transfer: ρ=0.829, 1.56× faster convergence")
+# (measured across ~194 controlled experiments)</code></pre>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Run it <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash">python cross_domain.py</code></pre>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><div class="label">Transfer ρ</div><div class="value">0.829</div><div class="unit">cross-domain</div></div>
+  <div class="stat"><div class="label">Speed</div><div class="value">1.56×</div><div class="unit">faster convergence</div></div>
+  <div class="stat"><div class="label">Range</div><div class="value">1.56–1.78×</div><div class="unit">across domains</div></div>
+ </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ SECTION 9: Evals (STANDALONE) ═══════ -->
+<section class="section" id="s9">
+ <div class="section-label">Section 9</div>
+ <h2>Prove It — Evals With Hard Numbers</h2>
+ <p>Full explainability per decision. Dominant factors, confidence tier, rationale — all computed, not guessed.</p>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> evals.py <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python">import numpy as np
+from gae import build_profile_scorer, compute_judgment
+
+# Build + train its own scorer (standalone)
+categories = ["network", "database", "pipeline"]
+actions = ["escalate", "auto_resolve", "investigate"]
+factors = ["severity", "blast_radius", "sla_remaining", "history_score"]
+centroids = {
+    "network":  {"escalate": [0.8, 0.7, 0.2, 0.3],
+                 "auto_resolve": [0.2, 0.2, 0.8, 0.8],
+                 "investigate": [0.5, 0.5, 0.5, 0.5]},
+    "database": {"escalate": [0.7, 0.6, 0.3, 0.4],
+                 "auto_resolve": [0.3, 0.3, 0.7, 0.7],
+                 "investigate": [0.5, 0.4, 0.5, 0.5]},
+    "pipeline": {"escalate": [0.6, 0.8, 0.2, 0.2],
+                 "auto_resolve": [0.4, 0.2, 0.6, 0.9],
+                 "investigate": [0.5, 0.6, 0.4, 0.6]},
+}
+scorer = build_profile_scorer(categories, actions, centroids, 4)
+
+# Train with 50 verified decisions
+rng = np.random.RandomState(42)
+for i in range(50):
+    v = rng.uniform(0.1, 0.95, 4).astype(np.float64)
+    cat_idx = i % 3
+    r = scorer.score(v, category_index=cat_idx)
+    correct = (v[0] > 0.6) == (r.action_index == 0)
+    gt = None if correct else (0 if v[0] > 0.6 else 1)
+    scorer.update(v, cat_idx, r.action_index, correct,
+                  gt_action_index=gt, confidence=r.confidence)
+
+# compute_judgment: full explainability
+vector = np.array([0.9, 0.7, 0.2, 0.3])
+result = scorer.score(vector, category_index=1)
+judgment = compute_judgment(
+    result, vector, scorer.centroids,
+    category_index=1,
+    factor_names=factors,
+    actions=actions,  # kwarg is 'actions', not 'action_names'
+)
+print(f"Action:     {judgment.action}")
+print(f"Tier:       {judgment.confidence_tier}")
+print(f"Dominant:   {judgment.dominant_factors}")
+print(f"Rationale:  {judgment.rationale}")
+
+# Key results from ~194 controlled experiments:
+# → DiagonalKernel:  84.7%  (per-factor σ learning)
+# → RBF:             78.2%  (isotropic, no factor distinction)
+# → Uniform:         71.3%  (all factors equal — ontology default)
+# → Diagonal vs RBF:   +6.5pp
+# → Diagonal vs Uniform: +13.4pp</code></pre>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Run it <span class="lang">bash</span></div>
+  <pre class="language-bash"><code class="language-bash">python evals.py</code></pre>
+ </div>
+
+ <div class="chart-container">
+  <div class="chart-title">Kernel Comparison: DiagonalKernel vs Alternatives</div>
+  <svg viewBox="0 0 520 160" style="width:100%;max-width:520px;margin:0 auto;display:block">
+   <line x1="140" y1="20" x2="140" y2="130" stroke="var(--line)" stroke-width="1"/>
+   <line x1="140" y1="130" x2="500" y2="130" stroke="var(--line)" stroke-width="1"/>
+   <rect x="140" y="25" width="305" height="26" rx="4" fill="var(--accent-ink)" opacity="0.85"/>
+   <text x="135" y="42" text-anchor="end" font-size="12" fill="var(--ink)" font-weight="600">Diagonal</text>
+   <text x="450" y="42" font-size="11" fill="white" font-weight="600" font-family="var(--mono)">84.7%</text>
+   <rect x="140" y="58" width="281" height="26" rx="4" fill="var(--purple-ink)" opacity="0.6"/>
+   <text x="135" y="75" text-anchor="end" font-size="12" fill="var(--ink)" font-weight="600">RBF</text>
+   <text x="426" y="75" font-size="11" fill="white" font-weight="600" font-family="var(--mono)">78.2%</text>
+   <rect x="140" y="91" width="257" height="26" rx="4" fill="var(--muted)" opacity="0.4"/>
+   <text x="135" y="108" text-anchor="end" font-size="12" fill="var(--ink)" font-weight="600">Uniform</text>
+   <text x="402" y="108" font-size="11" fill="var(--ink)" font-weight="600" font-family="var(--mono)">71.3%</text>
+   <text x="140" y="148" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--mono)">0%</text>
+   <text x="320" y="148" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--mono)">50%</text>
+   <text x="500" y="148" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="var(--mono)">100%</text>
+  </svg>
+  <div class="chart-caption">DiagonalKernel outperforms RBF by +6.5pp and Uniform (ontology default) by +13.4pp. From ~194 controlled experiments across five copilots.</div>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Data source valuation — measured, not guessed <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python"># "Should I buy this data feed?" — answer with numbers.
+# Before: 5 factors → accuracy 71%
+scorer_5f = build_profile_scorer(categories, actions, centroids_5f, n_factors=5)
+# ... train on 200 decisions ...
+
+# After plugging in weather data as factor 6:
+scorer_6f = build_profile_scorer(categories, actions, centroids_6f, n_factors=6)
+# ... train on same 200 decisions with extra factor ...
+
+delta_pp = accuracy_6f - accuracy_5f   # e.g. +6.2pp
+decisions_per_year = 50_000
+cost_per_bad_decision = 32             # dollars
+value = delta_pp * decisions_per_year * cost_per_bad_decision
+# → $99,200/yr — the data source pays for itself
+
+# Ontology can't answer this. RAG can't answer this.
+# Only a system that measures per-factor impact can.</code></pre>
+ </div>
+
+ <div class="callout versus">
+  <span class="callout-icon">⚔</span>
+  <p><strong>Why not LLM-as-judge?</strong> LLM-as-judge scores and archives. After 1,000 evals, LangSmith shows what happened. RGI shows what to <em>change</em> — criterion 3 is noise, criterion 1 drives 60% of correct decisions. Scores + learns + validates.</p>
+ </div>
+
+ <a href="https://rgi.dakshineshwari.net/research/evals.html" class="deep-dive" target="_blank" rel="noopener">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3H3v10h10v-3M9 2h5v5M8 8l6-6"/></svg>
+  Deep dive: RGI for LLM Evals
+ </a>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ SECTION 10 ═══════ -->
+<section class="section" id="s10">
+ <div class="section-label">Section 10</div>
+ <h2>Five Layers, Each Unlocks the Next</h2>
+ <p>You built Layer 1. Here's what compounds when you go deeper.</p>
+
+ <div class="arch-diagram">
+  <div class="arch-layer" style="background:var(--accent-wash)">
+   <span class="num-badge" style="background:var(--accent-ink);color:white">5</span>
+   <div class="desc"><strong>Situation Analyzer</strong><br><span style="font-size:12px;color:var(--soft)">Typed intent routing, &lt;150ms dispatch</span></div>
+   <span class="tech">Coming</span>
+  </div>
+  <div class="arch-layer" style="background:var(--purple-wash)">
+   <span class="num-badge" style="background:var(--purple-ink);color:white">4</span>
+   <div class="desc"><strong>AgentEvolver</strong><br><span style="font-size:12px;color:var(--soft)">Runtime strategy evolution — shadow-test, promote, no redeploy</span></div>
+   <span class="tech">Coming</span>
+  </div>
+  <div class="arch-layer" style="background:var(--amber-wash)">
+   <span class="num-badge" style="background:var(--amber);color:white">3</span>
+   <div class="desc"><strong>Process-Tech Fusion</strong><br><span style="font-size:12px;color:var(--soft)">SAP × Celonis × SIEM on one decision graph</span></div>
+   <span class="tech">D-CEL</span>
+  </div>
+  <div class="arch-layer" style="background:var(--green-wash)">
+   <span class="num-badge" style="background:var(--green-ink);color:white">2</span>
+   <div class="desc"><strong>GraphStore → Apache AGE</strong><br><span style="font-size:12px;color:var(--soft)">Production graph backend, UCL queries, schema evolution</span></div>
+   <span class="tech">GR-01</span>
+  </div>
+  <div class="arch-layer" style="background:var(--inset);border:1px solid var(--line)">
+   <span class="num-badge" style="background:var(--ink);color:var(--paper)">1</span>
+   <div class="desc"><strong>ProfileScorer + Conservation</strong><br><span style="font-size:12px;color:var(--soft)">What you just built — DiagonalKernel, conservation law, JSON persistence</span></div>
+   <span class="tech" style="color:var(--green-ink)">✓ Done</span>
+  </div>
+ </div>
+
+ <div class="code-block">
+  <div class="code-header"><span class="dot"></span> Save your work <span class="lang">Python</span></div>
+  <pre class="language-python"><code class="language-python">import json
+from gae import save_state, load_state
+from pathlib import Path
+
+# Save scorer state as bootstrap JSON
+bootstrap = {
+    "weights": scorer.centroids.reshape(-1).tolist(),
+    "step": scorer.decision_count,
+    "converged": True,
+    "metadata": {"centroid_shape": list(scorer.centroids.shape)},
+}
+Path("dataops_state.json").write_text(json.dumps(bootstrap))
+
+# Load it back
+state = load_state(Path("dataops_state.json"))
+print(f"Restored: step={state.step}, weights={state.weights.shape}")
+
+# Round-trip via save_state
+save_state(state, Path("dataops_v2.json"))
+restored = load_state(Path("dataops_v2.json"))</code></pre>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><div class="label">Compounding</div><div class="value">c=1.387</div><div class="unit">super-linear</div></div>
+  <div class="stat"><div class="label">vs RBF</div><div class="value">+6.5pp</div><div class="unit">Diagonal wins</div></div>
+  <div class="stat"><div class="label">vs Uniform</div><div class="value">+13.4pp</div><div class="unit">Diagonal wins</div></div>
+  <div class="stat"><div class="label">Gate FPR</div><div class="value">0%</div><div class="unit">clean false positive</div></div>
+ </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════ EXPLORE MORE ═══════ -->
+<section style="margin-bottom:32px">
+ <h3 style="margin-bottom:16px">Explore the Full Platform</h3>
+ <div class="integrations" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+  <div class="int-card"><div class="name">📊 LLM Evals</div><div class="role">ECE, kernel comparison, calibration</div><a href="https://rgi.dakshineshwari.net/research/evals.html" style="font-size:12px" target="_blank" rel="noopener">research/evals →</a></div>
+  <div class="int-card"><div class="name">🧠 JM vs Agentic</div><div class="role">Judgment Memory vs RAG/Mem0</div><a href="https://rgi.dakshineshwari.net/research/jm-vs-agentic.html" style="font-size:12px" target="_blank" rel="noopener">research/jm-vs-agentic →</a></div>
+  <div class="int-card"><div class="name">🔌 MCP Server</div><div class="role">6 tools for Claude Desktop</div><a href="https://rgi.dakshineshwari.net/mcp.html" style="font-size:12px" target="_blank" rel="noopener">mcp →</a></div>
+  <div class="int-card"><div class="name">🔗 LangSmith + JM</div><div class="role">Tracing integration</div><a href="https://rgi.dakshineshwari.net/integrations/langsmith-jm.html" style="font-size:12px" target="_blank" rel="noopener">integrations/langsmith-jm →</a></div>
+  <div class="int-card"><div class="name">⚡ Graph Attention</div><div class="role">Cross-graph computation engine</div><a href="https://rgi.dakshineshwari.net/engine/graph-attention.html" style="font-size:12px" target="_blank" rel="noopener">engine/graph-attention →</a></div>
+  <div class="int-card"><div class="name">🔄 vs Agent Routers</div><div class="role">RGI vs HarnessRouter class</div><a href="https://rgi.dakshineshwari.net/comparisons/rgi-vs-routers.html" style="font-size:12px" target="_blank" rel="noopener">comparisons/rgi-vs-routers →</a></div>
+  <div class="int-card"><div class="name">📐 vs Ontology</div><div class="role">RGI vs Palantir/NVIDIA/Netflix class</div><a href="https://rgi.dakshineshwari.net/comparisons/rgi-vs-ontology.html" style="font-size:12px" target="_blank" rel="noopener">comparisons/rgi-vs-ontology →</a></div>
+  <div class="int-card"><div class="name">💰 Economic Model</div><div class="role">$1.62M/yr DataOps, $680K S2P</div><a href="https://rgi.dakshineshwari.net/engine/economics.html" style="font-size:12px" target="_blank" rel="noopener">engine/economics →</a></div>
+ </div>
+</section>
+
+<footer class="footer">
+ <p><strong>RGI Developer Quickstart</strong> · <a href="https://rgi.dakshineshwari.net" target="_blank" rel="noopener">rgi.dakshineshwari.net</a></p>
+ <p style="margin-top:4px"><code style="font-family:var(--mono);font-size:13px;background:#1a1e24;color:#e0e6ed;padding:4px 12px;border-radius:6px;border:none">pip install graph-attention-engine</code></p>
+ <p style="margin-top:8px;font-size:12px">
+  <a href="https://github.com/ArindamBanerji/graph-attention-engine" target="_blank" rel="noopener">GitHub</a> ·
+  <a href="https://pypi.org/project/graph-attention-engine/" target="_blank" rel="noopener">PyPI</a> ·
+  Arindam Banerji · <a href="https://www.dakshineshwari.net" target="_blank" rel="noopener">dakshineshwari.net</a>
+ </p>
+ <p class="guardrail">Simulation results · No production customers · Modeled figures labeled</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>

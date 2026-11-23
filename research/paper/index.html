@@ -1,0 +1,1080 @@
+<title>Recursive Graph Improvement: A Governed Architecture for Self-Improving Enterprise Decisions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Research publication — warm stone, teal accent, prominent section markers */
+:root {
+  --bg: #faf9f7; --bg-alt: #f0ede8; --surface: #ffffff;
+  --fg: #1c1917; --fg-sub: #57534e; --fg-muted: #a8a29e;
+  --accent: #0d6e64; --accent-hover: #0a5a52; --accent-light: #e6f7f5; --accent-wash: #0d6e640a;
+  --teal-pop: #14b8a6; --amber: #d97706;
+  --border: #e7e5e4; --border-strong: #d6d3d1;
+  --code-bg: #f3f1ec;
+  --shadow-sm: 0 1px 2px rgba(28,25,23,0.04);
+  --shadow-md: 0 4px 12px rgba(28,25,23,0.06), 0 1px 3px rgba(28,25,23,0.04);
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --display: 'Archivo', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c0a09; --bg-alt: #1a1816; --surface: #1c1917;
+  --fg: #f5f5f4; --fg-sub: #a8a29e; --fg-muted: #78716c;
+  --accent: #2dd4bf; --accent-hover: #5eead4; --accent-light: #052e2a; --accent-wash: #2dd4bf0a;
+  --teal-pop: #5eead4; --amber: #fbbf24;
+  --border: #292524; --border-strong: #44403c;
+  --code-bg: #1a1816;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.25), 0 1px 3px rgba(0,0,0,0.15);
+  color-scheme: dark;
+}}
+:root[data-theme="dark"] {
+  --bg: #0c0a09; --bg-alt: #1a1816; --surface: #1c1917;
+  --fg: #f5f5f4; --fg-sub: #a8a29e; --fg-muted: #78716c;
+  --accent: #2dd4bf; --accent-hover: #5eead4; --accent-light: #052e2a; --accent-wash: #2dd4bf0a;
+  --teal-pop: #5eead4; --amber: #fbbf24;
+  --border: #292524; --border-strong: #44403c;
+  --code-bg: #1a1816;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.25), 0 1px 3px rgba(0,0,0,0.15);
+  color-scheme: dark;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+}
+
+.paper { max-width: 740px; margin: 0 auto; padding: 56px 0 80px; }
+
+/* ── Header ── */
+.paper-header { margin-bottom: 48px; position: relative; padding-bottom: 28px; }
+.paper-header::after {
+  content: ''; display: block; width: 100%; height: 2px; position: absolute; bottom: 0; left: 0;
+  background: linear-gradient(90deg, var(--accent), var(--teal-pop), transparent);
+  border-radius: 2px;
+}
+.paper-label {
+  display: inline-block; font-family: var(--mono); font-size: 0.7rem;
+  font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 14px;
+}
+h1 {
+  font-family: var(--display); font-size: clamp(1.6rem, 4.2vw, 2.3rem);
+  font-weight: 800; line-height: 1.18; letter-spacing: -0.02em;
+  text-wrap: balance; margin-bottom: 20px; max-width: 640px;
+}
+.author-block { margin-bottom: 20px; }
+.author-name { font-size: 1rem; font-weight: 600; letter-spacing: 0.01em; }
+.author-affil { font-size: 0.85rem; color: var(--fg-sub); line-height: 1.6; }
+.author-affil a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+.author-affil a:hover { border-bottom-color: var(--accent); text-decoration: none; }
+.engine-badge {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: var(--accent-light); border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+  border-radius: 8px; padding: 10px 16px; font-size: 0.82rem; color: var(--fg-sub);
+}
+.engine-badge code { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); background: none; padding: 0; font-weight: 500; border: none; }
+.engine-badge a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+/* ── Section Nav — sticky ── */
+.section-nav {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 0;
+  padding: 12px 0; border-top: none;
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.section-nav a {
+  font-family: var(--mono); font-size: 0.68rem; font-weight: 500; color: var(--fg-muted);
+  text-decoration: none; padding: 5px 12px; border-radius: 20px;
+  background: var(--bg-alt); transition: all 0.2s; border: 1px solid transparent;
+}
+.section-nav a:hover { color: var(--surface); background: var(--accent); text-decoration: none; border-color: var(--accent); }
+
+/* ── Abstract ── */
+.abstract {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 32px 36px; margin-bottom: 56px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+.abstract::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+  background: linear-gradient(180deg, var(--accent), var(--teal-pop), var(--amber));
+  border-radius: 14px 0 0 14px;
+}
+.abstract-label {
+  font-family: var(--display); font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 14px;
+}
+.abstract p { font-size: 0.92rem; color: var(--fg-sub); line-height: 1.6; margin: 10px 0; }
+.abstract strong { color: var(--fg); }
+
+/* ── Sections ── */
+h2 {
+  font-family: var(--display); font-size: 1.35rem; font-weight: 700;
+  letter-spacing: -0.01em; line-height: 1.3; text-wrap: balance;
+  margin: 52px 0 16px; padding-top: 32px; position: relative;
+  border-top: none;
+}
+h2::before {
+  content: ''; display: block; width: 28px; height: 2px; margin-bottom: 12px;
+  background: var(--accent); border-radius: 1px; opacity: 0.4;
+}
+h2.major::before {
+  width: 56px; height: 3px; opacity: 1;
+  background: linear-gradient(90deg, var(--accent), var(--teal-pop));
+  border-radius: 2px;
+}
+h2:first-of-type { padding-top: 0; margin-top: 0; }
+h3 {
+  font-family: var(--display); font-size: 1rem; font-weight: 700;
+  margin: 32px 0 8px; color: var(--fg); letter-spacing: 0;
+}
+p { margin: 10px 0; }
+
+/* ── Blockquotes ── */
+blockquote {
+  margin: 24px 0; padding: 20px 24px;
+  background: var(--accent-light); border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
+  font-size: 0.92rem; color: var(--fg-sub); position: relative;
+}
+blockquote::before {
+  content: '"'; position: absolute; top: 8px; left: 12px;
+  font-family: var(--display); font-size: 2.5rem; line-height: 1;
+  color: var(--accent); opacity: 0.2;
+}
+blockquote strong { color: var(--fg); }
+
+/* ── Code — no border, light bg only ── */
+code {
+  font-family: var(--mono); font-size: 0.78em;
+  background: var(--code-bg); padding: 2px 6px; border-radius: 3px;
+  border: none; font-weight: 400;
+}
+
+/* ── Links ── */
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+
+/* ── Tables ── */
+.table-wrap {
+  overflow-x: auto; margin: 32px 0; border-radius: 10px;
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+table { border-collapse: collapse; width: 100%; font-size: 0.82rem; min-width: 500px; }
+th {
+  text-align: left; font-weight: 600; padding: 10px 14px;
+  background: var(--accent-light);
+  border-bottom: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  font-size: 0.72rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--accent);
+}
+td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--accent-wash); }
+
+/* ── Figures ── */
+.paper-figure {
+  margin: 40px 0; text-align: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-md);
+  transition: box-shadow 0.25s;
+}
+.paper-figure:hover { box-shadow: 0 8px 24px rgba(28,25,23,0.1), 0 2px 6px rgba(28,25,23,0.06); }
+.paper-figure img { max-width: 100%; display: block; margin: 0 auto; }
+figcaption {
+  font-size: 0.8rem; color: var(--fg-sub); padding: 14px 20px;
+  border-top: 1px solid var(--border); text-align: left;
+  font-style: normal; line-height: 1.55;
+  background: color-mix(in srgb, var(--bg-alt) 50%, var(--surface));
+}
+figcaption strong { color: var(--accent); font-weight: 600; }
+
+/* ── Equation figures ── */
+.equation {
+  margin: 32px 0; text-align: center;
+  background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--accent-light) 40%, var(--surface)));
+  border: 1px solid color-mix(in srgb, var(--accent) 12%, var(--border));
+  border-radius: 14px; padding: 28px 20px 16px; box-shadow: var(--shadow-md);
+  position: relative;
+}
+.equation::before {
+  content: ''; position: absolute; top: 0; left: 24px; right: 24px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--teal-pop), var(--accent));
+  border-radius: 0 0 2px 2px; opacity: 0.5;
+}
+.equation::after {
+  content: ''; position: absolute; bottom: 0; left: 20%; right: 20%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.1; border-radius: 1px;
+}
+.equation img { max-width: 85%; border: none; display: inline-block; }
+.equation figcaption { border-top: none; text-align: center; padding: 12px 16px 4px; font-size: 0.78rem; color: var(--fg-sub); }
+
+/* ── Placeholder figures ── */
+.placeholder .placeholder-box {
+  padding: 56px 24px; background: var(--bg-alt);
+  border: 2px dashed var(--border-strong); border-radius: 10px;
+  color: var(--fg-muted); font-style: italic; font-size: 0.85rem; text-align: center;
+}
+
+/* ── Lists ── */
+ul { margin: 14px 0 14px 24px; }
+li { margin: 6px 0; }
+
+hr {
+  border: none; height: 2px; margin: 56px 0;
+  background: linear-gradient(90deg, var(--border), var(--border-strong), var(--border));
+  border-radius: 1px;
+}
+
+/* ── Footer ── */
+.paper-footer {
+  text-align: center; padding: 56px 0 24px; position: relative;
+  color: var(--fg-muted); font-size: 0.82rem;
+}
+.paper-footer::before {
+  content: ''; display: block; width: 100%; height: 2px; margin: 0 auto 32px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--teal-pop), transparent);
+  border-radius: 2px;
+}
+.paper-footer a { color: var(--accent); }
+
+/* ── Figure sizing variants ── */
+.paper-figure.narrow { max-width: 560px; margin-left: auto; margin-right: auto; }
+.paper-figure.wide { margin-left: -20px; margin-right: -20px; max-width: calc(100% + 40px); }
+.paper-figure img { min-height: 80px; background: var(--bg-alt); }
+
+/* ── Dark mode chart dimming ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .paper-figure img { filter: brightness(0.90) contrast(1.05); border-radius: 8px; }
+  :root:not([data-theme="light"]) .equation img { filter: invert(0.88) hue-rotate(180deg) brightness(0.95); }
+  :root:not([data-theme="light"]) .paper-figure:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.2); }
+  :root:not([data-theme="light"]) figcaption { background: color-mix(in srgb, var(--bg-alt) 60%, var(--surface)); }
+  :root:not([data-theme="light"]) .progress-bar { opacity: 0.8; }
+}
+:root[data-theme="dark"] .paper-figure img { filter: brightness(0.90) contrast(1.05); border-radius: 8px; }
+:root[data-theme="dark"] .equation img { filter: invert(0.88) hue-rotate(180deg) brightness(0.95); }
+:root[data-theme="dark"] .paper-figure:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.2); }
+:root[data-theme="dark"] figcaption { background: color-mix(in srgb, var(--bg-alt) 60%, var(--surface)); }
+:root[data-theme="dark"] .progress-bar { opacity: 0.8; }
+
+/* ── color-mix fallbacks ── */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  blockquote { border-color: rgba(13, 110, 100, 0.12); }
+  th { border-bottom-color: rgba(13, 110, 100, 0.25); }
+}
+
+/* ── Reading progress bar ── */
+.progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 100;
+  background: linear-gradient(90deg, var(--accent), var(--teal-pop));
+  width: 0%; transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ── Section number badges ── */
+h2 .sec-num {
+  display: inline-block; font-family: var(--mono); font-size: 0.65rem;
+  font-weight: 600; color: var(--accent); background: var(--accent-light);
+  padding: 2px 8px; border-radius: 10px; margin-right: 8px;
+  vertical-align: 2px; letter-spacing: 0.03em;
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+/* ── Key result callouts ── */
+.key-result {
+  display: inline-block; background: var(--accent-light);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: 6px; padding: 2px 10px; font-size: 0.82rem;
+  font-weight: 600; color: var(--accent); margin: 4px 2px;
+  font-family: var(--mono);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.2rem; margin-top: 48px; padding-top: 28px; }
+  .paper { padding: 36px 0 60px; }
+  .abstract { padding: 20px 20px; }
+  table { font-size: 0.74rem; }
+  .section-nav a { font-size: 0.62rem; padding: 3px 8px; }
+  blockquote { padding: 16px 18px; }
+  .paper-figure:hover { box-shadow: var(--shadow-md); }
+}
+</style>
+
+<div class="progress-bar" id="progress"></div>
+<div class="paper">
+
+<!-- HEADER -->
+<div class="paper-header">
+  <div class="paper-label">RGI Technical Paper · v13 · November 2026</div>
+  <h1>Recursive Graph Improvement: A Governed Architecture for Self-Improving Enterprise Decisions</h1>
+  <div class="author-block">
+    <div class="author-name">Arindam Banerji</div>
+    <div class="author-affil">
+      Dakshineshwari LLC ·
+      <a href="https://rgi.dakshineshwari.net">rgi.dakshineshwari.net</a> ·
+      <a href="mailto:arindam@dakshineshwari.net">arindam@dakshineshwari.net</a>
+    </div>
+  </div>
+  <div class="engine-badge">
+    <code>pip install graph-attention-engine</code> · Apache 2.0 · 1,376 tests ·
+    <a href="https://huggingface.co/spaces/abanerji/rgi-demo-v2" target="_blank">Live demo →</a>
+  </div>
+
+  <nav class="section-nav">
+    <a href="#s0">§0 New class</a>
+    <a href="#s1">§1 Machine</a>
+    <a href="#s2">§2 Math</a>
+    <a href="#s3">§3 Investigation</a>
+    <a href="#s4">§4 Compounding</a>
+    <a href="#s5">§5 RL</a>
+    <a href="#s6">§6 Conservation</a>
+    <a href="#s7">§7 RGI</a>
+    <a href="#s8">§8 Envelope</a>
+    <a href="#s9">§9 Landscape</a>
+    <a href="#appendix">Appendix</a>
+  </nav>
+</div>
+
+<!-- ABSTRACT -->
+<div class="abstract">
+  <div class="abstract-label">Abstract</div>
+  <p>Enterprises want AI that improves with use; no risk owner will approve AI that can change its own decisions. Those two demands have been mutually exclusive — which is why the standard stack (a rented model, a knowledge graph read for retrieval, a graph of agents wired for orchestration) is frozen at deployment: it reasons once per decision and never gets better at the firm's own decisions.</p>
+  <p><strong>Recursive Graph Improvement (RGI) resolves the conflict.</strong> Its decision <em>boundary</em> reshapes from <em>verified outcomes</em> — recursion over a judgment graph, not model weights — while the decision <em>procedure</em> stays fixed and governed. RGI is distinct from recursive self-improvement (RSI) of model weights: RSI improves the model; RGI improves the decision infrastructure the model cannot reach. It is neither retrieval, orchestration, nor adaptive retrieval; it is the first architecture that gets measurably better at a firm's decisions <em>and</em> remains approvable by that firm's risk owners. The keystone: <strong>RGI compounds the firm's judgment, reinforcement learning tunes how it learns, and neither can change the decision procedure the firm signed off on.</strong></p>
+  <p>Characterized across five enterprise copilots (reference implementation: <strong>RGI platform</strong>): judgment compounds (3–21 routing points, 5/5); the advantage is firm-specific and non-transferable; a single investigation loop yields — at once — which evidence to read, how much, a better action, and a calibrated self-confidence (AUC 0.81–0.88); RL controls the enrichment loop (~6.5–6.8 points at fewer reads); conservation bounds sustained degradation; and value scales with decision complexity, so the architecture states where it applies. Results are tagged by grounding, and the magnitude on a firm's live decisions is a deployment measurement, never synthesized.</p>
+</div>
+
+<!-- HERO GRAPHIC — visual thesis -->
+<figure class="paper-figure wide">
+<img src="img/rgi_category_hero.jpg" alt="RGI — a new class of enterprise AI system" loading="lazy">
+<figcaption>RGI: the first architecture where the decision boundary compounds from verified outcomes while the decision procedure stays fixed and governed</figcaption>
+</figure>
+
+<!-- BODY — sections §0 through appendices -->
+<h2 id="s0" class="major">0. RGI is a new class of system</h2>
+<p>Enterprise AI is taxonomized today by what it does to a graph. <strong>Read</strong> systems (knowledge graphs, RAG)  retrieve what is stored. <strong>Route</strong> systems (graphs of agents, orchestration) dispatch work. Both are real  advances; both share a ceiling — the graph is structure the model reads or routes through, the reasoning is  the model's, performed once and discarded. A read system's ten-thousandth retrieval is its first; a route  system's ten-thousandth dispatch is its first. Adaptive-retrieval and active-acquisition methods push on  <em>when</em> and <em>what</em> to fetch, but they too leave the graph static: the fetching gets cleverer, the graph does  not get better at the firm's decisions.</p>
+<p><strong>RGI is a third category: Reshape.</strong> A Reshape system's decision geometry is changed by the verified outcomes of its own decisions, so its reasoning compounds — decision ten-thousand is measurably sharper than  decision one, on <em>this firm's</em> decisions. The definitional test is precise and it excludes the incumbents:</p>
+<blockquote><strong>A system is an RGI system iff</strong> (1) it reshapes the <em>decision boundary</em> (the prototype surface that assigns actions), not merely a retrieval ranking, from verified outcomes of its own decisions; and (2) that reshaping is governed by a conservation law, and the <em>decision procedure class</em> — the fixed functional form <code>a*(v) = argmin_a ‖v − μ‖²_DK</code> — is an architectural invariant the reshaping cannot alter.</blockquote>
+<figure class="paper-figure">
+<img src="img/D1_gnr_judgment_is_geometry.jpg" alt="Judgment as geometry — centroids, factor vectors, decision surface" loading="lazy">
+<figcaption>Judgment as geometry: the decision surface is a prototype classifier over learned centroids — not retrieval, not orchestration</figcaption>
+</figure>
+<p>The two clauses do distinct work. Clause (1) is about <em>what</em> reshapes: the decision <strong>boundary</strong> (the  prototype surface <code>μ</code>) moves from outcomes — not a retrieval ranking. This excludes static RAG and  orchestration, and also the harder case of an <em>adaptive</em> retriever that updates its retrieval priors from  labeled outcomes: such a system reshapes what it <em>fetches</em>, not the surface that <em>decides</em>, so it fails  clause (1) by construction of the mathematics rather than by assertion. Clause (2) is about what stays  <em>fixed</em>: the prototypes <code>μ</code> evolve, but the functional form <code>a*(v)</code> does not — that invariance is what a  risk owner approves and what the learning layers architecturally cannot cross (§6.2, §7.1). This graph-vs-weights boundary is not merely definitional: §9.1 shows empirically that a shared-weights substrate cannot even be <em>validated</em> on investigation-dependent decisions, while an explicit geometry can. RGI is the  intersection that has been empty: <strong>the decision boundary compounds from verified outcomes while the  decision procedure class stays invariant and governed.</strong> The RGI platform is its first instance.</p>
+<p><strong>Implications for the builder.</strong> RGI is also a better way to <em>build</em>. One mathematics (attention over learned geometry) spans discovery, scoring, and evidence acquisition — not three bolted-on subsystems. The  decision is a nearest-prototype computation in a low-dimensional, inspectable geometry — no language model  in the decision loop, sub-millisecond per read, and every factor's contribution auditable. And the  reasoning-depth question has a proven answer (Lemma A0, §2): iterating an operator over fixed evidence is  inert — value comes from <em>acquiring</em> the right evidence, not from deeper computation over the same evidence.  For an architect, this is a different foundation from stacking LLM calls: fewer moving parts, lower per-decision cost, and an auditable decision surface.</p>
+<p><strong>Implications for enterprise deployment.</strong> Enterprises want systems that improve with use but cannot approve automation that changes its own decision procedure — a conflict that freezes most enterprise AI at  deployment. RGI is designed to satisfy both constraints at once: the decision boundary compounds while the  decision procedure class stays invariant and conservation-governed (§6.2). The architectural property is  what this paper establishes; whether a given deployment clears a specific firm's review is for that review,  which the design is built to satisfy rather than to pre-judge.</p>
+<p>The contribution is not any single layer — each mechanism below is commoditizing on its own — but the  governed composition: a stack in which the decision boundary compounds while the decision procedure class  stays invariant. §1 lays out that stack as a running machine; the sections after zoom into each part.</p>
+<h3>0.0 Why now — the RSI conversation makes the gap visible</h3>
+<p>Recursive Self-Improvement (RSI) — AI systems that contribute to building their own successors — is no longer theoretical. Anthropic reports 80%+ of merged code is AI-written; Google's Discovery Loop (Dean et al., August 2026) automates the propose→evaluate→iterate cycle for scientific research; the literature surveys 1,250+ arXiv papers on bounded self-refinement (2024–2026). All of this improves the <em>model</em> — its weights, its training pipeline, its evaluation harness. None of it improves the <em>decision infrastructure</em> that sits between the model and the enterprise systems it targets. That gap is precisely where RGI operates: recursion over a judgment graph of verified outcomes, not model weights. The Discovery Loop validates the same architectural conviction — context-based recursion over a decision graph — on a different surface; they target ML research, RGI targets enterprise decision infrastructure.</p>
+<figure class="paper-figure">
+<img src="img/rgi_vs_rsi_v4.jpg" alt="RGI vs RSI — recursion over the judgment graph, not model weights" loading="lazy">
+<figcaption>RGI vs RSI: RSI improves the model; RGI improves the decision infrastructure the model cannot reach</figcaption>
+</figure>
+<h3>0.1 Is Reshape just online learning, or a knowledge graph that updates?</h3>
+<p>No — and this is the objection the category must survive, so it is answered here rather than deferred. A  knowledge graph that updates changes <em>what is stored</em> (facts); RGI changes <em>the geometry that decides</em>  (where the boundaries between actions are), from verified outcomes, under a gate that forbids changing the  decision procedure. Online learning updates a model's weights from streaming data — the self-poisoning  vector, and unapprovable because the decision rule drifts opaquely. RGI's recursion is over an explicit,  auditable geometry, outcome-grounded, and architecturally barred from touching the decision rule. The  distinction is the whole point: it is <em>why</em> Reshape can be both compounding and governed where the others  cannot.</p>
+<hr>
+<h2 id="s1">1. The machine: the static and dynamic architecture of RGI</h2>
+<p>Before the layer-by-layer detail, here is the whole machine in one place — its parts (the static  architecture) and how they run together on a decision (the dynamic architecture) — so that nothing below  arrives as a surprise.</p>
+<h3>The static architecture — the building blocks</h3>
+<figure class="paper-figure wide">
+<img src="img/C1_seven_mechanisms_full_architecture.jpg" alt="The full RGI architecture — seven mechanisms" loading="lazy">
+<figcaption>The full RGI architecture: seven mechanisms composed into one governed decision system</figcaption>
+</figure>
+<p>RGI is one decision system with a small, fixed set of parts. Each is a section of this paper; each is named  here with its one-line role and a domain example.</p>
+<ul>
+<li><strong>GAE — the Graph Attention Engine.</strong> The substrate: an attention-family operator over a graph, shared across discovery, scoring, and evidence acquisition. Everything else is expressed on it. <em>(All five copilots run on one GAE instance.)</em></li>
+<li><strong>The decision geometry (μ, σ, DK, τ).</strong> A prototype surface that assigns an action to a factor vector — the thing that <em>decides</em>. <em>(SOC: a login's factor vector maps to "escalate" or "suppress" by its nearest prototype.)</em></li>
+<li><strong>Routing.</strong> Which evidence to acquire next, scored off the geometry (<code>Q</code>). <em>(S2P: for a borderline invoice, routing reads the contract-clause match before the vendor-history field.)</em></li>
+<li><strong>Enrichment.</strong> Acquiring that evidence and re-scoring the decision against the geometry. <em>(DataOps: pull the upstream-job status, re-score whether to auto-remediate.)</em></li>
+<li><strong>The VLD loop.</strong> Routing + enrichment composed into an investigation before the system commits (<code>Φ = A∘Ψ</code>). <em>(Trading: investigate counterparty exposure, then correlation, before executing.)</em></li>
+<li><strong>Compounding.</strong> Verified outcomes reshape μ and the routing memory K over time, so the loop gets better. <em>(Purchasing: each confirmed reorder sharpens the approve/hold surface for the next one.)</em></li>
+<li><strong>RL control.</strong> Reinforcement learning tunes <em>how much</em> to investigate (the enrichment budget) — never what to decide. <em>(S2P: spend one read on an easy invoice, three on a contested one.)</em></li>
+<li><strong>Conservation.</strong> An auditable gate over the system's recent verified accuracy that decides whether it may act autonomously or must escalate. <em>(SOC: pause auto-close on an alert class whose recent accuracy dipped below the floor.)</em></li>
+</ul>
+<p>Two of these — <strong>the decision geometry and the conservation gate</strong> — are what a firm approves and what the learning layers can never alter; the rest are how the system investigates and improves <em>around</em> that fixed core.</p>
+<figure class="paper-figure">
+<img src="img/engine_operations_six_transforms.png" alt="Figure 1a: The static architecture — eight building blocks" loading="lazy">
+<figcaption>Figure 1a: The static architecture — eight building blocks</figcaption>
+</figure>
+<figure class="paper-figure">
+<img src="img/jm_formalism_fourth_memory.png" alt="Figure: Judgment as geometry — centroids, factor vectors, decision surface" loading="lazy">
+<figcaption>Figure: Judgment as geometry — centroids, factor vectors, decision surface</figcaption>
+</figure>
+<h3>The dynamic architecture — the compounding decision loop</h3>
+<p>The parts run as two coupled loops on every decision, one fast and one slow:</p>
+<ul>
+<li><strong>The fast loop (within a decision, milliseconds).</strong> A factor vector arrives → the geometry proposes an action → if the decision sits near a prototype boundary, routing picks the next evidence and enrichment acquires it → re-score → repeat until settled or the (RL-tuned) budget is spent → conservation decides emit-or-escalate. This is the VLD investigation.</li>
+<li><strong>The slow loop (across decisions, as outcomes verify).</strong> Each verified outcome reshapes μ and K, so the fast loop's routing and decision both improve — decision ten-thousand computed on a sharper surface than decision one. This is compounding.</li>
+</ul>
+<p>The slow loop is what the standard stack lacks: a read system (RAG) or a route system (agent orchestration)  has the fast loop at most and never the slow one; its ten-thousandth decision is its first. RGI's  contribution is the slow loop made <strong>governed</strong> (conservation bounds it) and <strong>inspectable</strong> (it reshapes an explicit geometry, not opaque weights).</p>
+<figure class="paper-figure">
+<img src="img/math_six_equations_flow.jpg" alt="Figure 1b: The dynamic architecture — two coupled loops" loading="lazy">
+<figcaption>Figure 1b: The dynamic architecture — two coupled loops</figcaption>
+</figure>
+<figure class="paper-figure">
+<img src="img/rgi_read_route_reshape_ladder_v6.jpg" alt="The Read → Route → Reshape ladder" loading="lazy">
+<figcaption>The Read → Route → Reshape ladder: how the fast loop (within a decision) and slow loop (across decisions) compose into compounding improvement</figcaption>
+</figure>
+<h3>What RGI unlocks</h3>
+<figure class="paper-figure wide">
+<img src="img/rgi_four_readouts_v1.jpg" alt="One investigation → four readouts" loading="lazy">
+<figcaption>One investigation, four payoffs: routing, evidence depth, a better action, and calibrated confidence — all from the same loop</figcaption>
+</figure>
+<p>Naming the machine up front makes its payoff statable up front, so the reader knows where the paper is  headed:</p>
+<ul>
+<li><strong>It compounds</strong> — gets better at <em>the firm's own</em> decisions with use, not at a generic benchmark (§4).</li>
+<li><strong>The advantage is the firm's own</strong> — the compounded geometry is specific to the firm's verified outcomes and does not transfer to a competitor (§4.2).</li>
+<li><strong>One investigation, four payoffs</strong> — the same loop yields which evidence to read, how much, a better action, and a calibrated confidence (§3).</li>
+<li><strong>Self-improvement a risk owner can approve</strong> — the learning tunes <em>how it investigates and what its geometry looks like</em>, never the decision procedure, which stays fixed and governed (§6, §7).</li>
+<li><strong>It states where it applies</strong> — value scales with decision complexity, estimable per deployment (§4.3).</li>
+</ul>
+<p>Each is a claim the rest of the paper substantiates at a stated evidence grounding; the magnitude on a  firm's live decisions is always a deployment measurement, never synthesized.</p>
+<hr>
+<h2 id="s2">2. The mathematical substrate</h2>
+<p>Every claim is a consequence of a small set of mechanisms, stated here so the rest reads as their  application. This layer is the foundation of the stack; the architecture's rigor and its inspectability both  live here.</p>
+<blockquote><strong>Adversarial question — "Six-to-ten-dimensional geometry is a small model; is this even AI at scale?"</strong> The low dimensionality is the design, not a limitation. It is what makes each factor's contribution auditable (the σ trust-trap diagnostic is meaningful only because <code>d</code> is small), what makes the loop matrix–vector cheap and language-model-free, and what lets a few hundred verified outcomes move the geometry — where a high-parameter model needs far more and is inspectable by no one. The scale that matters is the decision, and enterprise decisions are low-dimensional and high-stakes — exactly the regime an inspectable, compounding geometry fits.</blockquote>
+<figure class="paper-figure">
+<img src="img/rgi_formalism_eight_mechanisms.png" alt="Figure 2: Consolidated formalism — the eight-mechanism stack" loading="lazy">
+<figcaption>Figure 2: Consolidated formalism — the eight-mechanism stack</figcaption>
+</figure>
+<p><strong>Decision geometry.</strong> A decision is a factor vector <code>v ∈ ℝ^d</code> read from the reasoning graph. The scorer is a prototype classifier over learned state <code>Θ = {μ, DK, σ, τ}</code> — centroids <code>μ_{c,a}</code> per category <code>c</code> and  action <code>a</code>, a diagonal metric <code>DK</code> (per-factor weights), a per-factor noise fingerprint <code>σ</code>, calibration  <code>τ</code>. The decision is nearest-prototype:</p>
+<p><code>a*(v) = argmin_a ‖v − μ_{c,a}‖²_DK</code>, confidence <code>p(v) = softmax(−d²/τ)</code>, with margin <code>m(v)</code> the gap between the two nearest prototypes. This is graph <em>reasoning</em>, not <em>retrieval</em>:  the graph does not return what is stored; the geometry computes what the decision should be — and that  geometry is the object that compounds. <em>(SOC: a login is a factor vector; the nearest prototype is  "benign" or "escalate," not a retrieved past alert.)</em></p>
+<figure class="paper-figure narrow">
+<img src="img/fig2_centroid_geometry.png" alt="Centroid geometry — prototype decision surface" loading="lazy">
+<figcaption>The centroid geometry: factor vectors mapped to actions by nearest-prototype classification over the learned decision surface</figcaption>
+</figure>
+<p><strong>σ⊥μ — separating judgment from noise.</strong> <code>μ</code> carries the firm's judgment (where the boundaries are); <code>σ</code> carries per-factor reliability (how noisy each factor is). Keeping them orthogonal lets the system act on  <em>what it has learned to trust</em> rather than raw factor values, and it surfaces <strong>trust traps</strong> — a factor a  team relies on that σ shows to be among its noisiest predictors. <code>σ</code> and <code>μ</code> are updated by different rules  and used for different purposes throughout. <em>(S2P: a vendor-reputation field the AP team trusts may carry  high σ — noisy — while a contract-clause match carries low σ; σ⊥μ is why the system weights the reliable  one.)</em></p>
+<figure class="paper-figure narrow">
+<img src="img/rgi_trust_trap_judgment_memory_v1.jpg" alt="σ⊥μ trust trap — separating judgment from noise" loading="lazy">
+<figcaption>The σ⊥μ trust trap: a factor the team relies on (high μ weight) may carry the highest noise (high σ) — the system surfaces this</figcaption>
+</figure>
+<p><strong>Cross-graph attention.</strong> Judgment does not live in one graph. Cross-graph attention lets structure learned on one decision graph inform another — the same attention-family operator that, at the acquisition layer,  ranks which evidence to read. One operator family spans discovery, scoring, and acquisition: the  architecture has one mathematics in several roles, not bolted-together subsystems. <em>(DataOps: a failure  pattern learned on one pipeline's graph informs scoring on a sibling pipeline via the same operator.)</em></p>
+<p><strong>Routing: the acquisition score.</strong> When a single scoring pass is insufficient — the decision sits near a boundary, decisive factors unread — the system acquires more evidence, directed by the scorer's own  geometry. The acquisition score for reading factor <code>k</code> given the current state is a closed-form function of  that geometry, three additive terms scaled by a learned per-category routing weight:</p>
+<p><code>Q(k; v_t) = K_{c,k} · ( precision(k) + leverage(k) + discriminative(k) )</code></p>
+<ul>
+<li><code>precision(k) = σ_k^{-1}</code> — reliability (inverse noise)</li>
+<li><code>leverage(k) = |∂d_a/∂v_k|</code> — how much reading <code>k</code> moves the current decision</li>
+<li><code>discriminative(k) = |μ[a₁,k] − μ[a₂,k]|</code> — how much <code>k</code> separates the two leading actions</li>
+<li><code>K_{c,k}</code> — per-category routing memory, compounds from verified outcomes</li>
+</ul>
+<p>The next read is <code>k* = argmax_k Q(k; v_t)</code>. Nothing here is trained by gradient descent on a separate  objective: the additive terms are read directly off <code>Θ</code>, and <code>K</code> is updated by the same verified-outcome  rule that moves the prototypes. <em>(Trading: for an ambiguous position, <code>Q</code> ranks "counterparty exposure" above "recent volatility" if exposure both separates the leading actions and is reliably measured.)</em></p>
+<p><strong>Learning: how the geometry compounds.</strong> A verified outcome updates the geometry. Prototypes move LVQ-style toward correct factor vectors and away from incorrect ones,</p>
+<figure class="equation"><img src="img/eq_compounding.png" alt="Compounding update equation" loading="lazy"><figcaption>Compounding update: LVQ-style prototype movement from verified outcomes</figcaption></figure>
+<p>The routing memory <code>K</code> accumulates from which reads proved decisive. The operator that decides is the  operator that reshapes — this identity is what makes improvement recursive over the graph rather than bolted  alongside it. <em>(Purchasing: each verified reorder outcome nudges the "approve"/"hold" centroids, so the next  seasonal decision is scored on a surface shaped by the last one.)</em></p>
+<p><strong>Conservation.</strong> Emission is gated by a conservation law — an auditable accuracy floor over recent verified decisions (§6). The gate is a property of the running system's own verified record, not of the current  decision, which is what lets it govern self-improvement without becoming a tunable knob inside the loop. <em>(Purchasing: if the last 100 verified reorder decisions fell below the domain floor, the gate pauses autonomous approval and routes to a human.)</em></p>
+<p><strong>Lemma A0 (acquisition, not depth).</strong> With the graph and <code>Θ</code> frozen and enrichment inert, <code>Φ</code> reduces to a fixed map and the trajectory <code>v_0 → v_L</code> is a deterministic re-expression of <code>v_0</code> — one scoring pass  reproduces it. Iterating the operator over unchanged evidence cannot improve the decision. RGI's reasoning  depth is not loop count; it is the state-conditioned acquisition of new evidence. Proved here, confirmed  empirically (§5.3): adding recurrent depth over fixed evidence does not help and mildly hurts. <em>(SOC:  re-scoring the same alert factors five times changes nothing; reading the user's recent role change does.)</em></p>
+<p>These mechanisms — prototype geometry, σ⊥μ, cross-graph attention, the routing score, the LVQ compounding  update, conservation, and A0 — are the whole vocabulary. Everything that follows is what they produce when  composed into a loop, run over time, controlled, and governed. A per-claim map of equation → tier →  evidence is consolidated in Appendix B.</p>
+<figure class="paper-figure">
+<img src="img/math_conservation_scenarios.jpg" alt="Figure: Six invariants I1–I6" loading="lazy">
+<figcaption>Figure: Six invariants I1–I6</figcaption>
+</figure>
+<hr>
+<h2 id="s3">3. The investigation loop: routing, enrichment, and what one investigation produces</h2>
+<p><em>Where we are in the machine (§1): the investigation loop — routing and enrichment composed into the fast loop.</em></p>
+<p>Routing and enrichment (§2) are not used in isolation. They compose into a loop, and that loop is the unit of reasoning. This section describes the loop, walks one decision through it end to end, and then makes the claim that reorganizes how its value should be read: a single investigation is the common source of four capabilities that had been treated as separate features.</p>
+<figure class="paper-figure">
+<img src="img/h6_equation_card.png" alt="Figure 3: One investigation → four readouts" loading="lazy">
+<figcaption>Figure 3: One investigation → four readouts</figcaption>
+</figure>
+<h3>3.1 The loop</h3>
+<p>Before committing, the system investigates. The reasoning step is a composition <code>Φ = A∘Ψ</code>:</p>
+<p><code>G_{t+1} = Ψ(v_t, a*(v_t); G₀)</code> — enrichment: admit the next evidence the current decision implicates, from the point-in-time graph <code>G₀</code>, chosen by <code>k* = argmax_k Q(k; v_t)</code>;<br>
+<code>v_{t+1} = (1−ε)·v_t + ε·A(s, G_{t+1}, Θ)</code> — re-extract and damp toward the enriched read.</p>
+<p>The sequence <code>v_0 → … → v_L</code> is the <strong>inference trajectory</strong>. Reads continue until the normalized update  falls below a threshold or the budget is exhausted; emission is subject to the conservation gate. No  language model participates; <code>Q</code>, <code>A</code>, and the halting test are matrix–vector operations over <code>Θ</code>, cheap  because the geometry is low-dimensional.</p>
+<p><strong>Efficiency is selection, not brevity.</strong> At a two-read budget the loop reaches ~80–92% of exhaustive-investigation accuracy across the five copilots — SOC 91.7%, Trading 90.7%, DataOps 84.4%, S2P 84.1%, Purchasing 79.8% — reading 20–33% of available factors (geometry-derived). Against a trained random forest given the <em>same</em> two-read budget, the loop is within 1.4 points on category routing with <em>zero</em> training labels.</p>
+<figure class="paper-figure">
+<img src="img/pub_budget_frontier_all_copilots.png" alt="Figure 3a: Budget frontier — all copilots" loading="lazy">
+<figcaption>Figure 3a: Budget frontier — all copilots</figcaption>
+</figure>
+<p>The full comparison, all at the matched two-read budget (SOC fixture, 400/143 split; category-routing  accuracy):</p>
+<div class="table-wrap"><table>
+<tr>
+<th>Comparator</th>
+<th>Budget</th>
+<th>Category acc.</th>
+<th>Training labels</th>
+</tr>
+<tr>
+<td>Majority class</td>
+<td>—</td>
+<td>32.2%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Contextual bandit (LinUCB)</td>
+<td>2 reads</td>
+<td>26.6%</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Random forest (full-feature)</td>
+<td>all features</td>
+<td>72.0%</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Random forest (budget-2)</td>
+<td>2 reads</td>
+<td>39.2%</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Feature-importance routing</td>
+<td>2 reads</td>
+<td>~38%</td>
+<td>400</td>
+</tr>
+<tr>
+<td><strong>VLD (zero labels)</strong></td>
+<td><strong>2 reads</strong></td>
+<td><strong>37.8%</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</table></div>
+<p>Read precisely: a full-feature RF trained on 400 labels leads on raw accuracy, but at the <em>matched</em> two-read  budget VLD is within ~1.4 points of the budget-matched RF <em>with no training labels at all</em> — the  day-zero property (§7.3). <em>(geometry-derived; SOC fixture.)</em> Early halting saves  nothing (recovering from a wrong first read needs the second), so the claim is "the right two reads out of  many," not "fewer reads" — and the reason it holds is that the routing score, which picks the reads, is the  firm's compounding judgment (§4), not a fixed relevance heuristic.</p>
+<h3>3.2 One investigation, walked end to end (S2P)</h3>
+<p>A source-to-pay copilot faces an invoice exception. The initial factor vector <code>v_0</code> is read from the graph;  on surface factors alone the nearest prototype is <strong>hold-for-review</strong> by a thin margin — the decision sits  near a boundary, so the loop investigates rather than committing.</p>
+<ul>
+<li><strong>Route (read 1).</strong> <code>Q</code> ranks the unread factors. The contract-clause-match factor scores highest — it is reliable (low σ → high <code>precision</code>), it would move the decision (<code>leverage</code>), and it separates hold from auto-approve (<code>discriminative</code>). The loop reads it. Enrichment folds the clause match into <code>v_1</code>.</li>
+<li><strong>The decision shifts.</strong> <code>delta_1</code> (how much read 1 moved the action scores) is large: the clause match strongly supports auto-approve. The post-read margin between the top two actions widens.</li>
+<li><strong>Route (read 2).</strong> <code>Q</code> now ranks the vendor's recent dispute history highest given <code>v_1</code>. It is read; it is consistent with auto-approve; <code>v_2</code> settles.</li>
+<li><strong>Commit or abstain.</strong> The two governors run: recent verified accuracy for this category is above the per-domain floor (gate = ALLOW), and the post-investigation confidence (from <code>delta_1</code> and the final margin) is high. The system <strong>auto-approves</strong>, and — because this is a $12K invoice under the deployment's $50K auto-threshold at this confidence — does so autonomously; a $120K invoice at the same confidence would route to a human approver (§6.4).</li>
+<li><strong>Verify and reshape.</strong> The approval is later confirmed correct. The LVQ update nudges the auto-approve centroid toward <code>v_2</code>; <code>K</code> for this category increments the weight on the contract-clause factor (it proved decisive). The <em>next</em> similar invoice starts on a slightly sharper surface and reaches the clause match one step sooner.</li>
+</ul>
+<p>Four things came out of that single investigation: which evidence to read (route), the fact that two reads  sufficed (effort), a better final action than the surface prototype (the enriched decision), and a  calibrated confidence that made the auto-vs-escalate call. The next section makes precise that these are not  four mechanisms but four readouts of the one loop.</p>
+<h3>3.3 Four readouts of one process</h3>
+<p><strong>Why this matters.</strong> A buyer evaluating the loop would otherwise see four separate features to purchase, validate, and maintain — routing, effort control, action scoring, confidence. The claim of this section is  that they are not four features but four <em>payoffs of the one investigation</em>, so they are bought, validated,  and improved together. Precisely: <em>two of these four capabilities share a source</em> (they are measurements read from the investigation trajectory), and all four share a <em>substrate</em> (the same geometry <code>Θ</code> and conservation gate). Readouts 1–2 (which evidence, how much) are <em>actions of and controls on</em> the loop — <code>Q</code> exists before a given trajectory and is updated between trajectories; the budget is a controller  <em>over</em> the loop. Readouts 3–4 (better action, confidence) are <em>outputs measured from</em> the trajectory. The  asymmetry is real and the paper does not paper over it. The strong, ablation-backed claim is about the  shared <em>source</em> of 3 and 4: removing trajectory features collapses confidence discrimination below the  population baseline (§3.5), establishing that the investigation itself — not static geometry or aggregate  history — carries the confidence signal, and that the same trajectory that reweights the action (Readout 3)  discriminates its correctness (Readout 4).</p>
+<p><strong>Readout 1 — which evidence (routing).</strong> <code>Q</code> selects the decisive reads: ~80–92% of exhaustive at two reads (§3.1). <em>(Five copilots, geometry-derived.)</em></p>
+<p><strong>Readout 2 — how much evidence (adaptive effort).</strong> The budget need not be fixed. A learned controller sets it per decision — fewer reads where confident, more where not — for ~6.5–6.8 points of quality at <em>fewer</em> average reads (1.4–1.7 vs 2.0), safely (two copilots — S2P, SOC — in-distribution, geometry-derived + simulated; §5.2). "Spend smarter, not more." Note this is a <em>control on</em> the loop, not a readout <em>from</em> it (§3.4).</p>
+<p><strong>Readout 3 — a better final action.</strong> Trajectory-conditioned scoring of the action — reweighting reads by reliability (<code>Q×K</code>) and by how much each moved the decision — <strong>recovers accuracy in inverse proportion to how good the prior readout was</strong> (a descriptive inverse relationship across the five copilots; n=5, not a significance claim): where the category-level readout was the bottleneck it recovers <strong>+20–22 points</strong> (DataOps, Purchasing); where the readout was already strong the gain is small. The result is therefore not "+20 points from one investigation" in general — it is a mechanism that recovers gaps created by weak prior routing. The evidence was sufficient all along (an oracle on complete evidence reaches near-100% action accuracy); the gain is in <em>scoring the acquired evidence well</em>. <em>(Five copilots, geometry-derived; readout-limited, not architecture-limited — §8.)</em></p>
+<figure class="paper-figure">
+<img src="img/pub_oracle_ceiling_gaps.png" alt="Figure 3b: Oracle ceiling gaps" loading="lazy">
+<figcaption>Figure 3b: Oracle ceiling gaps</figcaption>
+</figure>
+<p><strong>Readout 4 — how much to trust the result (calibrated confidence).</strong> The same trajectory yields a per-decision confidence, carried by two features: <code>delta_1</code> (how much read 1 moved the action scores — "was the investigation informative?") and <code>post_investigation_margin</code> (the top-two gap after reading — "how decisive was the result?"). A calibrated model on these plus recent accuracy reaches <strong>AUC 0.809–0.875 across all five copilots</strong> (pooled 0.814, pooled ECE 0.011). At a 0.80 confidence threshold the system auto-acts on 48–86% of decisions at 91–100% accuracy, escalating the rest. <em>(Five copilots; per-copilot ECE up to 0.082 for DataOps → recalibrate before absolute-threshold routing — §8.)</em></p>
+<figure class="paper-figure narrow">
+<img src="img/pub_confidence_frontier.png" alt="Figure 3c: Confidence frontier" loading="lazy">
+<figcaption>Figure 3c: Confidence frontier</figcaption>
+</figure>
+<h3>3.4 Why "four readouts of one process" is the right reading</h3>
+<p>Readouts 3 and 4 are carried by <em>the same trajectory features</em> (<code>delta_1</code>, <code>post_investigation_margin</code>): the  signals that reweight the action readout are the signals that discriminate correct from incorrect. That is  the sense in which the investigation <em>is</em> the source, and the ablation makes it precise (§3.5): remove the  trajectory features and confidence discrimination drops to AUC 0.642 — below the population-signal baseline  of 0.650 — while removing geometric features changes nothing. The confidence signal is the investigation  trajectory; strip it and there is no signal.</p>
+<p>The consequence is the point: an enterprise does not buy four separately-engineered, separately-tuned,  separately-maintained features. It gets one mechanism — the investigation — whose byproducts are selection,  effort, action quality, and self-knowledge. And because the confidence is a byproduct of reasoning rather  than a bolted-on calibration layer, it is inspectable (a small model over named trajectory features), which  is what makes it usable in a governed setting (§6).</p>
+<p><strong>The critical test — not a confirmatory aside.</strong> If the confidence signal is genuinely the investigation trajectory rather than a confound with a copilot's decision volume or history, then it should carry signal  <em>exactly where aggregate history fails.</em> That is a falsifiable prediction, and DataOps is the case that  tests it: the trajectory features lift the <em>weakest</em> copilot the <em>most</em>. DataOps discriminated  barely above chance on population signals (AUC 0.577) and reaches <strong>0.826</strong> with trajectory features — the  largest single-copilot gain. Population signals (recent accuracy) are weak where a copilot's decisions are  shallow; but <em>every</em> decision has an investigation trajectory, so the trajectory feature carries signal even  where aggregate history does not. The readout intrinsic to the mechanism generalizes where the aggregate one  cannot.</p>
+<h3>3.5 Ablation</h3>
+<p>Confidence-model discrimination (pooled AUC) by feature class removed: all features 0.814; without trajectory (routing-class) features <strong>0.642</strong> (below the 0.650 population baseline); without geometric features 0.814 (no change); without population signals 0.774. Trajectory features are necessary and nearly sufficient; geometric features contribute nothing; population signals are marginal (geometry-derived).</p>
+<figure class="paper-figure narrow">
+<img src="img/pub_confidence_ablation.png" alt="Figure 3d: Confidence ablation" loading="lazy">
+<figcaption>Figure 3d: Confidence ablation</figcaption>
+</figure>
+<blockquote><strong>Adversarial question — "A bigger top-k, or an adaptive-RAG retriever, does the selection already."</strong> The routing is not top-k over embeddings; it is <code>argmax Q</code> over the scorer's own precision/leverage/ discriminative geometry, and that ranking <em>compounds from verified outcomes</em> — a fixed retriever selects the same way on decision ten-thousand as on decision one. And §5.3 shows that iterating the operator over the acquired evidence adds nothing (A0), so the value is demonstrably in acquisition, which a generic retriever does not ground in a compounding decision geometry. The deeper difference: a retriever returns passages; this loop returns an action, an effort level, and a calibrated confidence — from one pass.</blockquote>
+<hr>
+<h2 id="s4" class="major">4. Compounding: the loop improves over time, and the improvement is the firm's own</h2>
+<p><em>Where we are in the machine (§1): the slow loop — verified outcomes reshaping the geometry across decisions.</em></p>
+<p>The loop of §3 is not static. Every verified outcome reshapes the geometry it runs over (§2), so routing,  enrichment, and the decision all improve with use. This is the temporal layer — and where the durable value  lives, because what compounds is specific to the firm and does not transfer.</p>
+<h3>4.1 It compounds</h3>
+<p>Two learners run from an identical start on the same stream: one applies the verified-outcome updates, one holds its geometry frozen. On exported production geometry, the learning geometry separates from the frozen one and stays separated. On DataOps, routing quality rises from parity to a sustained gap and accuracy rises with it, plateauing near five hundred verified decisions and holding on an extended run. Across all five copilots routing quality improves by <strong>3 to 21 points</strong> over the frozen control (relative gains 4.8–43.2%, different denominators), no copilot regressing at plateau (real-component + geometry-derived). Under five-seed replication the separation is stable (§4.2). <em>(SOC: a copilot that has resolved ten thousand of a firm's own alerts has reshaped its geometry around that firm's normal privileged-access patterns; the frozen alternative triages alert ten-thousand as it triaged alert one.)</em></p>
+<figure class="paper-figure narrow">
+<img src="img/pub_k_learning_routing.png" alt="Figure 4a: K-learning — routing accuracy convergence" loading="lazy">
+<figcaption>Figure 4a: K-learning — routing accuracy convergence</figcaption>
+</figure>
+<figure class="paper-figure narrow">
+<img src="img/pub_k_extended_routing.png" alt="Figure 4a (cont.): Extended routing" loading="lazy">
+<figcaption>Figure 4a (cont.): Extended routing</figcaption>
+</figure>
+<p>On a dedicated measurement apparatus (JM apparatus, 40 deployments, 5,000 whole-deployment bootstrap  resamples), cumulative K-learning advantage against a decision-0 frozen twin on identical scenarios scaled as  <strong>t^1.387, 95% CI [1.308, 1.477]</strong> — super-linear, the interval excluding 1 (measured, JM apparatus).  Bounded decision quality — the raw accuracy curve — improved by <strong>+21.96 percentage points</strong> over the frozen  twin and, as expected for a bounded quantity, <strong>saturated logistically (c_acc = 0.643)</strong> near the accuracy  ceiling. Super-linearity is a property of the <em>advantage</em> and <em>discovery</em> curves (unbounded quantities), not  accuracy itself — which must saturate by construction.</p>
+<p>Cross-domain discoveries scaled as <strong>n^2.150 across domains</strong> (95% CI [2.030, 2.299]) and <strong>t^2.622 across  sequential evidence sweeps</strong> (95% CI [2.436, 2.964]; measured, JM apparatus) — confirming the n² structural  floor with a small cross-discovery excess. The discovery time-scaling exponent (β_d = 2.622) is distinct from  the cumulative-advantage exponent c = 1.387; together they form the measured exponent family that supersedes  the earlier modeled estimates.</p>
+<h3>4.2 The advantage does not transfer</h3>
+<p>A competitor can clone the engine — the mathematics is in §2 — and still start from zero on the firm's  decisions. What compounds is the geometry the firm's verified outcomes reshape, specific to the firm's  decisions. The moat is tested learning-curve against learning-curve. The simulated competitor is an identical learner — same engine, same cold-start geometry — trained on a  <em>different</em> firm's decision stream and evaluated on the incumbent's held-out decisions; it never sees the  incumbent's verified outcomes. Across five seeds it never reaches sustained parity — a routing-quality gap  of <strong>19.6 ± 5.4 points (SOC), 5.7 ± 1.1 points (DataOps), 0/5 seeds</strong> (real-component geometry + simulated competitor stream; a constructed experiment, not an observed market dynamic). The gap closes only when the competitor is handed roughly half the incumbent's <em>labeled</em> verified stream; no realistic label-acquisition strategy short of that reaches parity. The asset is the verified-outcome labels — not the engine, not the inputs.</p>
+<figure class="paper-figure">
+<img src="img/pub_moat_catchup_v2.png" alt="Figure 4b: Moat — competitor catchup" loading="lazy">
+<figcaption>Figure 4b: Moat — competitor catchup</figcaption>
+</figure>
+<p>Two depths, differing by copilot: <strong>routing-level</strong> specificity holds on all five and is stable across an  eight-fold learning-rate sweep (not a hyperparameter artifact); <strong>judgment-level</strong> (the prototypes <code>μ</code>  becoming firm-specific) holds for SOC (lead <em>widens</em> +15.9 points, 3/3 seeds, when <code>μ</code> compounds) but not  the other four (routing-specific only). We claim judgment-level for SOC and routing-level generally, not the  average. Stated bound: state migration collapses the gap — an entrant handed a copy of <code>μ</code>/<code>K</code> starts at  parity — so the advantage is <em>non-transferable</em>, not <em>un-copyable in principle</em>: it rests on the labels  being unobtainable and on a real switching cost, not on impossibility. That RL extracts <em>more</em> value from  the verified-outcome stream (§5) only raises the stream's worth — the moat deepens, it does not dilute.</p>
+<blockquote><strong>Adversarial question — "An incumbent forks the open engine and wires it to their existing customers."</strong> The fork ships the operator, not the fixed point it converges to on a given firm's data. The incumbent's customers each begin at their own decision one; judgment does not transfer between firms without the verified-outcome labels, and not even between two of the incumbent's own copilots without a shared factor space. On a compounding axis a head start widens before it closes. The scenario where a fork wins is one where the category this paper defines — governed compounding — is the category everyone competes in.</blockquote>
+<h3>4.3 Value scales with decision complexity</h3>
+<p>RGI does not claim uniform value; its value tracks a measurable property — how much a decision's outcome  depends on sequential, conditional evidence — estimable per deployment before committing. This follows from  the mechanism: the loop's value is state-conditioned acquisition (§3), and a decision fixed by a single read  has nothing to route and little to compound.</p>
+<p>Five complexity measures were computed per copilot from exported geometry. Intrinsic dimensionality is the strongest single descriptor (mean |Spearman ρ| = 0.66): +0.899 with the compounding accuracy gain, +0.800 with the conservation clean-pause fraction, +0.771 with the action-readout gap. The ordering — SOC/DataOps high, restaurant purchasing/single-firm S2P low — is the ordering seen across every capability, explained by one property rather than five weaknesses (exploratory: n = 5–6, low-power descriptive correlations).</p>
+<figure class="paper-figure">
+<img src="img/pub_complexity_scatter.png" alt="Figure 4c: Value scales with complexity" loading="lazy">
+<figcaption>Figure 4c: Value scales with complexity</figcaption>
+</figure>
+<p>The decisive test is <em>within-domain</em> variation. Single-firm S2P and a constructed multi-enterprise S2P  differ only in decision structure: the multi-enterprise configuration raises the conditional-evidence  fraction (0.213 → 0.279) and evidence-chain length (1 → 2), and the paired compounding gain rises with it  (+6.0 → +16.4 points). Same copilot, higher complexity, larger effect — so complexity is a property of the  decision path, not a domain label. <em>(Restaurant purchasing — reorder against par levels — is shallow and  one-shot, so its low measured value is expected; multi-enterprise procurement, with conditional cross-org  approval chains, is the decision the loop is built for.)</em> The applicability measure distinguishes the two  before deployment: the architecture states where it applies.</p>
+<hr>
+<h2 id="s5">5. Reinforcement learning: controlling the loops, never the decision</h2>
+<p><em>Where we are in the machine (§1): RL control — tuning how much the loop investigates, never the decision.</em></p>
+<p>Learning appears at three places in the stack, and the stance at each is deliberate. The decision is  selected by geometry — RL never selects it. The judgment compounds from verified outcomes (§4) — that is  not RL. The remaining place learning can act is <em>the loops themselves</em> — how the system investigates. That  is RL's role: a governed controller over the loops, and the boundary that keeps it off the decision is what  makes self-improvement deployable.</p>
+<h3>5.1 RL stays out of the decision (and the judgment core)</h3>
+<p>Tested directly: RL <em>inside</em> the scorer — learning-rate allocation, Thompson/UCB convergence strategies —  did not beat uniform η; the judgment core converges on its own. RL out of the decision is a design choice  backed by a null, not a limitation. The centroid geometry selects the action; RL is confined to controlling  the investigation loops around it.</p>
+<h3>5.2 RL controls the enrichment loop — the deployable result</h3>
+<p>Of the loops RL could control, the <strong>enrichment loop</strong> — the acquisition budget per decision (Readout 2 of  §3) — is the one RL controls with real, safe, consistent value. A learned budget controller, under the  conservation gate on persistent judgment state:</p>
+<div class="table-wrap"><table>
+<tr>
+<th>Copilot</th>
+<th>Baseline (fixed B=2)</th>
+<th>Controlled</th>
+<th>Quality gain</th>
+<th>Reads/decision</th>
+<th>Clean-pause</th>
+<th>Poison detection</th>
+</tr>
+<tr>
+<td>S2P</td>
+<td>0.634</td>
+<td>0.702</td>
+<td><strong>+6.82 pts</strong></td>
+<td>1.43 (vs 2.0)</td>
+<td>3.27% → <strong>0%</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>SOC</td>
+<td>0.765</td>
+<td>0.830</td>
+<td><strong>+6.47 pts</strong></td>
+<td>1.75 (vs 2.0)</td>
+<td>→ <strong>0%</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+</table></div>
+<p>Higher quality at fewer reads — one read where a decision is easy, more where it is hard, matching effort to difficulty. Situational — S2P gains slightly more than SOC (+6.82 vs +6.47), consistent with its higher budget-variability across decision types. It genuinely requires learning: a rule-based budget heuristic <em>hurt</em> (−2.1 pts S2P). <em>(Two copilots — S2P, SOC — in-distribution; geometry-derived + simulated.)</em></p>
+<figure class="paper-figure narrow">
+<img src="img/pub_ri7_adaptive_vs_uniform.png" alt="Figure 5a: Adaptive vs uniform enrichment" loading="lazy">
+<figcaption>Figure 5a: Adaptive vs uniform enrichment</figcaption>
+</figure>
+<p><strong>Safe by construction, not by tuning — the deepest point.</strong> A Lagrangian sweep over the constraint penalty (λ ∈ {0,1,5,10,20,50}) found the best point at <strong>λ = 0</strong> — the controller is already inside the conservation  envelope (0% clean-pause, 100% poison) with <em>no</em> explicit penalty. Safety came from the substrate —  persistent judgment state, the per-domain calibrated floor (§6), the real poison protocol — not from a tuned  constraint; raising λ only made the controller overspend reads and lose quality. This is the difference  between RL as a <em>bounded asset</em> here and RL as the <em>unbounded liability</em> it is when bolted onto an agent that  selects actions: the safety is a property of the governed substrate the controller runs on.</p>
+<h3>5.3 The recurrence ladder — where control pays, and where it does not</h3>
+<p>Recurrence can be added to the reasoning step at increasing levels of machinery; the ladder places each  result and keeps the claims precise:</p>
+<ul>
+<li><strong>R0</strong> — single scoring pass</li>
+<li><strong>R1</strong> — state-conditioned re-scoring over <em>fixed</em> evidence (the A0 case)</li>
+<li><strong>R2</strong> — state-conditioned <em>acquisition</em>: new evidence each pass (the VLD loop, §3)</li>
+<li><strong>R3</strong> — carried recurrent state (RNN-style)</li>
+<li><strong>R4</strong> — gated recurrent state (GRU/LSTM)</li>
+<li><strong>R5</strong> — a learned recurrence/routing policy</li>
+</ul>
+<p>Value appears at <strong>R2 (acquisition)</strong> and does <em>not</em> increase — in these experiments it decreases — as  machinery is added above it. On a paired DataOps study the closed-form static router with compounding <code>K</code>  reached 60.8% routing quality; adding carried recurrent state reached only 56.6%, and gated variants underperformed both (geometry-derived). This is A0 confirmed: iterating the operator (R1) and carrying/gating state (R3–R4) are inert-to-negative; the value is the  acquisition at R2. The one loop RL controls with gain is <em>how much to acquire</em> (R2's budget, §5.2) — not  depth over fixed evidence.</p>
+<figure class="paper-figure narrow">
+<img src="img/pub_recurrence_ladder_state_k.png" alt="Figure 5b: Recurrence ladder" loading="lazy">
+<figcaption>Figure 5b: Recurrence ladder</figcaption>
+</figure>
+<p>This null is consistent with independent findings: GEPA reports that reflective, non-RL evolution matches or exceeds reinforcement learning on its benchmarks at substantially lower cost — evidence that RL inside the improvement loop is not the default lever, which is what the recurrence-ladder result shows here.</p>
+<h3>5.4 Stated bound</h3>
+<p>RL controls the <em>enrichment</em> loop (the RL-CTRL parametrization found it the one loop that pays, §5.2); it  does not reliably control the <em>trajectory</em> (learning-rate) loop — that was copilot- and  implementation-dependent, a null. RL is a <em>mapped, bounded</em> control surface, not a  general agent: it tunes how much to investigate where that pays, confined by conservation and by never  touching the decision. "RL tunes the learning" is the claim, at the loop where it is demonstrated, not "RL  tunes everything." The result is in-distribution and deployment-specific (a learned policy specializes to  the firm — consistent with the moat, §4 — and does not port); the magnitude on live decisions is a  deployment measurement.</p>
+<blockquote><strong>Adversarial question — "Offline RL on your verified outcomes would beat the closed-form router; you just under-powered it."</strong> We tested a learned router (fitted-Q) directly: it beat the closed form by +10–21 points <em>in-distribution</em> but collapsed <strong>−32.75 points out-of-distribution</strong> — it overfits the training firm's structure. And a fitted-<em>linear</em> router (the closest inspectable form) <em>hurt</em> (−35.6%), so the gain is genuinely nonlinear, which is exactly what does not port. The precise conclusion is not "RL wins" or "RL loses" but "learned routing is a per-deployment upgrade; the closed-form router is the portable, inspectable, day-zero default." Offline RL addresses self-poisoning (it trains on verified outcomes) — but it forfeits inspectability and portability, so it is an option a deployment can exercise, not the default.</blockquote>
+<hr>
+<h2 id="s6" class="major">6. Governed autonomy: the conservation gate and its characterized envelope</h2>
+<p><em>Where we are in the machine (§1): this is the conservation gate — the governor on the slow loop, and the part (with the decision geometry) that the learning layers can never alter.</em></p>
+<p>Expanding automation is defensible only if the system does less exactly when doing less is warranted. The  conservation gate is that governor — and, for the keystone, it is what lets the learning layers (§4, §5) run  without endangering the decisions the firm signed off on.</p>
+<h3>6.1 The gate, characterized per deployment</h3>
+<p>Emission requires recent verified accuracy to clear an auditable floor; below it, the system pauses and  escalates. The floor is <strong>per-deployment</strong>, fit at startup on the first 100–500 verified decisions (count  varies by copilot), not a global constant — because a global floor is structurally wrong for copilots whose  normal accuracy sits near it: under a global 0.75 floor, Purchasing paused on ~48% of <em>healthy</em> decisions.  The per-domain calibrated floor (DataOps 0.669, Trading 0.766, Purchasing 0.655, SOC 0.764, S2P 0.769)  reduces clean-stream false-pauses to <strong>&lt;5% across all five copilots while preserving 100% sustained-poisoning detection</strong> — the deployability fix and the safety guarantee together. <em>(Purchasing: its normal 0.735 accuracy sat below the global 0.75 and paused it into uselessness; the 0.655 calibrated floor lets it operate.)</em></p>
+<h3>6.2 The architectural partition (what the keystone actually protects)</h3>
+<p>The keystone claim — that the learning layers cannot change the decision the firm approved — is an  architectural partition, statable as which parameters each layer may touch. This is the boundary a risk  owner can audit:</p>
+<div class="table-wrap"><table>
+<tr>
+<th>Parameter set</th>
+<th>Status</th>
+<th>Who may change it</th>
+</tr>
+<tr>
+<td>Decision function form <code>a*(v)=argmin_a‖v−μ‖²_DK</code>; floor thresholds; autonomy-level bounds</td>
+<td><strong>Fixed at approval</strong></td>
+<td>No layer — architectural invariant</td>
+</tr>
+<tr>
+<td>Prototypes <code>μ</code>, routing memory <code>K</code></td>
+<td><strong>Updated by verified outcomes</strong> (LVQ), bounded by conservation</td>
+<td>The compounding update only</td>
+</tr>
+<tr>
+<td>Acquisition budget <code>B</code></td>
+<td><strong>Controlled at inference</strong></td>
+<td>The RL controller only (§5)</td>
+</tr>
+<tr>
+<td>The conservation gate's own update rule</td>
+<td><strong>Never modified</strong> by any learning layer</td>
+<td>None</td>
+</tr>
+</table></div>
+<p>The partition is disjoint by construction: the RL controller acts on <code>B</code>, never on <code>μ</code>/<code>K</code> or the decision  function; the compounding update moves <code>μ</code>/<code>K</code> within the conservation envelope, never the functional form;  and no layer can modify the gate that governs them, because the gate reads the system's verified record from  outside the learning loop (it is not a parameter the loop can optimize around). "The decision procedure the  firm signed off on" is the first row — the functional form and the approval thresholds — and it is the one  thing no learning layer can reach. The prototypes evolve; the procedure class does not.</p>
+<h3>6.2a The safety guarantee, scoped</h3>
+<p>The calibrated conservation gate detected sustained corruption, gradual drift, and sudden personnel change in <strong>100% of trials with 0% clean false positives</strong>; sparse 10% adversarial injection was detected in <strong>57%, defining the measured sensitivity boundary</strong> (per-threat-model sweep, JM apparatus E-JM-4, calibrated thresholds). The boundary is stated, not hidden: sparse targeted poisoning is the characterized edge of the gate's envelope — the point where detection degrades — and stating it is what makes the safety claim auditable rather than a bare guarantee. A system that improves from verified outcomes and gates emission on its own verified record detects sustained corruption of that record and stops — where an ungoverned learner absorbs it silently. This is the concrete answer to the self-evolving-agent poisoning risk.</p>
+<figure class="paper-figure narrow">
+<img src="img/e_jm_4_detection_rates.png" alt="Figure 6: Conservation — per-threat-model detection rates" loading="lazy">
+<figcaption>Figure 6: Conservation — per-threat-model detection rates</figcaption>
+</figure>
+<p><em>A1 reconciliation.</em> The per-threat-model results above (E-JM-4) and the production gate characterization (A1-R2, W_short=20, m_rate=0.85, 7.5% FPR on Bernoulli streams) measure the same conservation gate at different operating points. E-JM-4 defines <em>detection capability per threat model</em>; A1-R2 defines <em>production false-pause rate</em>. They do not contradict — they answer different questions about the same gate.</p>
+<h3>6.3 The characterized envelope (boundaries as a strength)</h3>
+<p>A four-stage characterization mapped what the gate catches and misses — and stating the edges is what makes the safety claim auditable rather than a bare guarantee:</p>
+<ul>
+<li><strong>Sustained degradation</strong> — caught; detection lag 9–328 records.</li>
+<li><strong>Fast regime breaks</strong> (&lt; the record window) — missed by an accuracy floor; a faster trigger is future work.</li>
+<li><strong>Slow drift</strong> — a genuine boundary: no static composite, deployment-fitted tracker, or second-derivative signal closes it without regressing false-pause or the poison guarantee. Product answer: a scheduled re-verification cadence (e.g., weekly model-health checks against held-out decisions, automated escalation) — simpler and more reliable than real-time drift detection. Untested candidate: ensemble disagreement (divergence between two geometries — a non-accuracy signal).</li>
+</ul>
+<h3>6.4 Conservation as a per-decision governance layer</h3>
+<p>The gate's inputs exist per decision, and the loop produces a calibrated per-decision confidence (Readout 4,  §3). Together they turn conservation from a system-level switch into a per-decision, risk-adjusted governance  layer: auto-act on the high-confidence decisions, escalate the rest, thresholds set by the accountable owner  — a $50K approval requiring higher confidence than a $500 one (the worked example, §3.2). Because the  confidence is a byproduct of reasoning and inspectable, the buying <em>committee</em> is served at once: the  functional owner sets the dollar/severity threshold, security sets the minimum confidence, audit gets a  per-decision defensibility signal. This is the mechanism behind the keystone: learning improves the loops and  the geometry; the governed decision — inspectable, floor-gated, confidence-routed — is what the firm signed  off on and what no learning layer can rewrite.</p>
+<blockquote><strong>Adversarial question — "A self-improving system will poison itself (per the self-evolving-agents literature)."</strong> Self-poisoning arises when a system improves from self-generated signal. RGI improves only from verified outcomes, and the gate is the measured defense: it detects sustained poisoning of the verified stream (100%) and pauses. It does <em>not</em> catch fast breaks and needs per-domain calibration — both stated above. The claim is a governed, measured bound on sustained self-poisoning, not immunity — and RGI is confined to acquiring evidence and reshaping routing/prototypes, not to rewriting its objective (L5 excluded, §7), which is the regime where self-poisoning is most acute.</blockquote>
+<hr>
+<h2 id="s7">7. RGI: bounded recursive self-improvement, and day-zero readiness</h2>
+<p><em>Where we are in the machine (§1): naming the governed whole — the two loops, bounded and inspectable.</em></p>
+<p>With the machine specified (§1) and each part characterized (§§2–6), this section names what the whole is,  draws the bound that makes it governable, and states why it is useful before a firm's data exists.</p>
+<h3>7.1 What RGI names, and where it stops</h3>
+<p>The governed stack of §§1–6 is Recursive Graph Improvement: recursion over the <em>judgment graph</em> — the  decision geometry reshaping from verified outcomes — rather than over model weights. RGI is a deliberately  bounded instance of the recursive-self-improvement agenda the field has begun to formalize (Duan et al., 2609.11873, which lays out the autonomy ladder below and argues genuine recursion requires experience-grounded improvement). In that agenda's autonomy ladder — execute → strategize → acquire-experience → adapt-environment  → rewrite-the-objective — RGI occupies <strong>L1–L3</strong> (it executes improvements, chooses which evidence to  acquire, and accumulates routing memory from outcomes) and <strong>excludes L5 (self-rewriting of its objective) by  design</strong>, because self-generated improvement is the regime where self-poisoning is most acute — the failure mode  EVOMAL (2608.25776) documents in self-evolving agents that learn from their own outputs. The boundedness is the safety architecture, not a gap: for the enterprise, governed-and-  verifiable beats maximally-recursive. <em>(Trading: the system learns which evidence to investigate and  re-shapes its risk geometry from verified P&amp;L, but it cannot rewrite its own objective — a bound a risk  committee requires before any autonomy.)</em> Where that agenda measures headroom with survey-level diagnostics, RGI  offers a concrete, per-deployment analogue — the compounding curve's re-convergence property — though its  magnitude is a deployment measurement, not a synthesized number.</p>
+<p>The keystone is now earned rather than asserted. §6.2's partition table is the proof: the RL controller acts  only on the acquisition budget, the compounding update moves μ and K only within the conservation envelope,  and no layer can reach the decision function form or the gate's own rule. So "self-improvement an enterprise  can deploy" is not a slogan but a statable architectural fact — the learning improves <em>how the system  investigates and what its geometry looks like</em>, and the decision procedure the firm approved is, by  construction, outside every learning layer's reach. The improvement is outcome-grounded, the decision  procedure class is invariant, and the boundary between them is an architectural partition (§6.2) rather than  a policy — which is what lets a system be both self-improving and governable, the property the standard  stack cannot offer.</p>
+<h3>7.2 Three improvement surfaces and the dimensions beyond this paper</h3>
+<p>The architecture characterized in §§1–6 is <strong>Surface 1</strong>: the decision surface — every verified outcome makes the next decision sharper (scoring, compounding, conservation). Two further surfaces complete the picture. <strong>Surface 2</strong> is the system surface: the agentic harness itself evolves at runtime. The RGI platform ships two mechanisms here — a <em>Situation Analyzer</em> (cross-graph attention over heterogeneous schemas that forms typed intent and abstains when evidence is insufficient) and <em>AgentEvolver</em> (shadow-tests variant strategies against the base, promotes winners, rolls back drifters, with separation of judgment from execution). These are architecturally specified and shipped but not experimentally characterized in this paper; they are the subject of a companion study. <strong>Surface 3</strong> is the target surface: the enterprise systems RGI acts on themselves compound from verified outcomes, via Tech-Process Fusion — semantic integration of ERP, EDW, and BI tooling into the context graph, so that scheduling rules, sequences, and thresholds rewire from the same verified-outcome loop. Most enterprise AI vendors offer Surface 1 at best. No surveyed system offers all three.</p>
+<p>These surfaces produce what can be named as five dimensions of the resulting system: <em>self-regulating</em> (conservation bounds learning from thin evidence), <em>self-explaining</em> (cross-graph attention computes root causes across connected systems), <em>self-improving</em> (the harness evolves at runtime from verified outcomes), <em>self-aware</em> (situation analysis reads the system's own state before every decision), and <em>enterprise-DNA-embedding</em> (the target systems themselves rewire). §§2–6 establish the first two; the remaining three are architectural properties of the shipped platform.</p>
+<h3>7.3 Day-zero readiness</h3>
+<p>RGI is useful before the firm's data exists, and explicit about the one thing it cannot know beforehand. The  routing that selects evidence is a closed-form read off the scorer geometry — no separately trained  acquisition model, no cold-start on a learned router; the scorer reasons from the first decision. At a  two-read budget the system is within 1.4 points of a trained baseline on category routing with zero training  labels (§3.1). Substantiation is <strong>geometry-derived</strong> — deterministic, annotator-free, reproducible, a  rigorous standard for <em>mechanism and capability</em> — but synthetic; the <em>magnitude</em> of compounding on a firm's  live decisions is a deployment measurement, not synthesizable in advance. In a market where the magnitude  number cannot be faked without being caught, drawing that line cleanly is the position that survives  diligence. The commodity layers (engine, SDK, a reference copilot) can be open; the compounding judgment a  firm accrues cannot (§4). <em>(S2P: a new deployment routes and triages invoices from day one on the exported  geometry; the firm-specific compounding begins accruing with its first verified approvals.)</em></p>
+<hr>
+<h2 id="s8">8. What RGI does not claim: the operating envelope</h2>
+<p>For an adversarial reader the boundaries are part of the result; the program pre-registered what each null  would mean before results were in.</p>
+<p>The bounds are stated in-section; consolidated: magnitude is deployment-only, not synthesized;  judgment-level specificity holds for SOC, routing-level for all five (§4.2); the moat is non-transferable,  not un-copyable (§4.2); RL controls the enrichment loop (deployable) but not the trajectory loop (a null),  and learned routing overfits out-of-distribution (§5.2–5.4); the action frontier is readout-limited, not  architecture-limited (§3.3); per-decision confidence discriminates strongly (AUC 0.81–0.88) but needs  per-copilot recalibration on DataOps (§8 detail below); conservation catches sustained degradation (100%  poison) but leaves slow-drift open (§6.3); bounded decision quality gains +21.96pp but saturates  logistically (c_acc = 0.643) — super-linearity is a property of the advantage and discovery curves, not  accuracy (§4.1); and applicability is an exploratory n=5–6 finding (§4.3). The  recurring pattern — strength where decisions are complex, weakness where shallow — is the single  characterized property of §4.3, not scattered defects. Per-decision confidence detail: pooled ECE 0.011,  per-copilot up to 0.082 (DataOps), recalibrate before absolute-threshold routing (engineering, not  research).</p>
+<p>These are the bounds of what RGI <em>does</em>; the next section turns to what the competing approaches cannot even  <em>measure</em>.</p>
+<hr>
+<h2 id="s9" class="major">9. Competitive landscape and related work</h2>
+<p>Every mechanism RGI uses is commoditizing; the separation is the governed composition on a compounding  substrate, and — per §9.1 — the fact that the standard stack cannot even <em>measure</em> the decisions RGI  handles. This section positions RGI against the current field (bullets + a capability landscape) and  against the academic lineage.</p>
+<p>Recent work converges on this premise from adjacent directions. Typed-decision models (e.g., jev) expose a decision as a typed output with calibrated confidence for direct machine consumption. Harness-level self-improvement — Google's rrsi, and reflective prompt evolution (GEPA) — improves an agent without updating model weights, governed by a noise-adjusted acceptance floor that rejects gains within measurement variance. RGI shares the governance instinct — our conservation gate is the same noise-floor discipline, reached independently — but differs in locus: it reshapes the decision geometry μ from verified production outcomes while holding the decision-procedure class invariant, a boundary neither harness evolution nor typed-decision inference crosses.</p>
+<h3>9.1 The field is blind on the decisions RGI is built for (K14)</h3>
+<p>The competitive separation is not only that RGI compounds and others do not. It is that the standard way of  building <em>and validating</em> self-improvement is architecturally blind on exactly the decision class RGI  monetizes — and we measured it.</p>
+<p><strong>Two choices the standard stack makes, and RGI does not.</strong> First, <em>implementation</em>: the industry does self-improvement by updating <strong>shared model weights</strong> — every update folded into one opaque parameter  tensor. RGI reshapes an <strong>explicit decision geometry</strong> (the prototypes μ and routing memory K over a graph),  updated from verified outcomes (§2, §4). Second, <em>validation</em>: because opaque weights expose no per-decision  object to inspect, the only scalable way to check whether an update helped is to have an <strong>LLM judge</strong> the  decisions (call this K2). RGI's explicit geometry can instead be checked directly against outcomes (K3 —  nearest-centroid over the exported geometry). <strong>The first choice forces the second:</strong> a shared-weights  substrate has no inspectable decision surface, so LLM-judged validation is the only option left.</p>
+<p><strong>Why LLM-judged validation is blind — measured.</strong> An LLM judge sees a decision's <em>surface</em> factors; it cannot perform the multi-hop investigation the decision requires. So its agreement with ground truth is a function of how much the correct answer is visible on the surface, not of whether the decision was right. K14 tested this on 240 real LLM judgments (Claude Sonnet, temperature 0) against planted ground truth across five copilots. The judge's agreement with ground truth <strong>collapses from 0.86 on surface-resolvable decisions to near-random on investigation-dependent</strong> decisions whose correct action only emerges after acquiring non-surface evidence. The collapse is not noise: where measurable, the judge's correctness tracks its <em>own</em> confidence (r = 0.60 SOC, 0.45 Purchasing on n = 50 per copilot) — it rates its own surface-competence, not the system's decision; and on the investigation-dependent copilots (S2P, Trading, DataOps) agreement is near-random <em>regardless</em> of the judge's confidence, so it has no signal there at all. These figures are measured on scenarios deliberately constructed to be surface-wrong, so they isolate the judge's blindness where the answer is not on the surface — not a natural-prevalence agreement rate.</p>
+<figure class="paper-figure narrow">
+<img src="img/pub_k14_agreement.png" alt="Figure 9b: K14 — validation-tier agreement" loading="lazy">
+<figcaption>Figure 9b: K14 — validation-tier agreement</figcaption>
+</figure>
+<p><strong>The two consequences.</strong> (1) <em>The blind spot and the value are the same set.</em> The decisions the judge fails on — investigation-dependent, multi-hop (§4.3) — are definitionally the decisions RGI's loop is built for. A shared-weights, LLM-validated competitor's "it learns" claim is therefore unfalsifiable <em>precisely on the decision class RGI monetizes.</em> (2) <em>You cannot compound what you cannot measure.</em> This is not rhetorical — it is measured. Injecting the K2 noise rates into the compounding loop shows that noisy labels do not merely <em>misreport</em> learning, they <em>prevent</em> it: below ~60% label noise compounding is unaffected, but at the 88–92% effective noise the LLM judge produces on investigation-dependent decisions, learning degrades by 5–10 points and at 92% it <em>reverses</em> (the loop unlearns). So a shared-weights competitor validating by LLM judgment on the hard decisions has near-random signal (Part 1) <em>and</em>, were it to learn from that signal, would degrade rather than improve (Part 2) — the mechanical reason the compounding moat (§4) is un-catchable, not merely that "we learn faster." <em>(K14 Part 2: noise injected into the KE-1 compounding generator; geometry-derived.)</em></p>
+<figure class="paper-figure narrow">
+<img src="img/pub_k14_compounding_noise.png" alt="Figure 9c: K14 — compounding under noise" loading="lazy">
+<figcaption>Figure 9c: K14 — compounding under noise</figcaption>
+</figure>
+<p><strong>RGI is not itself blind.</strong> The same K14 study shows the geometry-derived check (K3) agrees with the same ground truth on four of five copilots (0.76–1.00) — so the blindness is a property of <em>LLM-judged</em> validation  over a shared-weights substrate, not of validation per se. (K3-vs-anchor overlaps cleanly where the  evaluation and production action vocabularies match, strongest on SOC; the cross-copilot figures carry that  caveat.)</p>
+<p>This is the empirical payoff of the §0 category boundary. §0 defines RGI by <em>recursion over the judgment  graph, not model weights</em>; K14 is the data showing why that boundary is load-bearing rather than semantic:  the weights side is blind and unvalidatable on investigation-dependent decisions; the graph side is both the  thing that compounds and the thing that can be measured. For a buyer the diagnostic is concrete — ask a  vendor how its self-improvement is <em>implemented</em> (shared weights or an inspectable decision geometry) and  <em>validated</em> (LLM judgment or ground-truth-checkable) — because a K2-validated claim returns near-random  signal on the decisions you are paying to automate.</p>
+<h3>The vendor landscape</h3>
+<p>The rows are the capabilities that decide the enterprise-decision case; the columns are the strongest  current exemplar of each approach. Rows 1–3 are table stakes (every serious approach delivers them); rows  4–6 are the compounding layer, where RGI separates. RGI's cells carry the tiers of §§4–6.</p>
+<div class="table-wrap"><table>
+<tr>
+<th>Capability</th>
+<th>Graph-RAG (MS GraphRAG)</th>
+<th>Agent orchestration (LangGraph/AG2)</th>
+<th>Uncertainty retrieval (Dey 2607.07380)</th>
+<th>Active acquisition (L2M 2510.12624)</th>
+<th>Self-evolving agents (EVOMAL 2608.25776)</th>
+<th>Enterprise platforms (Palantir/Dropzone/CrowdStrike)</th>
+<th><strong>RGI</strong></th>
+</tr>
+<tr>
+<td>1. Reasons over enterprise data</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>~</td>
+<td>✓</td>
+<td>✓</td>
+<td><strong>✓</strong></td>
+</tr>
+<tr>
+<td>2. Adapts computation to difficulty</td>
+<td>✗</td>
+<td>~</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>~</td>
+<td><strong>✓</strong></td>
+</tr>
+<tr>
+<td>3. Inspectable decision</td>
+<td>~</td>
+<td>~</td>
+<td>~</td>
+<td>~</td>
+<td>✗</td>
+<td>~</td>
+<td><strong>✓</strong></td>
+</tr>
+<tr>
+<td>4. Compounds from verified outcomes</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+<td>~</td>
+<td>✗</td>
+<td><strong>✓</strong></td>
+</tr>
+<tr>
+<td>5. Firm-specific, non-transferable moat</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+<td>~</td>
+<td><strong>✓ ¹</strong></td>
+</tr>
+<tr>
+<td>6. Governed self-improvement (decision procedure fixed)</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+<td>✗</td>
+<td>~</td>
+<td><strong>✓ ²</strong></td>
+</tr>
+</table></div>
+<p>¹ routing-level all five copilots, judgment-level SOC; non-transferable, not un-copyable (§4.2). ²  sustained-degradation bounded, per-domain calibration required, slow-drift a stated boundary (§6). The  scopes are what make the RGI column defensible — "✓ within stated bounds," where the alternatives are "✗."</p>
+<figure class="paper-figure wide">
+<img src="img/pub_rgi_landscape.jpg" alt="Figure 9a: Capability landscape — RGI vs the field" loading="lazy">
+<figcaption>Figure 9a: Capability landscape — RGI vs the field</figcaption>
+</figure>
+<h3>What each family lacks (the bullets)</h3>
+<ul>
+<li><strong>Graph-RAG / knowledge-graph retrieval</strong> — reads a graph that does not learn; decision ten-thousand is served like decision one. No slow loop.</li>
+<li><strong>Agent orchestration</strong> — routes work between agents; the graph is a dispatch topology, not a decision geometry that reshapes. No compounding.</li>
+<li><strong>Uncertainty-conditioned retrieval</strong> — shares RGI's spend-more-on-harder-decisions intuition, but conditions on model uncertainty (not verified outcomes), runs an LLM in the loop, and does not compound.</li>
+<li><strong>Active feature acquisition</strong> — budgeted test-time acquisition with a <em>separate</em> trained model; RGI's routing is a closed-form read off the scorer's own geometry, and the ranking is the compounding asset.</li>
+<li><strong>Self-evolving agents</strong> — do compound, but by updating shared weights from self-generated signal (the self-poisoning vector, §6) with the decision procedure itself mutable — unapprovable by a risk owner.</li>
+<li><strong>Enterprise platforms</strong> — bring integration, per-alert depth, and case recall, but their memory is world memory or precedent retrieval, not a decision geometry that reshapes from outcomes; none shows a compounding curve or a conservation gate. RGI sits on top of these as substrate — fitment, not replacement.</li>
+</ul>
+<p><strong>The RSI labs.</strong> The major AI labs (Anthropic, OpenAI, Google DeepMind) are pursuing recursive self-improvement of model weights — each generation helping design, train, or debug the next. Google's Discovery Loop (Dean et al., August 2026) automates the propose→evaluate→iterate cycle for scientific research. Microsoft's Frontier Tuning uses RL to fit organizational workflows. All improve the model or the training pipeline; none improve the decision infrastructure between model and enterprise system. RGI occupies the complementary surface: recursion over verified outcomes on the firm's judgment graph, not model weights. The two agendas are parallel, not competing — an enterprise deployment can use a better model <em>and</em> a compounding decision geometry — but the decision-infrastructure surface is the one no RSI program addresses.</p>
+<p><strong>Closest competitor.</strong> On mechanism, uncertainty-conditioned adaptive retrieval is nearest — both condition acquisition on the current decision. RGI separates on four axes: no LLM in the acquisition loop; acquisition  that compounds from verified outcomes; scorer-parameter reuse with no separately trained acquisition model;  and conservation governance over autonomous action. No surveyed system claims a compounding,  verified-outcome-grounded substrate — the governed composition, not any single mechanism, is the separation.</p>
+<h3>Related work (academic lineage)</h3>
+<ul>
+<li><strong>Adaptive/recurrent inference-time computation.</strong> The name adapts <em>virtual logical depth</em> (Shi et al., 2506.18233) — effective depth by weight reuse; RGI applies the term to evidence acquisition on an explicit judgment graph, not weight reuse in a latent state. §2's A0 and §5's recurrence-ladder null bear on the 2025–26 looped/recurrent-transformer line: over an explicit graph with evidence fixed, iterating the operator is inert.</li>
+<li><strong>Uncertainty-conditioned adaptive retrieval</strong> (Dey et al., 2607.07380) — RGI shares the intuition, claims no mechanism novelty, separates on the substrate (above).</li>
+<li><strong>Active feature acquisition</strong> (L2M, 2510.12624) — separate acquisition model; RGI's is closed-form off the geometry, and the ranking compounds.</li>
+<li><strong>Recursive self-improvement</strong> (Duan et al., 2609.11873) — RGI is a bounded, governed instance: L1–L3, L5 excluded; improvement from verified human outcomes over a graph, not model self-generation; the self-poisoning failure mode it guards against is documented in EVOMAL (2608.25776).</li>
+<li><strong>Judgment memory.</strong> Reshaping decision geometry from verified outcomes is a persistent record of which factors predict which outcomes — a fourth memory type distinct from episodic, semantic, and procedural. RGI is the inference- and learning-time operation on that memory; and, per §3, the same investigation that reads from it produces the confidence to govern it.</li>
+</ul>
+<hr>
+<h2 id="appendix" class="appendix">Appendix A — Chart-to-claim map</h2>
+<div class="table-wrap"><table>
+<tr>
+<th>Claim</th>
+<th>§</th>
+<th>Figure</th>
+<th>Grounding</th>
+</tr>
+<tr>
+<td>Static + dynamic architecture</td>
+<td>1</td>
+<td>pub_rgi_static_arch, pub_rgi_compounding_loop</td>
+<td>infographic</td>
+</tr>
+<tr>
+<td>Budget frontier (~80–92% at 2 reads)</td>
+<td>3.1</td>
+<td>pub_budget_frontier_all_copilots, pub_budget_efficiency (data, not shown)</td>
+<td>geometry-derived</td>
+</tr>
+<tr>
+<td>One investigation → four readouts (hero)</td>
+<td>3</td>
+<td>rgi_four_readouts_v1, h6_equation_card</td>
+<td>infographic</td>
+</tr>
+<tr>
+<td>Action recovery (oracle gap)</td>
+<td>3.3</td>
+<td>pub_oracle_ceiling_gaps</td>
+<td>geometry-derived</td>
+</tr>
+<tr>
+<td>Confidence frontier</td>
+<td>3.3</td>
+<td>pub_confidence_frontier</td>
+<td>geometry-derived</td>
+</tr>
+<tr>
+<td>Confidence ablation</td>
+<td>3.5</td>
+<td>pub_confidence_ablation</td>
+<td>geometry-derived</td>
+</tr>
+<tr>
+<td>Compounding curves (3–21 pts)</td>
+<td>4.1</td>
+<td>pub_k_learning_routing, pub_k_extended_routing, pub_k_heatmap_evolution (data, not shown)</td>
+<td>real-component + geometry-derived</td>
+</tr>
+<tr>
+<td>Moat catch-up (0/5 parity)</td>
+<td>4.2</td>
+<td>pub_moat_catchup_v2</td>
+<td>real-component + simulated</td>
+</tr>
+<tr>
+<td>Complexity scatter</td>
+<td>4.3</td>
+<td>pub_complexity_scatter</td>
+<td>exploratory</td>
+</tr>
+<tr>
+<td>Enrichment controller (~6.5–6.8)</td>
+<td>5.2</td>
+<td>pub_ri7_adaptive_vs_uniform</td>
+<td>geometry-derived + simulated</td>
+</tr>
+<tr>
+<td>Recurrence ladder / A0</td>
+<td>5.3</td>
+<td>pub_recurrence_ladder_state_k</td>
+<td>geometry-derived</td>
+</tr>
+<tr>
+<td>Conservation (poison, false-pause)</td>
+<td>6</td>
+<td>e_jm_4_detection_rates (shown), pub_gap2_risk_coverage_* (data, not shown)</td>
+<td>real-component + simulated</td>
+</tr>
+<tr>
+<td>Cumulative advantage (t^1.387, CI excl. 1)</td>
+<td>4.1</td>
+<td>— (JM apparatus)</td>
+<td>measured, JM apparatus</td>
+</tr>
+<tr>
+<td>Discovery scaling (n^2.150, t^2.622)</td>
+<td>4.1</td>
+<td>— (JM apparatus)</td>
+<td>measured, JM apparatus</td>
+</tr>
+<tr>
+<td>Bounded accuracy (+21.96pp, c_acc=0.643)</td>
+<td>4.1</td>
+<td>— (JM apparatus)</td>
+<td>measured, JM apparatus</td>
+</tr>
+<tr>
+<td>Conservation per threat model (100/100/100/57%)</td>
+<td>6.2a</td>
+<td>— (JM apparatus E-JM-4)</td>
+<td>measured, JM apparatus</td>
+</tr>
+<tr>
+<td>K14 validation-tier (field is blind)</td>
+<td>9.1</td>
+<td>pub_k14_agreement, pub_k14_compounding_noise</td>
+<td>geometry-derived</td>
+</tr>
+<tr>
+<td>Capability landscape</td>
+<td>9</td>
+<td>pub_rgi_landscape</td>
+<td>infographic</td>
+</tr>
+<tr>
+<td>Consolidated formalism (all §2 equations)</td>
+<td>2</td>
+<td>rgi_formalism_eight_mechanisms.png</td>
+<td>equation graphic</td>
+</tr>
+</table></div>
+<h2 class="appendix">Appendix B — Formalism index (equation → status → evidence)</h2>
+<figure class="paper-figure">
+<img src="img/rgi_formalism_eight_mechanisms.png" alt="Figure 2: Consolidated formalism — the eight-mechanism stack" loading="lazy">
+<figcaption>Figure 2: Consolidated formalism — the eight-mechanism stack</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<tr>
+<th>Mechanism</th>
+<th>Equation (§2)</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+<tr>
+<td>Prototype decision</td>
+<td><code>a*(v)=argmin_a‖v−μ‖²_DK</code></td>
+<td>architectural</td>
+<td>five-copilot scoring</td>
+</tr>
+<tr>
+<td>σ⊥μ separation</td>
+<td><code>σ</code> ⟂ <code>μ</code> (distinct update rules)</td>
+<td>architectural + validated</td>
+<td>trust-trap surfacing</td>
+</tr>
+<tr>
+<td>Cross-graph attention</td>
+<td>attention over learned geometry</td>
+<td>architectural</td>
+<td>one operator, three roles</td>
+</tr>
+<tr>
+<td>Routing score</td>
+<td><code>Q=K·(σ⁻¹+leverage+discriminative)</code></td>
+<td>validated (in-dist)</td>
+<td>budget frontier §3.1</td>
+</tr>
+<tr>
+<td>Compounding update</td>
+<td><code>μ←μ+η·y·(v−μ)</code></td>
+<td>validated (real-component)</td>
+<td>K-curves §4.1</td>
+</tr>
+<tr>
+<td>Conservation floor</td>
+<td>per-domain accuracy floor</td>
+<td>validated (real-component)</td>
+<td>§6.1–6.2</td>
+</tr>
+<tr>
+<td>A0 (depth inert)</td>
+<td><code>Φ</code> fixed when <code>Ψ</code> inert</td>
+<td>proven + confirmed</td>
+<td>recurrence ladder §5.3</td>
+</tr>
+<tr>
+<td>Partition (governance)</td>
+<td>disjoint {fixed / μ,K / B / gate}</td>
+<td>architectural</td>
+<td>§6.2 table</td>
+</tr>
+</table></div>
+<hr>
+<p style="font-size: 0.75rem; color: var(--fg-muted); margin-top: 48px;"><em>Version history: v13 (Nov 2026) — title tag matched to h1, Appendix A chart refs annotated (data, not shown) · v12 (Nov 2026) — font/spacing aligned to rgi-site (IBM Plex Sans, Archivo, line-height 1.6), visual polish (progress bar, equation callouts, figure hover, smooth scroll) · v11 (Nov 2026) · v10 (Nov 2026) · v9.1 (Oct 2026) · v9 (Oct 2026) · v8.9 (Sep 2026) · v8.8 (Sep 2026)</em></p>
+
+
+
+<!-- FOOTER -->
+<div class="paper-footer">
+  <p>RGI — Recursive Graph Improvement ·
+    <a href="https://rgi.dakshineshwari.net">rgi.dakshineshwari.net</a> ·
+    <a href="https://www.dakshineshwari.net">dakshineshwari.net</a></p>
+  <p style="margin-top: 8px;">© 2026 Arindam Banerji. All rights reserved.</p>
+</div>
+
+</div>
+
+<script>
+// Reading progress bar
+const bar = document.getElementById('progress');
+if (bar) {
+  window.addEventListener('scroll', function() {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+  }, {passive: true});
+}
+
+// Smooth scroll for section nav
+document.querySelectorAll('.section-nav a[href^="#"]').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    var t = document.querySelector(this.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  });
+});
+</script>
