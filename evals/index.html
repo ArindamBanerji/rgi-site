@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGI Judgment Evaluation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<style>
+  :root {
+    --bg: #f8f9fa; --surface: #ffffff; --surface-alt: #f0f1f3;
+    --bar-text: #fff;
+    --text: #111827; --text-secondary: #4b5563; --text-muted: #9ca3af;
+    --accent: #4f46e5; --accent-soft: #eef2ff; --accent-mid: #a5b4fc;
+    --green: #059669; --green-soft: #d1fae5;
+    --red: #dc2626; --red-soft: #fee2e2;
+    --amber: #d97706; --amber-soft: #fef3c7;
+    --teal: #0d9488; --teal-soft: #ccfbf1;
+    --border: #e5e7eb; --border-light: #f3f4f6;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.03);
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0f1117; --surface: #1a1d27; --surface-alt: #222632;
+    --text: #e5e7eb; --text-secondary: #9ca3af; --text-muted: #6b7280;
+    --accent: #818cf8; --accent-soft: #818cf820; --accent-mid: #6366f1;
+    --green: #34d399; --green-soft: #34d39920;
+    --red: #f87171; --red-soft: #f8717120;
+    --amber: #fbbf24; --amber-soft: #fbbf2420;
+    --teal: #2dd4bf; --teal-soft: #2dd4bf20;
+    --border: #2d3141; --border-light: #252836;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 4px 6px rgba(0,0,0,0.25);
+    color-scheme: dark;
+  }}
+  :root[data-theme="dark"] {
+    --bg: #0f1117; --surface: #1a1d27; --surface-alt: #222632;
+    --text: #e5e7eb; --text-secondary: #9ca3af; --text-muted: #6b7280;
+    --accent: #818cf8; --accent-soft: #818cf820; --accent-mid: #6366f1;
+    --green: #34d399; --green-soft: #34d39920;
+    --red: #f87171; --red-soft: #f8717120;
+    --amber: #fbbf24; --amber-soft: #fbbf2420;
+    --teal: #2dd4bf; --teal-soft: #2dd4bf20;
+    --border: #2d3141; --border-light: #252836;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3); --shadow-md: 0 4px 6px rgba(0,0,0,0.25);
+    color-scheme: dark;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif; }
+
+  /* Hero */
+  .hero { padding: 56px 0 40px; text-align: center; }
+  .hero-chip { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 20px; padding: 4px 14px; margin-bottom: 20px; }
+  .hero h1 { font-size: 36px; font-weight: 800; line-height: 1.15; margin-bottom: 12px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 17px; color: var(--text-secondary); max-width: 640px; margin: 0 auto 24px; }
+  .hero-pip { display: inline-block; background: var(--surface-alt); color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 14px; padding: 8px 20px; border-radius: 8px; }
+  .hero-pip .cm { color: var(--text-secondary); }
+
+  /* Section */
+  section { margin-bottom: 56px; }
+  .section-label { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  section h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  section .sub { font-size: 15px; color: var(--text-secondary); margin-bottom: 24px; }
+  section h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  p { font-size: 15px; margin-bottom: 14px; }
+  .divider { height: 1px; background: var(--border); margin: 48px 0; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 24px 0; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
+  .stat-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .stat-val { font-size: 32px; font-weight: 800; line-height: 1; }
+  .stat-note { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+  .stat-val.green { color: var(--green); } .stat-val.red { color: var(--red); }
+  .stat-val.accent { color: var(--accent); } .stat-val.amber { color: var(--amber); }
+  .stat-val.teal { color: var(--teal); }
+
+  /* Horizontal bars */
+  .hbar { margin: 20px 0; }
+  .hbar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .hbar-name { font-size: 13px; font-weight: 600; width: 160px; text-align: right; flex-shrink: 0; }
+  .hbar-track { flex: 1; height: 32px; background: var(--border-light); border-radius: 6px; overflow: hidden; position: relative; }
+  .hbar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: 700; color: var(--bar-text); transition: width 0.8s cubic-bezier(0.22,1,0.36,1); }
+  .hbar-ci { position: absolute; top: 50%; height: 2px; background: rgba(0,0,0,0.25); transform: translateY(-50%); border-radius: 1px; }
+  .hbar-val { font-size: 14px; font-weight: 700; width: 90px; flex-shrink: 0; }
+  @media(max-width:600px){ .hbar-name{width:110px;font-size:11px} .hbar-val{width:70px;font-size:12px} }
+
+  /* Chart wrap */
+  .chart-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; box-shadow: var(--shadow); margin: 24px 0; }
+  .chart-wrap h3 { font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-bottom: 16px; }
+  svg text { font-family: 'Inter', system-ui, sans-serif; }
+
+  /* Callout */
+  .callout { border-radius: 10px; padding: 18px 22px; margin: 20px 0; font-size: 14px; line-height: 1.6; }
+  .callout.blue { background: var(--accent-soft); border-left: 4px solid var(--accent); }
+  .callout.green { background: var(--green-soft); border-left: 4px solid var(--green); }
+  .callout.amber { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+  .callout.red { background: var(--red-soft); border-left: 4px solid var(--red); }
+  .callout.teal { background: var(--teal-soft); border-left: 4px solid var(--teal); }
+  .callout strong { font-weight: 700; }
+  .callout.blue strong { color: var(--accent); } .callout.green strong { color: var(--green); }
+  .callout.amber strong { color: var(--amber); } .callout.red strong { color: var(--red); }
+  .callout.teal strong { color: var(--teal); }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  .data-table th { text-align: left; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); padding: 10px 14px; border-bottom: 2px solid var(--border); }
+  .data-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-light); }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .data-table .highlight { background: var(--accent-soft); }
+
+  /* Prism — light theme */
+  pre { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 14px 0; overflow-x: auto; }
+  pre, code { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .token.comment { color: var(--text-secondary); font-style: italic; }
+  .token.keyword, .token.decorator { color: var(--accent); }
+  .token.string { color: var(--green); }
+  .token.function, .token.number { color: var(--teal); }
+  @media (max-width: 600px) {
+    [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: minmax(0, 1fr) !important; }
+    .page { overflow-wrap: anywhere; }
+    .exp-cards { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Gate */
+  .gate-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  @media(max-width:500px){ .gate-row{grid-template-columns:1fr} }
+  .gate { border-radius: 12px; padding: 20px; text-align: center; }
+  .gate.ok { background: var(--green-soft); border: 2px solid var(--green); }
+  .gate.no { background: var(--red-soft); border: 2px solid var(--red); }
+  .gate.amber-gate { background: var(--amber-soft); border: 2px solid var(--amber); }
+  .gate-big { font-size: 26px; font-weight: 800; margin-bottom: 2px; }
+  .gate.ok .gate-big { color: var(--green); } .gate.no .gate-big { color: var(--red); }
+  .gate.amber-gate .gate-big { color: var(--amber); }
+  .gate-sub { font-size: 12px; color: var(--text-secondary); }
+
+  /* Finding */
+  .finding { background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; padding: 24px; margin: 24px 0; }
+  .finding h3 { color: var(--accent); font-size: 16px; margin-bottom: 10px; }
+  .finding p { font-size: 14px; margin-bottom: 8px; }
+  .finding .evidence { font-size: 13px; color: var(--text-secondary); font-style: italic; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-light); }
+
+  /* Compare */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+  @media(max-width:600px){ .compare-grid{grid-template-columns:1fr} }
+  .compare-card { border-radius: 12px; padding: 20px; border: 1px solid var(--border); }
+  .compare-card.dim { background: var(--surface-alt); }
+  .compare-card.hi { background: var(--surface); border-color: var(--accent); }
+  .compare-card .tag { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+  .compare-card.dim .tag { color: var(--text-muted); } .compare-card.hi .tag { color: var(--accent); }
+
+  /* Scenario sample */
+  .scenario-sample { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 20px 0; font-size: 14px; }
+  .scenario-sample .label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .scenario-sample .text { color: var(--text-secondary); line-height: 1.6; font-style: italic; margin-bottom: 12px; }
+  .scenario-sample .meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; }
+  .scenario-sample .meta-tag { background: var(--surface-alt); border-radius: 6px; padding: 4px 10px; font-weight: 600; }
+
+  /* Confusion matrix */
+  .confusion { margin: 20px 0; overflow-x: auto; }
+  .confusion table { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .confusion th, .confusion td { padding: 8px 14px; text-align: center; border: 1px solid var(--border-light); }
+  .confusion th { font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); background: var(--surface-alt); }
+  .confusion .diag { background: var(--green-soft); font-weight: 800; color: var(--green); }
+  .confusion .miss { color: var(--red); font-weight: 600; }
+  .confusion .row-label { text-align: right; font-weight: 600; color: var(--text); background: var(--surface-alt); }
+
+  /* Cost table */
+  .cost-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+  .cost-table th { text-align: left; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); padding: 8px 12px; border-bottom: 2px solid var(--border); }
+  .cost-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-light); font-variant-numeric: tabular-nums; }
+  .cost-table .num { text-align: right; font-weight: 600; }
+  .cost-table tr:last-child td { border-bottom: none; }
+  .cost-table .winner { background: var(--green-soft); }
+
+  /* Footer */
+  .footer { border-top: 1px solid var(--border); padding: 36px 0; margin-top: 56px; text-align: center; }
+  .footer-quote { font-size: 18px; font-weight: 600; font-style: italic; margin-bottom: 16px; }
+  .footer-meta { font-size: 13px; color: var(--text-muted); }
+  .footer-meta a { color: var(--accent); text-decoration: none; }
+  .footer-fine { font-size: 11px; color: var(--text-muted); margin-top: 10px; font-style: italic; }
+
+  /* Gate status row (4 cols) */
+  .gate-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+  @media(max-width:600px){ .gate-4{grid-template-columns: 1fr 1fr} }
+
+  /* Experiment cards */
+  .exp-group { margin: 24px 0; }
+  .exp-group-label { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+  .exp-group-label.rgi { color: var(--green); border-color: var(--green); }
+  .exp-group-label.llm { color: var(--red); border-color: var(--red); }
+  .exp-group-label.method { color: var(--accent); border-color: var(--accent); }
+  .exp-group-label.hosted { color: var(--teal); border-color: var(--teal); }
+  .exp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .exp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .exp-card .exp-id { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .exp-card .exp-id.win { background: var(--green-soft); color: var(--green); }
+  .exp-card .exp-id.lose { background: var(--red-soft); color: var(--red); }
+  .exp-card .exp-id.info { background: var(--accent-soft); color: var(--accent); }
+  .exp-card .exp-id.hosted { background: var(--teal-soft); color: var(--teal); }
+  .exp-body { flex: 1; min-width: 0; }
+  .exp-body .exp-name { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .exp-body .exp-result { font-size: 20px; font-weight: 800; line-height: 1.2; }
+  .exp-body .exp-ci { font-size: 11px; color: var(--text-muted); }
+
+  /* Bullet list (compact, no margin) */
+  .bullet-list { list-style: none; padding: 0; margin: 10px 0; }
+  .bullet-list li { font-size: 14px; padding: 6px 0 6px 20px; position: relative; color: var(--text-secondary); border-bottom: 1px solid var(--border-light); }
+  .bullet-list li:last-child { border-bottom: none; }
+  .bullet-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-chip">Open-Source Decision Engine &middot; Evaluation Results</div>
+  <h1>RGI <span>Judgment Evaluation</span></h1>
+  <p class="hero-sub">Eight scoring methods on one 60-case synthetic test panel. A separate retrospective study covers 1,000 CDC visits. In 50 simulated streams, verified feedback gained 16.2 percentage points on fresh cases after 2,000 decisions.</p>
+  <div class="hero-pip">pip install graph-attention-engine <span class="cm">&nbsp;# v0.11.0 · ~844 params, 1,523 release tests, Apache 2.0</span></div>
+</div><nav style="display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 0;font-size:12px;font-weight:600">
+  <a href="#benchmark" style="color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px">Benchmark</a>
+  <a href="#safety" style="color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px">Safety</a>
+  <a href="#learning" style="color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px">Learning Curve</a>
+  <a href="#compounding" style="color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px">Compounding Evidence</a>
+  <a href="#integration" style="color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px">Integration</a>
+  <a href="#nhamcs" style="color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px">Real Data</a>
+  <a href="#architecture" style="color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px">Architecture</a>
+  <a href="#limitations" style="color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px">Limitations</a>
+  <a href="#reproduce" style="color:var(--accent);text-decoration:none;padding:4px 10px;border:1px solid var(--accent);border-radius:4px">Reproduce</a>
+</nav>
+<style>
+nav a { white-space: nowrap }
+@media (max-width: 500px) { nav { gap: 8px !important } nav a { padding: 3px 8px !important; font-size: 11px !important } }
+
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 0 16px }
+  .table-scroll table { min-width: 500px }
+
+  </style>
+
+
+<div class="callout teal" style="margin-top:0;text-align:left">
+  <strong>What is RGI?</strong> Recursive Graph Improvement is an open-source decision engine that learns from verified outcomes. If you use LLM-as-judge, RGI is the memory that makes your judge better over time &mdash; your rubric stays, your traces stay, RGI learns which evaluation criteria actually predict quality and which don't. It maintains ~844 inspectable parameters that update with each verified decision. No GPU required. O(1) per decision. Apache 2.0 licensed.
+</div>
+
+<!-- ═══ WHERE RGI FITS ═══ -->
+<div style="margin:24px 0 0">
+  <div class="section-label" style="margin-bottom:12px">Where RGI Fits in Your Eval Stack</div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:var(--shadow)">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;text-align:center;margin-bottom:16px">
+      <div style="background:var(--accent-soft);color:var(--accent);padding:8px 16px;border-radius:8px;min-width:120px">Your Judges<div style="font-size:11px;font-weight:400;color:var(--text-secondary);margin-top:2px">LangSmith &middot; Braintrust &middot; Arize</div></div>
+      <span style="color:var(--text-muted)">&rarr;</span>
+      <div style="background:var(--surface-alt);padding:8px 16px;border-radius:8px;min-width:100px">Factor Extraction<div style="font-size:11px;font-weight:400;color:var(--text-secondary);margin-top:2px">Rubric &rarr; vector</div></div>
+      <span style="color:var(--text-muted)">&rarr;</span>
+      <div style="background:var(--green-soft);color:var(--green);padding:8px 16px;border-radius:8px;min-width:100px;border:2px solid var(--green)"><strong>RGI Scores</strong><div style="font-size:11px;font-weight:400;margin-top:2px">~844 params, O(1)</div></div>
+      <span style="color:var(--text-muted)">&rarr;</span>
+      <div style="background:var(--surface-alt);padding:8px 16px;border-radius:8px;min-width:100px">Human Verifies<div style="font-size:11px;font-weight:400;color:var(--text-secondary);margin-top:2px">Outcome confirmed</div></div>
+      <span style="color:var(--text-muted)">&rarr;</span>
+      <div style="background:var(--green-soft);color:var(--green);padding:8px 16px;border-radius:8px;min-width:100px;border:2px solid var(--green)"><strong>RGI Learns</strong><div style="font-size:11px;font-weight:400;margin-top:2px">Next score is sharper</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-secondary);text-align:center;margin:0">Your eval tools handle Analyze and Measure. RGI is the <strong style="color:var(--green)">Improve</strong> step that actually improves. <a href="https://rgi.dakshineshwari.net/engine/langsmith-jm.html" style="color:var(--accent);font-weight:600">LangSmith + JM integration guide &rarr;</a></p>
+  </div>
+</div>
+
+<!-- ═══ USE IT FOR ═══ -->
+<div style="margin:20px 0 0">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">RAG Evaluation</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">Score retrieval quality. Verify against human-confirmed answers. RGI learns which retrieval factors (chunk size, recency, source authority) predict correct answers for your domain.</p>
+      <code style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted)">factors: [relevance, coverage, freshness, source_rank, ...]</code>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">Agent Tool-Use</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">Score tool-calling decisions. Verify against expert trajectories. RGI learns which tool-selection patterns succeed per task category &mdash; and gates automation per category.</p>
+      <code style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted)">factors: [task_complexity, tool_match, context_depth, ...]</code>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">Chatbot Quality</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">Score conversation quality. Verify via user thumbs-up/down or expert review. RGI learns which response dimensions matter for your users, not what a generic rubric assumes.</p>
+      <code style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted)">factors: [completeness, tone, accuracy, citation, ...]</code>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--text-muted);margin:8px 0 0;text-align:center">The clinical triage evaluation below is the deep proof. The same score &rarr; verify &rarr; learn pattern applies to any domain with verifiable outcomes.</p>
+</div>
+
+<div class="callout" style="margin-top:12px;text-align:left;background:var(--amber-soft);border-left:3px solid var(--amber)">
+  <strong style="font-size:13px">Scope at a glance:</strong>
+  <p>After 2,000 verified decisions, learning beat the frozen scorer by <strong>16.2 percentage points</strong> on fresh synthetic cases (paired 95% interval 15.18–17.13). On a separate 60-case panel, hosted JM classified 50 correctly. With clean oracle factors, the extended experiment averaged 94.3% accuracy. The NHAMCS evaluation below reports overall accuracy and escalation recall separately.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ CONTEXT ═══ -->
+<section>
+  <div class="section-label">The Problem</div>
+  <h2>Evaluation Without Learning Is Expensive Logging</h2>
+
+  <div class="compare-grid">
+    <div class="compare-card dim">
+      <div class="tag">Analyze &rarr; Measure (the book stops here)</div>
+      <p style="font-size:14px;margin-bottom:8px">Build judges. Validate them against human labels. Log traces. Monitor drift. Iterate on rubrics manually.</p>
+      <p style="font-size:13px;color:var(--text-secondary)">LangSmith, Braintrust, Arize &mdash; every platform in the category does Analyze and Measure well. But after 1,000 evaluations: which rubric criteria actually predict quality? Which edge cases keep failing? The judge is unchanged. Improvement is manual.</p>
+    </div>
+    <div class="compare-card hi">
+      <div class="tag">Analyze &rarr; Measure &rarr; <strong>Improve</strong> (RGI closes the loop)</div>
+      <p style="font-size:14px;margin-bottom:8px">Same judges, same traces &mdash; but outcomes feed into a system that learns which criteria matter.</p>
+      <ul class="bullet-list" style="margin:4px 0 0;font-size:13px">
+        <li>Keep your LLM-as-judge, rubrics, and traces &mdash; RGI adds the verified-outcome feedback loop</li>
+        <li>A factor vector is your rubric score rendered as geometry &mdash; 6 numbers capturing what matters</li>
+        <li>After 100 verified decisions: <strong style="color:var(--green)">+7pp</strong>. After 2,000: <strong style="color:var(--green)">+16pp</strong></li>
+        <li>The gate uses verified outcomes and evidence volume within each category</li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="margin-bottom:12px">We ran 13 experiments across 8 scoring methods on 200 synthetic clinical triage scenarios. The methods span the full 2026 evaluation landscape:</p>
+  <ul class="bullet-list">
+    <li><strong>LLM-as-judge</strong> &mdash; Claude Haiku and Sonnet, direct prompt</li>
+    <li><strong>Chain-of-thought</strong> &mdash; Sonnet with extended thinking (1,000 tokens)</li>
+    <li><strong>Agent-as-a-judge</strong> &mdash; Sonnet with 3 clinical tools, up to 5 rounds</li>
+    <li><strong>Meta-judging</strong> &mdash; Haiku reviews Jev's recommendation</li>
+    <li><strong>Structured judgment</strong> &mdash; TypeSafe Jev (stateless factor extraction)</li>
+    <li><strong>RGI stack</strong> &mdash; GAE local library (ProfileScorer + GLVQScorer) + JM hosted production API</li>
+  </ul>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ HEADLINE CHART ═══ -->
+<section>
+  <div class="section-label">Head to Head</div>
+  <a id="benchmark"></a>
+  <h2>Eight Methods, One Test Panel</h2>
+  <p class="sub">Eight methods classified the same 60 held-out synthetic cases against generator-assigned actions. Bars show accuracy and Wilson 95% intervals.</p>
+
+  <div class="chart-wrap">
+    <h3>Held-out accuracy &mdash; same 60 cases, single seed (seed 0)</h3>
+    <div class="hbar">
+      <div class="hbar-row">
+        <div class="hbar-name">Agent-as-Judge</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:31.7%;background:var(--red)">32%</div><div class="hbar-ci" style="left:21.3%;width:22.9%"></div></div>
+        <div class="hbar-val" style="color:var(--red)">31.7%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Sonnet (CoT)</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:31.7%;background:var(--red)">32%</div><div class="hbar-ci" style="left:21.3%;width:22.9%"></div></div>
+        <div class="hbar-val" style="color:var(--red)">31.7%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Meta-Judge</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:40%;background:var(--red)">40%</div><div class="hbar-ci" style="left:28.6%;width:24%"></div></div>
+        <div class="hbar-val" style="color:var(--red)">40.0%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Claude Haiku</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:45%;background:var(--amber)">45%</div><div class="hbar-ci" style="left:33.1%;width:24.4%"></div></div>
+        <div class="hbar-val" style="color:var(--amber)">45.0%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Sonnet (direct)</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:58.3%;background:var(--amber)">58%</div><div class="hbar-ci" style="left:45.7%;width:24.2%"></div></div>
+        <div class="hbar-val" style="color:var(--amber)">58.3%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Jev standalone</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:60%;background:var(--teal)">60%</div><div class="hbar-ci" style="left:47.4%;width:24%"></div></div>
+        <div class="hbar-val" style="color:var(--teal)">60.0%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Jev + RGI (JM&nbsp;Hosted)</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:83.3%;background:var(--accent)">83%</div><div class="hbar-ci" style="left:72%;width:18.7%"></div></div>
+        <div class="hbar-val" style="color:var(--accent)">83.3%</div>
+      </div>
+      <div class="hbar-row">
+        <div class="hbar-name">Jev + RGI (GAE&nbsp;Local)</div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:85%;background:var(--green)">85%</div><div class="hbar-ci" style="left:73.9%;width:18%"></div></div>
+        <div class="hbar-val" style="color:var(--green)">85.0%</div>
+      </div>
+    </div>
+    <p>All bars use the seed-0 panel. Jev alone achieved 36/60. The separate meta-judge experiment below uses a direct-choice prompt as its baseline.</p>
+  </div>
+
+  <div class="callout blue">
+    On the synthetic panel, hosted JM classified 15 more cases correctly than direct Sonnet (50 versus 35 of 60). The synthetic label generator favors centroid geometry. The NHAMCS and shadow evaluations test different questions.
+  </div>
+  <div class="callout amber" style="margin-top:16px">
+    <strong>Synthetic benchmark &mdash; structural disclosure.</strong>
+    <ul class="bullet-list" style="margin:8px 0 0;font-size:13px">
+      <li>Synthetic ground truth uses nearest-centroid geometry &mdash; a centroid-learning system has a structural advantage on this data</li>
+      <li>Synthetic benchmark: can the system recover known decision structure? <strong>Yes</strong></li>
+      <li>Learning curve: does it improve as labeled examples accumulate? <strong>Yes, +16pp on held-out at 2,000 decisions</strong></li>
+      <li>NHAMCS (below): does it work on real structured records? <strong>48% single-centroid accuracy, 76.5% GLVQ escalation recall</strong></li>
+      <li>Your shadow evaluation: does it work on your domain-specific decisions? <strong>That's the next step</strong></li>
+    </ul>
+  </div>
+
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">RGI over best LLM</div><div class="stat-val green">+25 pp</div><div class="stat-note">83.3% vs Sonnet 58.3%</div></div>
+    <div class="stat"><div class="stat-label">RGI over Jev alone</div><div class="stat-val accent">+23 pp</div><div class="stat-note">83.3% vs 60.0%</div></div>
+    <div class="stat"><div class="stat-label">JM Hosted</div><div class="stat-val accent">83.3%</div><div class="stat-note">Production API, warm-started</div></div>
+    <div class="stat"><div class="stat-label">Crossover</div><div class="stat-val">20</div><div class="stat-note">Decisions to surpass Jev</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<a id="safety"></a>
+<!-- ═══ CONFUSION MATRIX + CLINICAL SAFETY ═══ -->
+<section>
+  <div class="section-label">Clinical Safety</div>
+  <h2>The Confusion Matrix</h2>
+  <p class="sub">Cached Jev factors scored by the local ProfileScorer on the seed-0 panel. Its 50/60 total matches the final hosted checkpoint. Rows are reference actions and columns are predictions.</p>
+
+  <div class="confusion">
+    <table>
+      <tr><th></th><th>Pred: Discharge</th><th>Pred: Monitor</th><th>Pred: Escalate</th><th>Pred: Refer</th></tr>
+      <tr><td class="row-label">True: Discharge</td><td class="diag">13</td><td>0</td><td>0</td><td class="miss">2</td></tr>
+      <tr><td class="row-label">True: Monitor</td><td>0</td><td class="diag">12</td><td class="miss">1</td><td>0</td></tr>
+      <tr><td class="row-label">True: Escalate</td><td>0</td><td>0</td><td class="diag">16</td><td>0</td></tr>
+      <tr><td class="row-label">True: Refer Specialist</td><td class="miss">1</td><td class="miss">6</td><td>0</td><td class="diag">9</td></tr>
+    </table>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Escalate</div><div class="stat-val green">100.0%</div><div class="stat-note">Sensitivity &middot; 16/16</div></div>
+    <div class="stat"><div class="stat-label">Monitor</div><div class="stat-val green">92.3%</div><div class="stat-note">Sensitivity &middot; 12/13</div></div>
+    <div class="stat"><div class="stat-label">Discharge</div><div class="stat-val green">86.7%</div><div class="stat-note">Sensitivity &middot; 13/15</div></div>
+    <div class="stat"><div class="stat-label">Refer specialist</div><div class="stat-val amber">56.2%</div><div class="stat-note">Sensitivity &middot; 9/16</div></div>
+  </div>
+
+  <div class="callout amber">
+    <strong>The conservation gate handles this.</strong> Refer-specialist sensitivity is 56.2% &mdash; the system confuses refer with monitor (6 cases) and discharge (1 case). In production, the conservation gate keeps ALL categories CLOSED until both accuracy AND evidence count cross their thresholds. Even 87% accuracy on 15 cases is insufficient &mdash; the gate requires &ge;20 verified decisions. Physicians handle all decisions manually while the system continues learning. As evidence accumulates, categories open independently.
+  </div>
+
+  <div class="callout blue">
+    The NHAMCS penalty sweep assigns a higher loss to missed escalations. The hosted gate is evaluated separately for each clinical category using its recent issued and verified receipts.
+  </div>
+
+  <div class="gate-row" style="margin-bottom:0">
+    <div class="gate ok"><div class="gate-big">100%</div><div class="gate-sub">Escalation sensitivity<br>Missed 0 of 16 escalations</div></div>
+    <div class="gate ok"><div class="gate-big">94.1%</div><div class="gate-sub">Escalation precision<br>1 false alarm</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CONSERVATION GATE ═══ -->
+<section>
+  <div class="section-label">Safety Differentiator</div>
+  <h2>Conservation Gate &mdash; How It Works</h2>
+  <p class="sub">The gate opens per-category when enough verified decisions have accumulated and accuracy exceeds the safety threshold. No LLM, no batch classifier, no rules engine provides this.</p>
+
+  <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;font-style:italic">Gate status per category from the synthetic 4-action evaluation (200 cases, 60 held-out). The conservation gate opens per category based on that category's overall accuracy across all actions. NHAMCS uses 3 actions (refer_specialist merged into escalate) &mdash; see the NHAMCS section below.</p>
+  <div class="gate-4">
+    <div class="gate closed"><div class="gate-big">CLOSED</div><div class="gate-sub">chest_pain<br>15 reviewed &mdash; insufficient evidence</div></div>
+    <div class="gate closed"><div class="gate-big">CLOSED</div><div class="gate-sub">respiratory<br>15 reviewed &mdash; insufficient evidence</div></div>
+    <div class="gate closed"><div class="gate-big">CLOSED</div><div class="gate-sub">neurological<br>15 reviewed &mdash; insufficient evidence</div></div>
+    <div class="gate closed"><div class="gate-big">CLOSED</div><div class="gate-sub">abdominal<br>15 reviewed &mdash; insufficient evidence</div></div>
+  </div>
+  <p style="font-size:12px;color:var(--text-muted);margin:4px 0 12px;text-align:center">All four categories CLOSED in this illustration. With only 15 verified decisions per category (minimum: 20), the gate requires more evidence before authorizing automation. This is the safety argument &mdash; promising accuracy is not sufficient.</p>
+  <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Per-action sensitivity (across all categories): escalate 100%, monitor 92.3%, discharge 86.7%, refer_specialist 56.2%. In production, the conservation gate operates at the <em>category</em> level (chest_pain, respiratory, etc.), not the action level. A category with many referral cases would show lower overall accuracy, keeping that category's gate closed.</p>
+
+  <p>The category counts above illustrate the minimum-evidence rule for a fresh space. The action-level confusion matrix alone cannot recover category counts or production gate history.</p>
+
+  <div class="callout green">
+    A category needs at least 20 verified decisions and a passing conservation check to open. Issuing a score in ACT also requires the applicable autonomy policy. An open gate alone does not authorize clinical intervention.
+  </div>
+
+  <h3 style="margin-top:24px">Multi-Site and Physician Heterogeneity</h3>
+  <div class="compare-grid">
+    <div class="compare-card hi">
+      <div class="tag">Recommended topology</div>
+      <ul class="bullet-list" style="margin:4px 0 0">
+        <li><strong>One JM space per site</strong> &mdash; each ED develops its own centroid geometry from its own physicians' corrections</li>
+        <li>Seed new sites from a fleet prior (the <code style="font-family:'JetBrains Mono',monospace;font-size:.85em">prior</code> parameter) &mdash; warm start, then local adaptation</li>
+        <li>Category-scoped centroids absorb physician style variation within a site &mdash; the centroid converges to the site's consensus</li>
+      </ul>
+    </div>
+    <div class="compare-card dim">
+      <div class="tag">Protocol changes</div>
+      <ul class="bullet-list" style="margin:4px 0 0">
+        <li>Quarterly protocol update &rarr; conservation gate correctly closes on affected categories (accuracy drops on new criteria)</li>
+        <li>Track verified outcomes after a protocol change to measure the time required for recovery.</li>
+        <li>Unaffected categories stay OPEN &mdash; category-scoped isolation</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--text-secondary)">For high-variance sites where individual physician styles diverge significantly, per-physician sub-spaces are an option &mdash; each physician's centroids learn their own decision thresholds. Shadow mode in a clinical setting requires IRB review and institutional compliance approval before deployment.</p>
+
+  <div class="callout teal">
+    <strong>Factor-only boundary &mdash; no patient-identifying information in the scoring vector.</strong> JM receives 6 floating-point numbers per decision. No patient names, dates, diagnoses, or clinical notes.
+    <ul class="bullet-list" style="margin:8px 0 0">
+      <li><strong>Jev (factor extraction)</strong> reads the clinical note &mdash; deploy on-prem or in your VPC so the note never leaves your network</li>
+      <li>The hosted scoring request contains the category, factor values and an opaque case reference. Use a local lookup for the case identity.</li>
+      <li><strong>Jev is replaceable</strong> &mdash; any structured scorer producing 6 floats can substitute (your own NLP, a rules engine, a local LLM). Jev is the default, not a lock-in</li>
+      <li>If Jev is unavailable, factor extraction falls back to your alternative &mdash; JM continues scoring from whatever factors arrive</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ LATENCY + COST ═══ -->
+<section>
+  <div class="section-label">Production Feasibility</div>
+  <h2>Latency and Cost</h2>
+  <p class="sub">Recorded API latencies and scenario costs. The dollar inputs below are assumptions for this comparison.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Jev p50</div><div class="stat-val teal">127ms</div><div class="stat-note">Factor extraction</div></div>
+    <div class="stat"><div class="stat-label">JM Score p50</div><div class="stat-val accent">191ms</div><div class="stat-note">Production API</div></div>
+    <div class="stat"><div class="stat-label">JM Round-trip p50</div><div class="stat-val accent">688ms</div><div class="stat-note">Score + verify</div></div>
+    <div class="stat"><div class="stat-label">GAE Local</div><div class="stat-val green">0.029ms</div><div class="stat-note">29&mu;s per call &middot; no API</div></div>
+  </div>
+
+  <div class="chart-wrap" style="padding:20px 24px">
+    <h3 style="margin-bottom:4px">Cost per 1,000 decisions vs. accuracy</h3>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:16px">The question isn't cost per call &mdash; it's cost per <em>correct</em> decision at scale.</p>
+    <div class="table-scroll"><table class="cost-table" style="font-size:14px">
+      <thead><tr><th style="padding:12px 14px">Method</th><th class="num" style="padding:12px 14px">Cost / 1K</th><th class="num" style="padding:12px 14px">Accuracy</th><th class="num" style="padding:12px 14px">Cost / correct</th></tr></thead>
+      <tbody>
+        <tr style="background:var(--red-soft)"><td style="padding:12px 14px">Agent-as-Judge (Sonnet with tools)</td><td class="num" style="padding:12px 14px">$36.00</td><td class="num" style="padding:12px 14px;color:var(--red)">31.7%</td><td class="num" style="padding:12px 14px;color:var(--red)">$0.1137</td></tr>
+        <tr style="background:var(--red-soft)"><td style="padding:12px 14px">Sonnet (CoT, 1K tokens)</td><td class="num" style="padding:12px 14px">$16.50</td><td class="num" style="padding:12px 14px;color:var(--red)">31.7%</td><td class="num" style="padding:12px 14px;color:var(--red)">$0.0521</td></tr>
+        <tr><td style="padding:12px 14px">Sonnet (direct)</td><td class="num" style="padding:12px 14px">$1.80</td><td class="num" style="padding:12px 14px;color:var(--amber)">58.3%</td><td class="num" style="padding:12px 14px">$0.0031</td></tr>
+        <tr><td style="padding:12px 14px">Meta-Judge (Jev + Haiku)</td><td class="num" style="padding:12px 14px">$0.62</td><td class="num" style="padding:12px 14px;color:var(--red)">40.0%</td><td class="num" style="padding:12px 14px">$0.0016</td></tr>
+        <tr><td style="padding:12px 14px">Haiku (direct)</td><td class="num" style="padding:12px 14px">$0.48</td><td class="num" style="padding:12px 14px;color:var(--amber)">45.0%</td><td class="num" style="padding:12px 14px">$0.0011</td></tr>
+        <tr><td style="padding:12px 14px">Jev standalone</td><td class="num" style="padding:12px 14px">$0.02</td><td class="num" style="padding:12px 14px;color:var(--teal)">60.0%</td><td class="num" style="padding:12px 14px">&lt;$0.001</td></tr>
+        <tr style="background:var(--green-soft);border-left:3px solid var(--green)"><td style="padding:12px 14px"><strong>Jev + RGI (GAE Local)</strong></td><td class="num" style="padding:12px 14px"><strong>$0.02</strong></td><td class="num" style="padding:12px 14px;color:var(--green)"><strong>85.0%</strong></td><td class="num" style="padding:12px 14px;color:var(--green)"><strong>&lt;$0.001</strong></td></tr>
+        <tr style="background:var(--green-soft);border-left:3px solid var(--green)"><td style="padding:12px 14px"><strong>Jev + RGI (JM Hosted)</strong></td><td class="num" style="padding:12px 14px"><strong>$0.02*</strong></td><td class="num" style="padding:12px 14px;color:var(--green)"><strong>83.3%</strong></td><td class="num" style="padding:12px 14px;color:var(--green)"><strong>&lt;$0.001</strong></td></tr>
+        <tr style="border-left:3px solid var(--teal)"><td style="padding:12px 14px">GLVQ (GAE Local, NHAMCS)&dagger;</td><td class="num" style="padding:12px 14px">$0.00</td><td class="num" style="padding:12px 14px;color:var(--green)">76.5% esc</td><td class="num" style="padding:12px 14px">Separate panel</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:8px">* Jev factor extraction ($0.02/1K) + JM free tier (10K decisions/month). &dagger; GLVQ on structured NHAMCS fields (escalation sensitivity, not overall accuracy).</p>
+  </div>
+
+  <div class="callout green" style="margin-top:16px">
+    At the assumed $36 per 1,000 agent decisions and 19 correct per 60, 1,000 correct decisions would cost about $114 in inference. Direct Sonnet would cost about $3.09 at $1.80 per 1,000 and 35/60 correct. Human review, infrastructure and integration add separate costs.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ LANGCHAIN INTEGRATION ═══ -->
+<a id="integration"></a>
+<section>
+  <div class="section-label">Integration</div>
+  <h2>Plug RGI Into Your Existing Pipeline</h2>
+  <p class="sub">RGI works as a sidecar to your existing eval tools. Your LLM-as-judge scores outputs. Your traces stay in LangSmith. RGI adds the learning loop &mdash; a score and a verified outcome.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0">
+    <div style="background:var(--surface-alt);border-radius:12px;padding:20px">
+      <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px">Without RGI</div>
+      <p style="font-size:14px;margin-bottom:0">LLM scores output &rarr; log to dashboard &rarr; human reviews sample &rarr; <strong style="color:var(--red)">rubric unchanged</strong> &rarr; repeat</p>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Decision 10,000 scores the same as decision 1. Improvement is manual rubric editing.</p>
+    </div>
+    <div style="background:var(--green-soft);border:2px solid var(--green);border-radius:12px;padding:20px">
+      <div style="font-size:12px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px">With RGI</div>
+      <p style="font-size:14px;margin-bottom:0">LLM scores output &rarr; log to dashboard &rarr; human verifies &rarr; <strong style="color:var(--green)">RGI learns</strong> &rarr; next score is sharper</p>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px">+7pp at 100 verified decisions. +16pp at 2,000. Conservation gate opens per category when earned.</p>
+    </div>
+  </div>
+
+  <h3>Hosted SDK quickstart</h3>
+  <pre class="language-bash"><code>pip install "graph-attention-engine[hosted,langchain]==0.11.0"</code></pre>
+
+  <pre class="language-python"><code># 1. Create a JM space for your eval domain
+from graph_attention_engine.hosted import JMClient
+import os
+
+client = JMClient(
+    api_key=os.environ["JM_API_KEY"],
+    base_url="https://dlj.dakshineshwari.net/jm",
+)
+space = client.create_space(
+    categories=["factual", "reasoning", "creative", "code"],
+    actions=["excellent", "acceptable", "poor"],
+    name="llm-eval", oracle_policy="reported",
+    factors=["relevance", "completeness", "accuracy", "tone", "citation_quality", "coherence"],
+)</code></pre>
+
+  <pre class="language-python"><code># 2. Score a decision — your LLM-as-judge extracts the factors
+result = client.score(
+    space_id=space.id, reference={"reference_id": "review-001"},
+    category="factual",
+    factors={
+        "relevance":        0.92,   # from your judge
+        "completeness":     0.78,
+        "accuracy":         0.95,
+        "tone":             0.60,
+        "citation_quality": 0.85,
+        "coherence":        0.88,
+    },
+)
+print(result.action, result.receipt_id)</code></pre>
+
+  <pre class="language-python"><code># 3. Human verifies — this is the learning step
+from datetime import datetime, timezone
+client.verify(
+    space.id, result.receipt_id, evidence_id="review-001-final",
+    observed_at=datetime.now(timezone.utc), executed_action="acceptable",  # reviewer's label
+)</code></pre>
+
+  <pre class="language-python"><code># 4. Check what's safe to automate
+for category in client.gate(space.id).categories:
+    print(category.category, category.status, category.verified)</code></pre>
+
+  <div class="callout blue" style="margin:20px 0">
+    Record the reviewed action and its observation time alongside the trace. The hosted API uses both to verify the original receipt. See the <a href="#deep-integration">LangChain callback example</a> for local scoring.
+  </div>
+
+  <h3>What RGI Learns That Your Judge Can't</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px">
+      <div style="font-size:24px;font-weight:800;color:var(--green)">Per-factor</div>
+      <p>Compare factor importance within each category against the outcomes your reviewers verified.</p>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px">
+      <div style="font-size:24px;font-weight:800;color:var(--accent)">Per-category</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin:4px 0 0">Which categories are safe to automate and which still need human review. The conservation gate answers this per category, not globally.</p>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px">
+      <div style="font-size:24px;font-weight:800;color:var(--teal)">Over time</div>
+      <p style="font-size:13px;color:var(--text-secondary);margin:4px 0 0">How accuracy changes as more decisions are verified. Drift detection built in &mdash; if a category's accuracy drops, the gate closes automatically.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:20px">Transfer Learned Judgments</h3>
+  <p>The <a href="#architecture">local training example</a> exports the scorer's learned centroids. The hosted client accepts those values as a prior for a space with the same ordered categories, actions and factors.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ DATASET ═══ -->
+<section>
+  <div class="section-label">Methodology</div>
+  <h2>The Dataset</h2>
+  <p class="sub">200 synthetic clinical triage scenarios with oracle-separated correctness. No LLM in the ground truth.</p>
+
+  <div class="stats" style="margin-bottom:20px">
+    <div class="stat"><div class="stat-label">Scenarios</div><div class="stat-val accent">200</div><div class="stat-note">50 per category, seed 42</div></div>
+    <div class="stat"><div class="stat-label">Train / Test</div><div class="stat-val">140 / 60</div><div class="stat-note">Stratified split, seed 0</div></div>
+    <div class="stat"><div class="stat-label">Oracle</div><div class="stat-val teal">Math</div><div class="stat-note">Nearest-centroid, no LLM</div></div>
+    <div class="stat"><div class="stat-label">Intervals</div><div class="stat-val">Wilson</div><div class="stat-note">Seed-0 accuracy intervals</div></div>
+  </div>
+  <p style="margin-bottom:8px">Each scenario is a clinical presentation &mdash; a patient arriving in an ED with vitals, labs, history, and symptoms. The synthetic oracle assigns one of four actions:</p>
+  <div class="stats" style="margin:12px 0 20px">
+    <div class="stat" style="padding:12px"><div class="stat-label">Discharge</div><div class="stat-val" style="font-size:14px;color:var(--green)">Safe to leave</div></div>
+    <div class="stat" style="padding:12px"><div class="stat-label">Monitor</div><div class="stat-val" style="font-size:14px;color:var(--amber)">Watch + wait</div></div>
+    <div class="stat" style="padding:12px"><div class="stat-label">Escalate</div><div class="stat-val" style="font-size:14px;color:var(--red)">Specialist now</div></div>
+    <div class="stat" style="padding:12px"><div class="stat-label">Refer</div><div class="stat-val" style="font-size:14px;color:var(--accent)">Outpatient follow-up</div></div>
+  </div>
+
+  <div class="scenario-sample">
+    <div class="label">Example Scenario</div>
+    <div class="text">"72-year-old male presenting with crushing substernal chest pain radiating to the left arm, diaphoresis, BP 160/95, HR 112. Troponin 0.8 ng/mL (normal &lt;0.04). History of hypertension and type 2 diabetes. Onset 2 hours ago. No prior cardiac events."</div>
+    <div class="meta">
+      <span class="meta-tag">Category: chest_pain</span>
+      <span class="meta-tag">Difficulty: easy</span>
+      <span class="meta-tag">Oracle action: escalate</span>
+      <span class="meta-tag">6 factors &rarr; [0.18, 0.08, 0.82, 0.50, 0.91, 0.94]</span>
+    </div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card hi">
+      <div class="tag">Oracle Separation</div>
+      <ul class="bullet-list" style="margin:4px 0 0">
+        <li>Factor vectors define the correct action <strong>mathematically</strong></li>
+        <li>Clinical text generated to match factors &mdash; not the other way around</li>
+        <li>Physician oracle = nearest-centroid in 6D factor space &mdash; no LLM</li>
+        <li>Eliminates circular evaluation: LLM-judging-LLM measures shared bias, not accuracy</li>
+      </ul>
+    </div>
+    <div class="compare-card dim">
+      <div class="tag">Structure</div>
+      <p style="font-size:14px"><strong>4 categories</strong> &mdash; chest pain, respiratory, neurological, abdominal<br>
+      <strong>4 actions</strong> &mdash; discharge, monitor, escalate, refer specialist<br>
+      <strong>3 difficulty levels</strong> &mdash; 80 easy, 70 medium, 50 hard<br>
+      <strong>6 clinical factors</strong> &mdash; vitals stability, lab trend, comorbidity load, prior response, time since onset, escalation signal<br>
+      <strong>50 per category</strong> &mdash; balanced, stratified</p>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    The seed-0 split uses 140 training cases and 60 test cases. Bars show Wilson intervals for the fraction correct on that panel.
+  </div>
+
+  <div class="callout amber">
+    <strong>Scope.</strong> Methodology validation on synthetic data &mdash; not a clinical trial.
+    <ul class="bullet-list" style="margin:8px 0 0">
+      <li>On static datasets with low variance, batch classifiers (RF, k-NN) achieve comparable accuracy &mdash; they see all labeled examples at once</li>
+      <li>RGI is designed for production: decisions arrive one at a time, no pre-labeled training set exists, distributions shift</li>
+      <li>The conservation gate &mdash; not peak accuracy on static data &mdash; is the clinical differentiator</li>
+    </ul>
+  </div>
+
+  <div class="chart-wrap" style="padding:20px 24px">
+    <h3 style="margin-bottom:4px">Cross-validation &mdash; does the advantage hold across splits and difficulty?</h3>
+    <p>The absolute accuracy gain varies with case difficulty.</p>
+    <div class="table-scroll">
+    <table class="data-table" style="font-size:14px">
+      <thead><tr><th style="padding:12px 14px">Validation</th><th style="padding:12px 14px">Method</th><th class="num" style="padding:12px 14px">Jev alone</th><th class="num" style="padding:12px 14px">Jev + RGI</th><th class="num" style="padding:12px 14px">&Delta;</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:12px 14px">10-seed mean</td><td style="padding:12px 14px">Stratified train/test</td><td class="num" style="padding:12px 14px">62.2%</td><td class="num highlight" style="padding:12px 14px;color:var(--green)"><strong>87.5%</strong></td><td class="num" style="padding:12px 14px;color:var(--green)">+25.3</td></tr>
+        <tr><td style="padding:12px 14px">5-fold CV</td><td style="padding:12px 14px">Out-of-fold</td><td class="num" style="padding:12px 14px">64.0%</td><td class="num highlight" style="padding:12px 14px;color:var(--green)"><strong>88.0%</strong></td><td class="num" style="padding:12px 14px;color:var(--green)">+24.0</td></tr>
+        <tr style="background:var(--red-soft)"><td style="padding:12px 14px"><strong>Hard cases</strong></td><td style="padding:12px 14px">Difficulty-stratified</td><td class="num" style="padding:12px 14px">60.9%</td><td class="num" style="padding:12px 14px;color:var(--green)"><strong>78.3%</strong></td><td class="num" style="padding:12px 14px;color:var(--green)">+17.4</td></tr>
+        <tr><td style="padding:12px 14px">Medium cases</td><td style="padding:12px 14px">Difficulty-stratified</td><td class="num" style="padding:12px 14px">64.7%</td><td class="num highlight" style="padding:12px 14px;color:var(--green)"><strong>88.2%</strong></td><td class="num" style="padding:12px 14px;color:var(--green)">+23.5</td></tr>
+        <tr style="background:var(--green-soft)"><td style="padding:12px 14px"><strong>Easy cases</strong></td><td style="padding:12px 14px">Difficulty-stratified</td><td class="num" style="padding:12px 14px">55.0%</td><td class="num" style="padding:12px 14px;color:var(--green)"><strong>90.0%</strong></td><td class="num" style="padding:12px 14px;color:var(--green)">+35.0</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<a id="learning"></a>
+<!-- ═══ LEARNING CURVE ═══ -->
+<section>
+  <div class="section-label">Compounding</div>
+  <h2>The Learning Curve</h2>
+  <p class="sub">Same 60 held-out test cases measured after increasing amounts of training data. Jev stays flat. Jev + RGI climbs. This is the compounding thesis in one chart.</p>
+
+  <div class="chart-wrap">
+    <h3>Accuracy vs. training decisions (5-seed mean, matched-budget data)</h3>
+    <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;font-size:14px;font-weight:600">
+      <span><span style="display:inline-block;width:12px;height:3px;background:var(--green);vertical-align:middle;margin-right:6px"></span>Jev + RGI &mdash; 84.7%</span>
+      <span><span style="display:inline-block;width:12px;height:3px;background:var(--red);vertical-align:middle;margin-right:6px;border-top:2px dashed var(--red)"></span>Jev standalone &mdash; 60.0%</span>
+      <span style="color:var(--green);font-weight:700">+24.7 pp advantage</span>
+    </div>
+    <svg viewBox="0 0 700 300" style="width:100%;height:auto">
+      <line x1="90" y1="240" x2="650" y2="240" stroke="var(--border)" stroke-width="1"/>
+      <line x1="90" y1="196" x2="650" y2="196" stroke="var(--border-light)" stroke-width="1"/>
+      <line x1="90" y1="152" x2="650" y2="152" stroke="var(--border-light)" stroke-width="1"/>
+      <line x1="90" y1="108" x2="650" y2="108" stroke="var(--border-light)" stroke-width="1"/>
+      <line x1="90" y1="64" x2="650" y2="64" stroke="var(--border-light)" stroke-width="1"/>
+      <line x1="90" y1="20" x2="650" y2="20" stroke="var(--border-light)" stroke-width="1"/>
+      <line x1="90" y1="20" x2="90" y2="240" stroke="var(--border)" stroke-width="1"/>
+      <text x="82" y="244" text-anchor="end" fill="var(--text-secondary)" font-size="11">40%</text>
+      <text x="82" y="200" text-anchor="end" fill="var(--text-secondary)" font-size="11">50%</text>
+      <text x="82" y="156" text-anchor="end" fill="var(--text-secondary)" font-size="11">60%</text>
+      <text x="82" y="112" text-anchor="end" fill="var(--text-secondary)" font-size="11">70%</text>
+      <text x="82" y="68" text-anchor="end" fill="var(--text-secondary)" font-size="11">80%</text>
+      <text x="82" y="24" text-anchor="end" fill="var(--text-secondary)" font-size="11">90%</text>
+      <text x="100" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="11">20</text>
+      <text x="191" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="11">40</text>
+      <text x="282" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="11">60</text>
+      <text x="373" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="11">80</text>
+      <text x="464" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="11">100</text>
+      <text x="555" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="11">120</text>
+      <text x="646" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="11">140</text>
+      <text x="373" y="280" text-anchor="middle" fill="var(--text-secondary)" font-size="12" font-weight="500">Training decisions</text>
+      <line x1="100" y1="152" x2="646" y2="152" stroke="var(--red)" stroke-width="2" stroke-dasharray="6,4"/>
+      <polyline points="100,74.3 191,68.4 282,53.7 373,47.9 464,44.9 555,44.9 646,43.5" fill="none" stroke="var(--green)" stroke-width="3"/>
+      <text x="640" y="140" text-anchor="end" fill="var(--red)" font-size="12">Jev 60.0%</text>
+      <text x="640" y="34" text-anchor="end" fill="var(--green)" font-size="12">Jev + RGI 84.7%</text>
+    </svg>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Crossover</div><div class="stat-val green">20</div><div class="stat-note">Decisions for RGI to surpass Jev</div></div>
+    <div class="stat"><div class="stat-label">Plateau</div><div class="stat-val green">82&ndash;85%</div><div class="stat-note">Reached at ~60 decisions</div></div>
+    <div class="stat"><div class="stat-label">Seed SD</div><div class="stat-val">3.25 pp &rarr; 0.75 pp</div><div class="stat-note">Convergence confirmed</div></div>
+  </div>
+
+  <div class="callout green">
+    With the same 60 test cases at each checkpoint, the five training orders averaged 77.7% at 20 decisions and 84.7% at 140. The <a href="#compounding">longer simulation</a> compares learning with a frozen scorer on fresh panels.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<a id="compounding"></a>
+<!-- ═══ COMPOUNDING EVIDENCE ═══ -->
+<section>
+  <div class="section-label">Compounding Evidence</div>
+  <h2>Held-Out Confirmation: 2,000 Decisions, 50 Streams</h2>
+  <p class="sub">The learning curve above shows accuracy climbing on 60 test cases. Does that gap hold on cases the scorer has never seen? We ran 50 independent streams of 2,000 learning decisions each, measuring held-out accuracy at every checkpoint on a fresh panel the scorer never trained on. Paired 95% confidence intervals at every measurement.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Held-out gap at 2,000</div><div class="stat-val green">+16.2 pp</div><div class="stat-note">CI [15.18, 17.13] &middot; excludes zero</div></div>
+    <div class="stat"><div class="stat-label">Extra correct per 400</div><div class="stat-val green">64.8</div><div class="stat-note">Fresh cases the scorer never saw</div></div>
+    <div class="stat"><div class="stat-label">Alternative fit</div><div class="stat-val accent">Power</div><div class="stat-note">Exponent 0.238 [0.207, 0.268]</div></div>
+    <div class="stat"><div class="stat-label">Regime-shift resilience</div><div class="stat-val teal">+139.7</div><div class="stat-note">Extra correct per 2,000 across five phases</div></div>
+  </div>
+
+  <div class="chart-wrap">
+    <h3>Held-out accuracy gap vs. learning decisions (50-stream confirmation)</h3>
+    <div style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;font-size:14px;font-weight:600">
+      <span><span style="display:inline-block;width:12px;height:3px;background:var(--green);vertical-align:middle;margin-right:6px"></span>Held-out gap (pp)</span>
+      <span style="color:var(--text-muted);font-weight:400;font-size:12px">Shaded: 95% CI</span>
+    </div>
+    <svg viewBox="0 0 700 280" style="width:100%;height:auto">
+      <!-- Grid -->
+      <line x1="90" y1="240" x2="650" y2="240" stroke="var(--border)" stroke-width="1"/>
+      <line x1="90" y1="192" x2="650" y2="192" stroke="var(--border-light)" stroke-width="1"/>
+      <line x1="90" y1="144" x2="650" y2="144" stroke="var(--border-light)" stroke-width="1"/>
+      <line x1="90" y1="96" x2="650" y2="96" stroke="var(--border-light)" stroke-width="1"/>
+      <line x1="90" y1="48" x2="650" y2="48" stroke="var(--border-light)" stroke-width="1"/>
+      <line x1="90" y1="48" x2="90" y2="240" stroke="var(--border)" stroke-width="1"/>
+      <!-- Y-axis labels (pp) -->
+      <text x="82" y="244" text-anchor="end" fill="var(--text-secondary)" font-size="11">0</text>
+      <text x="82" y="196" text-anchor="end" fill="var(--text-secondary)" font-size="11">5</text>
+      <text x="82" y="148" text-anchor="end" fill="var(--text-secondary)" font-size="11">10</text>
+      <text x="82" y="100" text-anchor="end" fill="var(--text-secondary)" font-size="11">15</text>
+      <text x="82" y="52" text-anchor="end" fill="var(--text-secondary)" font-size="11">20</text>
+      <!-- X-axis labels -->
+      <!-- Linear axes: x = 90 + 0.28 * decisions, y = 240 - 9.6 * gap (pp). -->
+      <text x="90" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="12">0</text>
+      <text x="230" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="12">500</text>
+      <text x="370" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="12">1000</text>
+      <text x="510.00000000000006" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="12">1500</text>
+      <text x="650" y="258" text-anchor="middle" fill="var(--text-secondary)" font-size="12">2000</text>
+      <text x="370" y="275" text-anchor="middle" fill="var(--text-secondary)" font-size="12">Learning decisions</text>
+      <polygon points="118,161.28 146,134.40 230,102.82 370,86.59 650,75.55 650,94.27 370,108.19 230,123.36 146,151.97 118,180.58" fill="var(--green)" fill-opacity=".2"/>
+      <polyline points="118,170.88 146,143.62 230,113.18 370,96.96 650,84.58" fill="none" stroke="var(--green)" stroke-width="2.5"/>
+      <circle cx="118" cy="170.88" r="4" fill="var(--green)"/>
+      <circle cx="146" cy="143.62" r="4" fill="var(--green)"/>
+      <circle cx="230" cy="113.18" r="4" fill="var(--green)"/>
+      <circle cx="370" cy="96.96" r="4" fill="var(--green)"/>
+      <circle cx="650" cy="84.58" r="4" fill="var(--green)"/>
+      <text x="20" y="148" fill="var(--text-secondary)" font-size="11" font-weight="500" transform="rotate(-90,20,148)">Held-out gap (pp)</text>
+    </svg>
+    <p style="font-size:12px;color:var(--text-muted);margin:8px 0 0">50 independent streams, paired comparison at each checkpoint. CI excludes zero at every measurement. Logarithmic fit (lowest AIC). Gap still widening at 2,000 decisions. Modeled figures labeled.</p>
+  </div>
+
+  <div class="table-scroll">
+  <table class="data-table">
+    <thead>
+      <tr><th>Learning decisions</th><th class="num">Dev gap (pp)</th><th class="num">Held-out gap (pp)</th><th class="num">95% CI</th><th class="num">Extra correct / 400</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>100</td><td class="num">7.49</td><td class="num">7.20</td><td class="num">[6.19, 8.20]</td><td class="num">28.8</td></tr>
+      <tr><td>200</td><td class="num">10.80</td><td class="num">10.04</td><td class="num">[9.17, 11.00]</td><td class="num">40.2</td></tr>
+      <tr><td>500</td><td class="num">13.86</td><td class="num">13.21</td><td class="num">[12.15, 14.29]</td><td class="num">52.8</td></tr>
+      <tr><td>1,000</td><td class="num">15.72</td><td class="num">14.90</td><td class="num">[13.73, 15.98]</td><td class="num">59.6</td></tr>
+      <tr class="highlight"><td>2,000</td><td class="num">16.40</td><td class="num" style="color:var(--green);font-weight:800">16.19</td><td class="num" style="color:var(--green)">[15.18, 17.13]</td><td class="num" style="color:var(--green);font-weight:800">64.8</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="finding">
+    <h3>What the numbers mean</h3>
+    <p>At 2,000 decisions, the learner averaged 64.76 additional correct answers per fresh 400-case panel against a scorer frozen after the same history. A logarithmic fit had the lowest AIC across five checkpoints. The alternative power fit had exponent 0.238 (95% interval 0.207–0.268).</p>
+    <div class="evidence">50 independent streams &times; 2,000 decisions each = 100,000 learning events. Confirmation cohort (held-out) uses a fresh 400-case panel at each checkpoint that the scorer never trained on. Development and confirmation cohorts measured independently and agree within 1 pp at every checkpoint.</div>
+  </div>
+
+  <h3 style="margin-top:28px">Regime-Shift Resilience</h3>
+  <p>Across 50 separate streams, the simulation introduced two disruptions and a return after each. Learning gained 139.70 correct decisions over frozen across the full stream. During the final return, frozen regained 7.04 correct decisions per 100.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Total extra correct</div><div class="stat-val green">139.7</div><div class="stat-note">Per 2,000 decisions &middot; CI [127.5, 151.6]</div></div>
+    <div class="stat"><div class="stat-label">Feature inversion</div><div class="stat-val teal">34 / 50</div><div class="stat-note">Streams reaching the pre-shift reference</div></div>
+    <div class="stat"><div class="stat-label">Return to baseline</div><div class="stat-val accent">+7.04</div><div class="stat-note">Frozen regains per 100 on return</div></div>
+  </div>
+
+  <div class="callout green">
+    Learning improved performance on fresh cases under the same simulated rule. The final return illustrates why a shadow evaluation should track performance after conditions change.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ THREE RESEARCH FINDINGS ═══ -->
+<section>
+  <div class="section-label">Research Findings</div>
+  <h2>Three LLM Evaluation Methods, One Conclusion</h2>
+  <p class="sub">Chain-of-thought, agent-with-tools, and meta-judging are the three leading approaches to improving LLM evaluation accuracy in 2026. We tested all three on the same 60 cases. None came close to learning from outcomes.</p>
+
+  <div class="finding">
+    <h3>Finding 1: Chain-of-thought hurts action selection</h3>
+    <div class="gate-row" style="margin:12px 0 16px">
+      <div class="gate no" style="padding:14px"><div class="gate-big" style="font-size:22px">58.3% &rarr; 31.7%</div><div class="gate-sub">&minus;27 pp when reasoning added</div></div>
+      <div class="gate no" style="padding:14px"><div class="gate-big" style="font-size:22px">22 / 60</div><div class="gate-sub">Responses with no parseable action</div></div>
+    </div>
+    <ul class="bullet-list" style="margin:0 0 8px">
+      <li>Sonnet produced detailed clinical reasoning &mdash; differentials, risk stratification, guideline references</li>
+      <li>Ran out of tokens before committing to an action (22 of 60 unparseable)</li>
+      <li>Structured judgment avoids this by design: factors in, action out, no text generation</li>
+    </ul>
+    <div class="evidence">Direct prompt: max_tokens=20. CoT: max_tokens=1000 with extended thinking. Same model (Claude Sonnet 5), same 60 cases. All responses cached and reproducible.</div>
+  </div>
+
+  <div class="finding">
+    <h3>Finding 2: Agent-as-a-Judge adds tools but not accuracy</h3>
+    <div class="gate-row" style="margin:12px 0 16px">
+      <div class="gate no" style="padding:14px"><div class="gate-big" style="font-size:22px">31.7%</div><div class="gate-sub">Same as CoT &mdash; with 242 tool calls</div></div>
+      <div class="gate no" style="padding:14px"><div class="gate-big" style="font-size:22px">4.0 / case</div><div class="gate-sub">Avg tool calls (vitals, labs, guidelines)</div></div>
+    </div>
+    <ul class="bullet-list" style="margin:0 0 8px">
+      <li>Sonnet consulted 3 tools (vital ranges, lab severity, triage guidelines) per case</li>
+      <li>17 of 60 responses still unparseable &mdash; parsed-only accuracy 44.2% (below Haiku's 45%)</li>
+      <li>Bottleneck: committing to an action, not access to reference data</li>
+    </ul>
+    <div class="evidence">Sonnet with tool_use, max 5 rounds per case. Tools returned real clinical reference data. 242 total tool calls. All responses cached.</div>
+  </div>
+
+  <div class="finding">
+    <h3>Finding 3: Meta-judging adds a second opinion but not a learning loop</h3>
+    <div class="gate-row" style="margin:12px 0 16px">
+      <div class="gate no" style="padding:14px"><div class="gate-big" style="font-size:22px">+5 pp</div><div class="gate-sub">Meta-judge over Jev (35% &rarr; 40%)</div></div>
+      <div class="gate ok" style="padding:14px"><div class="gate-big" style="font-size:22px">+48 pp</div><div class="gate-sub">RGI (83.3%) over Jev direct-choice (35%)</div></div>
+    </div>
+    <ul class="bullet-list" style="margin:0 0 8px">
+      <li>25 overrides: 7 improved, 4 worsened, 14 changed nothing (both wrong)</li>
+      <li>LLM second opinion guesses about the same cases the scorer got wrong</li>
+      <li>Physician correction is a categorically stronger signal than another LLM opinion</li>
+    </ul>
+    <div class="evidence">Jev direct-choice (35% &mdash; Jev picking actions from text, not its designed factor-extraction role; distinct from the 60% in the bar chart which uses Jev for factor extraction) + Haiku accept/override. 35 accepts, 25 overrides. All cached.</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-label">Sonnet Direct</div><div class="stat-val amber">58.3%</div><div class="stat-note">Best LLM method</div></div>
+    <div class="stat"><div class="stat-label">Agent + Tools</div><div class="stat-val red">31.7%</div><div class="stat-note">242 tool calls, no gain</div></div>
+    <div class="stat"><div class="stat-label">Meta-Judge</div><div class="stat-val red">40.0%</div><div class="stat-note">+5 pp / 7 improved, 4 worsened</div></div>
+    <div class="stat"><div class="stat-label">Jev + RGI</div><div class="stat-val green">83.3%</div><div class="stat-note">+48 pp over Jev direct-choice</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CONFIDENCE ═══ -->
+<section>
+  <div class="section-label">Confidence Calibration</div>
+  <h2>Jev Knows When It's Uncertain</h2>
+  <p class="sub">Jev's confidence score (noul) is well-calibrated. Split by confidence: 74% accurate when sure, 45% when unsure. RGI scores 79% on those same uncertain cases.</p>
+
+  <div class="gate-row">
+    <div class="gate ok"><div class="gate-big">74.2%</div><div class="gate-sub">Jev on 31 high-confidence cases<br><span style="font-size:11px;color:var(--text-muted)">CI: 56.8&ndash;86.3%</span></div></div>
+    <div class="gate no"><div class="gate-big">44.8%</div><div class="gate-sub">Jev on 29 low-confidence cases<br><span style="font-size:11px;color:var(--text-muted)">CI: 28.4&ndash;62.5%</span></div></div>
+  </div>
+
+  <div class="callout teal">
+    <strong>RGI improves accuracy on Jev's uncertain cases from 44.8% to 79.3% &mdash; a +34.5 pp improvement.</strong> On the 29 cases where Jev is uncertain, RGI scores 79.3% [61.6&ndash;90.2%] vs Jev's 44.8%. Note: running RGI on <em>all</em> cases (83.3%) outperforms confidence routing (76.7% combined), so the production architecture applies RGI uniformly under the conservation gate rather than splitting by confidence.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<a id="architecture"></a>
+<!-- ═══ ARCHITECTURE ═══ -->
+<section>
+  <div class="section-label">Architecture</div>
+  <h2>Train Locally, Deploy Warm</h2>
+  <p class="sub">With a prior trained on 140 cases, hosted JM scored 51/60 at its first checkpoint and 50/60 at its last.</p>
+
+  <div class="compare-grid">
+    <div class="compare-card dim">
+      <div class="tag">Cold Start</div>
+      <p style="font-size:14px;margin-bottom:8px"><strong style="color:var(--red)">25.0%</strong> &mdash; expected accuracy for a uniform random choice among four actions.</p>
+      <p>Measure cold-start performance on the same held-out cases as the warm start.</p>
+    </div>
+    <div class="compare-card hi">
+      <div class="tag">Warm Start</div>
+      <p>83.3% at the final checkpoint after training on the synthetic panel.</p>
+      <p style="font-size:13px;color:var(--text-secondary)">Pass the 96 learned centroid values (4 categories &times; 4 actions &times; 6 factors) as the <code style="font-family:'JetBrains Mono',monospace;font-size:.85em">prior</code> parameter on <code style="font-family:'JetBrains Mono',monospace;font-size:.85em">create_space</code>.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">Hybrid Warmup &mdash; The Deployment Pattern</h3>
+  <p>During warmup, experts continue to make decisions while the scorer collects verified outcomes. The hosted API reports a category gate and a separate autonomy tier for each score.</p>
+
+  <div class="gate-row">
+    <div class="gate amber-gate"><div class="gate-big">Phase 1</div><div class="gate-sub">Jev handles decisions (60%)<br>RGI learns silently from corrections<br>Gate: CLOSED</div></div>
+    <div class="gate ok"><div class="gate-big">Phase 2</div><div class="gate-sub">Check the autonomy tier on each score<br>Gate: OPEN &mdash; earned from verified outcomes<br>Jev continues factor extraction</div></div>
+  </div>
+
+  <pre class="language-python"><code>import os
+import numpy as np
+from gae import build_profile_scorer
+from graph_attention_engine.hosted import JMClient
+
+# ── Step 1: Train locally ──────────────────────────────
+categories = ["chest_pain", "respiratory", "neurological", "abdominal"]
+actions    = ["discharge", "monitor", "escalate", "refer_specialist"]
+factors    = ["vitals_stability", "lab_trend", "comorbidity_load",
+              "prior_response", "time_since_onset", "escalation_signal"]
+
+# Initialize centroids — neutral starting values
+centroids = {cat: {act: [0.5] * 6 for act in actions} for cat in categories}
+scorer = build_profile_scorer(categories, actions, centroids, n_factors=6)
+
+for case in training_data:            # 140 oracle-labeled cases
+    f = np.array(case["factors"], dtype=np.float64)
+    cat_idx = categories.index(case["category"])
+    result = scorer.score(f, category_index=cat_idx)
+    action_idx = actions.index(case["physician_action"])
+    scorer.update(
+        f=f,                          # factors in declared axis order
+        category_index=cat_idx,
+        action_index=result.action_index,  # scorer's prediction
+        correct=(result.action_index == action_idx),  # vs physician's choice
+    )
+
+# ── Step 2: Extract learned centroids ──────────────────
+prior = scorer.centroids.flatten().tolist()  # 96 values (4 × 4 × 6)
+
+# ── Step 3: Deploy warm to production ──────────────────
+client = JMClient(
+    api_key=os.environ["JM_API_KEY"],
+    base_url="https://dlj.dakshineshwari.net/jm",
+)
+space = client.create_space(
+    name="clinical-triage",
+    categories=categories,
+    actions=actions,
+    factors=factors,
+    oracle_policy="reported",
+    prior=prior,                      # → warm start on matching axes
+)
+# Space is live. Score + verify calls compound from here.</code></pre>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ SIDECAR + LANGSMITH ═══ -->
+<a id="deep-integration"></a>
+<section>
+  <div class="section-label">Integration Deep Dive</div>
+  <h2>The Sidecar Pattern &mdash; Clinical Example</h2>
+  <p class="sub">The <a href="#integration" style="color:var(--accent)">Integration section above</a> shows the general pattern. Here's the full clinical triage example: Jev extracts structured scores from clinical text, RGI learns which scores predict outcomes, JM deploys as a production API.</p>
+
+  <pre class="language-python"><code>import os
+import requests
+from datetime import datetime, timezone
+from graph_attention_engine.hosted import JMClient
+
+# ── 1. Jev reads clinical text → structured factors ───
+patient_presentation = "Synthetic case: chest pain with rising troponin."
+jev = requests.post("https://api.typesafe.ai/v1/systemone",
+    headers={"Authorization": "Bearer " + os.environ["TYPESAFE_API_KEY"]}, timeout=30,
+    json={
+        "model": "jev-latest",
+        "state": patient_presentation,       # free-text clinical note
+        "questions": {
+            "escalate": {
+                "type": "noul",              # yes/no probability
+                "instructions": "Should this patient be escalated?",
+            },
+        },
+    },
+).json()
+
+# Score the extracted probability alongside the other five case factors.
+client = JMClient(
+    api_key=os.environ["JM_API_KEY"],
+    base_url="https://dlj.dakshineshwari.net/jm",
+)
+space_id = os.environ["JM_TRIAGE_SPACE_ID"]           # from client.create_space()
+scored = client.score(
+    space_id,
+    category="chest_pain",
+    factors={
+        "vitals_stability":    0.18,
+        "lab_trend":           0.08,
+        "comorbidity_load":    0.82,
+        "prior_response":      0.50,
+        "time_since_onset":    0.91,
+        "escalation_signal":   jev["answers"]["escalate"]["noul"],
+    },
+    reference={"reference_id": "case-1847"},
+)
+# → scored.action = "escalate", scored.confidence = 0.87
+
+# ── 3. Physician verifies → system learns ─────────────
+#    Centroids update. Conservation gate adjusts.
+verified = client.verify(
+    space_id,
+    scored.receipt_id,
+    evidence_id="ev-1847",
+    observed_at=datetime.now(timezone.utc),
+    executed_action="escalate",              # what the physician actually did
+)
+print(verified.verdict, verified.learned, verified.gate.status)</code></pre>
+
+  <h3 style="margin-top:28px">LangSmith Integration</h3>
+  <p>Already using LangSmith for tracing and evaluation? Judgment Memory adds a learning loop on top of your existing traces. LangSmith logs the scores. JM learns from them.</p>
+
+  <div class="compare-grid">
+    <div class="compare-card dim">
+      <div class="tag">LangSmith alone</div>
+      <p style="font-size:13px;margin-bottom:8px">Trace every tool call, chain, retrieval. Latency, token count, error rate. Debug and replay runs. Evaluate with scoring functions.</p>
+      <p>Use the trace to inspect the input, tools and latency for each call.</p>
+    </div>
+    <div class="compare-card hi">
+      <div class="tag">LangSmith + Judgment Memory</div>
+      <p style="font-size:13px;margin-bottom:8px">Score decisions against learned centroids. Learn from verified outcomes (not just traces). Conservation law gates automation expansion. Measure accuracy on subsequent verified decisions.</p>
+      <p>Inspect verified accuracy by category alongside tool latency in the trace.</p>
+    </div>
+  </div>
+
+  <pre class="language-python"><code># Your existing LangSmith setup (unchanged)
+import os
+os.environ["LANGSMITH_TRACING"] = "true"
+os.environ["LANGSMITH_PROJECT"] = "my-rag-pipeline"
+
+# Use an existing executor configured with a tool.
+from gae.integrations.langchain import JudgmentMemoryCallback
+
+# ── Define your factor function ───────────────────────
+# This is where your domain knowledge enters. No LLM call,
+# just metadata extraction from the query.
+def rag_factor_fn(input_str, tool_name):
+    return [
+        min(input_str.count(" ") / 20, 1.0),       # query_complexity
+        0.8 if "compliance" in input_str else 0.5,  # corpus_coverage
+        1.0 if "latest" in input_str else 0.3,      # recency_requirement
+        0.9 if "exact" in input_str else 0.4,       # precision_requirement
+        min(len(input_str) / 200, 1.0),              # query_length
+        min(input_str.count('"') / 6, 1.0),          # entity_density
+    ]
+
+# ── Add Judgment Memory (3 lines) ─────────────────────
+jm = JudgmentMemoryCallback(
+    categories=["compliance", "product", "financial", "technical"],
+    actions=["dense_only", "sparse_only", "hybrid", "hybrid_rerank"],
+    factors=["query_complexity", "corpus_coverage", "recency_requirement",
+             "precision_requirement", "query_length", "entity_density"],
+    state_path="./jm_state.json",
+    factor_fn=rag_factor_fn,
+)
+
+# Both callbacks run together
+result = executor.invoke(
+    {"input": "What's our Q3 compliance status?"},
+    config={"callbacks": [jm]},
+)
+
+# ── Verify outcome → system learns ───────────────────
+jm.verify(correct=reviewer_confirmed)  # verdict for the last tool decision
+
+# ── Check what the system learned ─────────────────────
+status = jm.status()
+print(status["verified"], status["accuracy"], status["conservation"])</code></pre>
+
+  <p>The callback persists local state at the configured path. For hosted scoring and verification, follow the <a href="#integration">hosted SDK quickstart</a>.</p>
+
+  <div class="callout blue">
+    <strong>Jev is the reflex. RGI is the memory. JM is the service.</strong> Jev extracts signals in milliseconds with no memory. RGI learns from verified outcomes with ~844 inspectable parameters. JM deploys as a production API with conservation gates and audit trails. LangSmith provides observability on the same runs. Complementary, not competitive. <span style="font-size:12px;display:block;margin-top:8px;color:var(--text-secondary)">Full integration guide: <a href="https://rgi.dakshineshwari.net/engine/langsmith-jm.html" style="color:var(--accent)">rgi.dakshineshwari.net/engine/langsmith-jm.html</a></span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ ALL RESULTS ═══ -->
+<section>
+  <div class="section-label">Complete Results</div>
+  <h2>All 13 Experiments</h2>
+  <p class="sub">These results combine cached model responses, local scoring runs and hosted checkpoints on synthetic cases.</p>
+
+  <!-- RGI Learning -->
+  <div class="exp-group">
+    <div class="exp-group-label rgi">Jev + RGI &mdash; Learning from Outcomes</div>
+    <div class="exp-cards">
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Train/test, 10-seed mean</div><div class="exp-result" style="color:var(--green)">+25.3 pp</div><div class="exp-ci">87.5% vs 62.2% &middot; paired 95% CI 18.6–32.0 pp</div></div></div>
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">5-fold cross-validation</div><div class="exp-result" style="color:var(--green)">88.0%</div><div class="exp-ci">CI: 82.8&ndash;91.8%</div></div></div>
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Learning curve crossover</div><div class="exp-result" style="color:var(--accent)">20 decisions</div><div class="exp-ci">RGI surpasses Jev standalone</div></div></div>
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Seed variance convergence</div><div class="exp-result" style="color:var(--accent)">3.25 pp &rarr; 0.75 pp</div><div class="exp-ci">5 seeds, shrinking SD</div></div></div>
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Centroid distance</div><div class="exp-result" style="color:var(--accent)">0.168 &rarr; 0.332</div><div class="exp-ci">Centroids diverge with learning</div></div></div>
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Hard cases only</div><div class="exp-result" style="color:var(--green)">78.3%</div><div class="exp-ci">CI: 58.1&ndash;90.3% &middot; +17 pp over Jev</div></div></div>
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Jev's uncertain cases</div><div class="exp-result" style="color:var(--green)">79.3%</div><div class="exp-ci">CI: 61.6&ndash;90.2% &middot; Jev: 44.8% on same</div></div></div>
+    </div>
+  </div>
+
+  <!-- Production -->
+  <div class="exp-group">
+    <div class="exp-group-label hosted">JM Hosted &mdash; Production API</div>
+    <div class="exp-cards">
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Warm-started JM space</div><div class="exp-result" style="color:var(--teal)">83.3%</div><div class="exp-ci">CI: 72.0&ndash;90.7% &middot; 96 prior values</div></div></div>
+    </div>
+  </div>
+
+  <!-- LLM Methods -->
+  <div class="exp-group">
+    <div class="exp-group-label llm">LLM-as-Judge &mdash; Stateless Scoring</div>
+    <div class="exp-cards">
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Claude Sonnet (direct)</div><div class="exp-result" style="color:var(--amber)">58.3%</div><div class="exp-ci">CI: 45.7&ndash;69.9% &middot; best LLM</div></div></div>
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Claude Haiku (direct)</div><div class="exp-result" style="color:var(--amber)">45.0%</div><div class="exp-ci">CI: 33.1&ndash;57.5%</div></div></div>
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Meta-judge (Jev + Haiku)</div><div class="exp-result" style="color:var(--red)">40.0%</div><div class="exp-ci">CI: 28.6&ndash;52.6% &middot; +5 pp over Jev</div></div></div>
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Sonnet chain-of-thought</div><div class="exp-result" style="color:var(--red)">31.7%</div><div class="exp-ci">CI: 21.3&ndash;44.2% &middot; &minus;27 pp from direct</div></div></div>
+      <div class="exp-card"><div class="exp-body"><div class="exp-name">Agent + 3 tools (242 calls)</div><div class="exp-result" style="color:var(--red)">31.7%</div><div class="exp-ci">CI: 21.3&ndash;44.2% &middot; $36/1K decisions</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<a id="nhamcs"></a>
+<!-- ═══ NHAMCS REAL DATA ═══ -->
+<section>
+  <div class="section-label">Real Clinical Data</div>
+  <h2>NHAMCS: 1,000 Real ED Visits from the CDC</h2>
+  <p class="sub">The eight-method panel uses synthetic scenarios and four actions. Below: 1,000 real ED visits with 3 actions (refer_specialist merged into escalate &mdash; only 5 specialist transfers in 1,000 cases) and factors extracted from structured fields. Same categories, same methodology, real physician dispositions as the oracle.</p>
+
+  <!-- Data source -->
+  <div class="callout teal">
+    <strong>Data source: CDC NHAMCS 2021 Emergency Department Public-Use File.</strong>
+    16,207 ED visits from US hospitals. Public-use dataset. De-identified public records (no patient identifiers).
+    We extracted 1,000 visits across 4 ICD-10 categories (chest pain, respiratory, neurological, abdominal),
+    3 disposition actions (discharge 74.4%, escalate 21.5%, monitor 4.1%), and 20 candidate features from
+    structured fields (vitals, triage level, age, procedures, medications, imaging, lab orders).
+    <span style="font-size:12px;display:block;margin-top:6px;color:var(--text-secondary)">
+      Source: <a href="https://ftp.cdc.gov/pub/Health_Statistics/nchs/Datasets/NHAMCS/" style="color:var(--accent)">ftp.cdc.gov/pub/Health_Statistics/nchs/Datasets/NHAMCS</a> &middot; Fixed-width format, public-use records
+    </span>
+  </div>
+
+  <!-- The journey: 4 phases -->
+  <h3 style="margin-top:28px">The Investigation: Four Phases</h3>
+  <p style="margin:8px 0 16px;color:var(--text-secondary);font-size:14px">What we tried, what we learned, and why each step led to the next.</p>
+
+  <!-- Phase 1: Naive baseline -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin:16px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <span style="background:var(--red-soft);color:var(--red);font-weight:700;font-size:13px;padding:3px 10px;border-radius:6px">Phase 1</span>
+      <strong style="font-size:15px">Direct Factor Extraction &mdash; 48.1%</strong>
+    </div>
+    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px">
+      Extracted 6 factors directly from NHAMCS structured fields (vitals stability, lab trend, comorbidity load,
+      prior response, ESI triage level, pain + urgency composite). Fed them to ProfileScorer with data-driven centroids.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px">
+      <div style="text-align:center;padding:10px;background:var(--surface-alt);border-radius:8px">
+        <div style="font-size:22px;font-weight:700;color:var(--red)">48.1%</div>
+        <div style="font-size:11px;color:var(--text-muted)">Overall accuracy</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--surface-alt);border-radius:8px">
+        <div style="font-size:22px;font-weight:700;color:var(--red)">&minus;0.095</div>
+        <div style="font-size:11px;color:var(--text-muted)">Silhouette score</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--surface-alt);border-radius:8px">
+        <div style="font-size:22px;font-weight:700;color:var(--amber)">69.7% &rarr; 46.7%</div>
+        <div style="font-size:11px;color:var(--text-muted)">Learning curve (inverted)</div>
+      </div>
+    </div>
+    <div class="callout" style="background:var(--red-soft);border-color:var(--red);padding:12px;margin:0">
+      <strong>Diagnosis:</strong> Silhouette &minus;0.095 means classes are geometrically intermingled.
+      73.5% of discharge patients fall inside escalate's centroid region.
+      The learning curve inverts because more data makes overlapping centroids converge.
+      <strong>The features carry signal (RF gets 69.8%), but centroids can't capture it.</strong>
+    </div>
+  </div>
+
+  <!-- Phase 2: Feature sweep -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin:16px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <span style="background:var(--amber-soft);color:var(--amber);font-weight:700;font-size:13px;padding:3px 10px;border-radius:6px">Phase 2</span>
+      <strong style="font-size:15px">Feature Sweep + Transform Search &mdash; Still 48%</strong>
+    </div>
+    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px">
+      Expanded to 20 candidate features (added ambulance arrival, procedure/medication counts, imaging/lab orders,
+      temporal patterns, provider count). Ranked by mutual information. Tried 8 mathematical transformations.
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px">TOP FEATURES (MI)</div>
+        <div style="font-size:13px;line-height:1.6">
+          &rarr; comorbidity_load (0.077)<br>
+          &rarr; time_since_onset / ESI (0.075)<br>
+          &rarr; age_normalized (0.063)<br>
+          &rarr; acuity_composite (0.046)<br>
+          &rarr; vitals_deviation (0.045)
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px">ZERO MI (data quality)</div>
+        <div style="font-size:13px;line-height:1.6">
+          &times; troponin_ordered (99% missing)<br>
+          &times; prior_response (98% missing)<br>
+          &times; ambulance_arrival (97% missing)<br>
+          &times; imaging_intensity (97.6% zero)
+        </div>
+      </div>
+    </div>
+    <div class="table-scroll">
+    <table style="width:100%;font-size:13px;border-collapse:collapse;margin-bottom:12px">
+      <thead><tr style="border-bottom:2px solid var(--border)">
+        <th style="text-align:left;padding:6px 8px;color:var(--text-secondary)">Transform</th>
+        <th style="text-align:right;padding:6px 8px;color:var(--text-secondary)">Centroid Acc</th>
+        <th style="text-align:right;padding:6px 8px;color:var(--text-secondary)">ProfileScorer</th>
+      </tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">Raw (10 features)</td><td style="text-align:right;padding:5px 8px">36.9%</td><td style="text-align:right;padding:5px 8px">47.7%</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">NCA &rarr; 6D</td><td style="text-align:right;padding:5px 8px">32.7%</td><td style="text-align:right;padding:5px 8px">44.1%</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">Polynomial(2) + LDA</td><td style="text-align:right;padding:5px 8px">37.1%</td><td style="text-align:right;padding:5px 8px">42.8%</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">Kernel PCA (RBF) + LDA</td><td style="text-align:right;padding:5px 8px">34.7%</td><td style="text-align:right;padding:5px 8px">37.1%</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">RF proximity embedding</td><td style="text-align:right;padding:5px 8px">34.3%</td><td style="text-align:right;padding:5px 8px">46.3%</td></tr>
+        <tr style="background:var(--amber-soft)"><td style="padding:5px 8px"><strong>Multi-centroid (ESI subdivide)</strong></td><td style="text-align:right;padding:5px 8px"><strong>55.3%</strong></td><td style="text-align:right;padding:5px 8px"><strong>55.3%</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout" style="background:var(--amber-soft);border-color:var(--amber);padding:12px;margin:0">
+      <strong>Insight:</strong> No projection (NCA, LDA, kernel PCA) improved over raw features.
+      The only gain came from <strong>multi-centroid</strong> &mdash; subdividing by ESI level (+7 pp).
+      More centroids capture substructure that one centroid per action cannot.
+      This pointed to the architecture change needed: <strong>multiple prototypes per action</strong>.
+    </div>
+  </div>
+
+  <!-- Phase 3: Advanced methods -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin:16px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <span style="background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;padding:3px 10px;border-radius:6px">Phase 3</span>
+      <strong style="font-size:15px">Literature-Informed Methods &mdash; GLVQ Breaks Through</strong>
+    </div>
+    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px">
+      Tested 5 methods from recent ML literature: Nearest Disjoint Centroids (NDC), Supervised Contrastive Projection,
+      Generalized Learning Vector Quantization (GLVQ), and two hybrid approaches.
+    </p>
+    <div class="table-scroll">
+    <table style="width:100%;font-size:13px;border-collapse:collapse;margin-bottom:12px">
+      <thead><tr style="border-bottom:2px solid var(--border)">
+        <th style="text-align:left;padding:6px 8px;color:var(--text-secondary)">Method</th>
+        <th style="text-align:right;padding:6px 8px;color:var(--text-secondary)">Accuracy</th>
+        <th style="text-align:right;padding:6px 8px;color:var(--text-secondary)">Esc Sens</th>
+        <th style="text-align:right;padding:6px 8px;color:var(--text-secondary)">Dis Sens</th>
+        <th style="text-align:right;padding:6px 8px;color:var(--text-secondary)">Clinical</th>
+      </tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">Majority class</td><td style="text-align:right;padding:5px 8px">74.4%</td><td style="text-align:right;padding:5px 8px;color:var(--red)">0.0%</td><td style="text-align:right;padding:5px 8px">100%</td><td style="text-align:right;padding:5px 8px">0.038</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">Random Forest (balanced)</td><td style="text-align:right;padding:5px 8px">69.3%</td><td style="text-align:right;padding:5px 8px">54.4%</td><td style="text-align:right;padding:5px 8px">76.8%</td><td style="text-align:right;padding:5px 8px">0.455</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">k-NN (k=5)</td><td style="text-align:right;padding:5px 8px">73.5%</td><td style="text-align:right;padding:5px 8px">28.9%</td><td style="text-align:right;padding:5px 8px">90.3%</td><td style="text-align:right;padding:5px 8px">0.257</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">GAE original (1 centroid)</td><td style="text-align:right;padding:5px 8px">48.7%</td><td style="text-align:right;padding:5px 8px;color:var(--green)">65.1%</td><td style="text-align:right;padding:5px 8px">44.7%</td><td style="text-align:right;padding:5px 8px">0.568</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">NDC (disjoint feature subsets)</td><td style="text-align:right;padding:5px 8px">62.5%</td><td style="text-align:right;padding:5px 8px">9.9%</td><td style="text-align:right;padding:5px 8px">80.0%</td><td style="text-align:right;padding:5px 8px">0.139</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="padding:5px 8px">Contrastive projection</td><td style="text-align:right;padding:5px 8px">32.5%</td><td style="text-align:right;padding:5px 8px">71.6%</td><td style="text-align:right;padding:5px 8px">15.5%</td><td style="text-align:right;padding:5px 8px">&mdash;</td></tr>
+        <tr style="background:var(--green-soft)"><td style="padding:5px 8px"><strong>GLVQ (5 prototypes, unweighted)</strong></td><td style="text-align:right;padding:5px 8px"><strong>75.5%</strong></td><td style="text-align:right;padding:5px 8px;color:var(--red)">9.6%</td><td style="text-align:right;padding:5px 8px">98.6%</td><td style="text-align:right;padding:5px 8px">0.112</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <div class="callout" style="background:var(--green-soft);border-color:var(--green);padding:12px;margin:0">
+        <strong>GLVQ at 75.5% &mdash; first method above majority class.</strong>
+        5 prototypes per action (instead of 1 centroid) captures sub-populations:
+        young-escalate vs old-escalate, high-ESI-discharge vs low-ESI-discharge.
+      </div>
+      <div class="callout" style="background:var(--red-soft);border-color:var(--red);padding:12px;margin:0">
+        <strong>But the accuracy is hollow.</strong>
+        98.6% discharge sensitivity, 9.6% escalation sensitivity.
+        It predicts "discharge" for almost everyone &mdash; clinically useless.
+        The weighted experiment assigns a 20:1 penalty to missed escalation.
+      </div>
+    </div>
+    <div class="callout" style="background:var(--accent-soft);border-color:var(--accent);padding:12px;margin:0">
+      <strong>NDC found a genuine clinical insight:</strong> it assigned comorbidity/age/vitals to escalate
+      and ESI/providers/medications to monitor. Different actions are discriminated by <em>different features</em> &mdash;
+      a structure that single-centroid methods cannot represent.
+    </div>
+  </div>
+
+  <!-- Phase 4: Penalty sweep -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;margin:16px 0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <span style="background:var(--green-soft);color:var(--green);font-weight:700;font-size:13px;padding:3px 10px;border-radius:6px">Phase 4</span>
+      <strong style="font-size:15px">Asymmetric Penalty Sweep &mdash; The Clinical Sweet Spot</strong>
+    </div>
+    <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px">
+      GLVQ with 5 prototypes, sweeping the escalation penalty from 1:1 (always discharge) to 20:1 (always escalate).
+      The penalty ratio is the clinical lever: how much worse is a missed escalation than an unnecessary admission?
+      <span style="font-size:12px;color:var(--text-muted);display:block;margin-top:4px">3 seeds per penalty value. GLVQ ships in GAE 0.11.0 as <code style="font-family:'JetBrains Mono',monospace;font-size:max(11px,0.9em)">GLVQScorer</code> alongside ProfileScorer &mdash; multi-prototype competitive learning with asymmetric penalty ratio and conservation gate. 28 dedicated tests, 1,523 release tests. <code style="font-family:'JetBrains Mono',monospace;font-size:max(11px,0.9em)">build_hybrid_scorer()</code> handles cold start: ProfileScorer until N verified decisions, then switchover to GLVQ.</span>
+    </p>
+
+    <!-- Sweep chart as styled table -->
+    <div class="table-scroll">
+    <table style="width:100%;font-size:12px;border-collapse:collapse;margin-bottom:12px">
+      <thead><tr style="border-bottom:2px solid var(--border)">
+        <th style="text-align:right;padding:5px 6px;color:var(--text-secondary)">Penalty</th>
+        <th style="text-align:right;padding:5px 6px;color:var(--text-secondary)">Accuracy</th>
+        <th style="text-align:right;padding:5px 6px;color:var(--text-secondary)">Discharge</th>
+        <th style="text-align:right;padding:5px 6px;color:var(--text-secondary)">Escalate</th>
+        <th style="text-align:left;padding:5px 6px;color:var(--text-secondary)">Trade-off</th>
+      </tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="text-align:right;padding:4px 6px">1:1</td><td style="text-align:right;padding:4px 6px">74.9%</td><td style="text-align:right;padding:4px 6px;color:var(--green)">99.7%</td><td style="text-align:right;padding:4px 6px;color:var(--red)">4.1%</td><td style="padding:4px 6px;color:var(--text-muted);font-size:11px">Misses 96% of sick patients</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="text-align:right;padding:4px 6px">2.5:1</td><td style="text-align:right;padding:4px 6px">74.6%</td><td style="text-align:right;padding:4px 6px">85.9%</td><td style="text-align:right;padding:4px 6px;color:var(--amber)">48.1%</td><td style="padding:4px 6px;color:var(--text-muted);font-size:11px">Approaching balance</td></tr>
+        <tr style="border-bottom:1px solid var(--border-light);background:var(--amber-soft)"><td style="text-align:right;padding:4px 6px"><strong>3.0:1</strong></td><td style="text-align:right;padding:4px 6px"><strong>70.4%</strong></td><td style="text-align:right;padding:4px 6px"><strong>75.3%</strong></td><td style="text-align:right;padding:4px 6px;color:var(--green)"><strong>64.8%</strong></td><td style="padding:4px 6px;font-size:11px"><strong>&#9733;&#9733; Both above 50%</strong></td></tr>
+        <tr style="border-bottom:1px solid var(--border-light);background:var(--green-soft)"><td style="text-align:right;padding:4px 6px"><strong>3.5:1</strong></td><td style="text-align:right;padding:4px 6px"><strong>66.9%</strong></td><td style="text-align:right;padding:4px 6px"><strong>66.9%</strong></td><td style="text-align:right;padding:4px 6px;color:var(--green)"><strong>76.5%</strong></td><td style="padding:4px 6px;font-size:11px"><strong>&#9733;&#9733; Sweet spot (balanced 0.715)</strong></td></tr>
+        <tr style="border-bottom:1px solid var(--border-light);background:var(--amber-soft)"><td style="text-align:right;padding:4px 6px"><strong>4.0:1</strong></td><td style="text-align:right;padding:4px 6px"><strong>62.2%</strong></td><td style="text-align:right;padding:4px 6px"><strong>58.2%</strong></td><td style="text-align:right;padding:4px 6px;color:var(--green)"><strong>84.1%</strong></td><td style="padding:4px 6px;font-size:11px"><strong>&#9733;&#9733; High escalation catch</strong></td></tr>
+        <tr style="border-bottom:1px solid var(--border-light)"><td style="text-align:right;padding:4px 6px">6:1</td><td style="text-align:right;padding:4px 6px">40.9%</td><td style="text-align:right;padding:4px 6px;color:var(--red)">25.8%</td><td style="text-align:right;padding:4px 6px;color:var(--green)">96.0%</td><td style="padding:4px 6px;color:var(--text-muted);font-size:11px">Over-admits</td></tr>
+        <tr><td style="text-align:right;padding:4px 6px">20:1</td><td style="text-align:right;padding:4px 6px">22.8%</td><td style="text-align:right;padding:4px 6px;color:var(--red)">0.0%</td><td style="text-align:right;padding:4px 6px;color:var(--green)">100%</td><td style="padding:4px 6px;color:var(--text-muted);font-size:11px">Admits everyone</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- The headline comparison -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+      <div style="text-align:center;padding:16px;background:var(--green-soft);border-radius:10px;border:1px solid var(--green)">
+        <div style="font-size:11px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:0.5px">GLVQ 3.5:1 (research measurement; GLVQScorer ships in GAE 0.11.0)</div>
+        <div style="font-size:28px;font-weight:800;color:var(--green);margin:4px 0">76.5%</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Escalation sensitivity</div>
+        <div style="font-size:12px;color:var(--text-muted)">Balanced score: 0.715</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:var(--surface-alt);border-radius:10px;border:1px solid var(--border)">
+        <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px">Random Forest (best classical)</div>
+        <div style="font-size:28px;font-weight:800;color:var(--text);margin:4px 0">54.4%</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Escalation sensitivity</div>
+        <div style="font-size:12px;color:var(--text-muted)">Balanced score: 0.646</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:var(--surface-alt);border-radius:10px;border:1px solid var(--border)">
+        <div style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px">k-NN (highest accuracy)</div>
+        <div style="font-size:28px;font-weight:800;color:var(--red);margin:4px 0">28.9%</div>
+        <div style="font-size:12px;color:var(--text-secondary)">Escalation sensitivity</div>
+        <div style="font-size:12px;color:var(--text-muted)">Balanced score: 0.511</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insights -->
+  <h3 style="margin-top:28px">Six Insights from Real Data</h3>
+
+  <div style="display:grid;gap:12px;margin-top:12px">
+    <div class="finding">
+      <div class="finding-num">1</div>
+      <div class="finding-body">
+        <div class="finding-title">Accuracy is the wrong metric for clinical triage</div>
+        <div class="finding-text">
+          k-NN achieves 73.5% accuracy but misses 71% of escalations. GAE at 48.7% catches 65.1% of escalations.
+          The models trade overall accuracy against escalation recall. The 20:1 loss ratio is an experimental choice.
+        </div>
+        <div class="gate-row"><span class="gate-label">k-NN 73.5% acc, 28.9% esc</span><span class="gate-label" style="background:var(--green-soft);color:var(--green)">GAE 48.7% acc, 65.1% esc</span></div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">2</div>
+      <div class="finding-body">
+        <div class="finding-title">The penalty ratio is a clinically tunable parameter</div>
+        <div class="finding-text">
+          GLVQ's penalty sweep shows a smooth trade-off curve from "miss everyone" (1:1) to "admit everyone" (20:1).
+          The sweet spot at 3.5:1 catches 76.5% of escalations while maintaining 66.9% discharge sensitivity.
+          Class weights and decision thresholds can also change the operating point of other classifiers.
+          Select the penalty using a validation split and publish action-specific recall.
+        </div>
+        <div class="gate-row"><span class="gate-label">3:1 &rarr; 64.8% esc</span><span class="gate-label" style="background:var(--green-soft);color:var(--green)">3.5:1 &rarr; 76.5% esc</span><span class="gate-label">4:1 &rarr; 84.1% esc</span></div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">3</div>
+      <div class="finding-body">
+        <div class="finding-title">Multiple prototypes are the architectural upgrade path</div>
+        <div class="finding-text">
+          Single-centroid ProfileScorer: 48.1%. GLVQ with 5 prototypes per action: 75.5% (unweighted) or 66.9% (balanced).
+          The centroid family of methods works on real clinical data &mdash; it needs
+          <strong>multiple prototypes per action</strong> to capture sub-populations (young-escalate vs old-escalate,
+          high-ESI-discharge vs low-ESI-discharge). <code style="font-family:'JetBrains Mono',monospace;font-size:0.85em">GLVQScorer</code> ships in GAE 0.11.0 alongside ProfileScorer, with competitive attract/repel updates, asymmetric penalty ratio, conservation gate integration, and hybrid warmup via <code style="font-family:'JetBrains Mono',monospace;font-size:0.85em">build_hybrid_scorer()</code>. The JM hosted API does not yet expose GLVQ &mdash; local GAE integration is live.
+        </div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">4</div>
+      <div class="finding-body">
+        <div class="finding-title">Structured fields overlap across dispositions</div>
+        <div class="finding-text">
+          Silhouette score &minus;0.095 on 20 structured features. No projection (NCA, LDA, kernel PCA, polynomial,
+          RF proximity) improved centroid accuracy above 48%. The physician's disposition decision uses information
+          not in vitals, triage level, or procedure counts &mdash; clinical reasoning, imaging reads, lab interpretation,
+          patient history. <strong>This is the value proposition of intelligent factor extraction</strong> (Jev in the sidecar pattern,
+          or pseudo-notes from EHR streams as described in
+          <a href="https://www.nature.com/articles/s41746-025-01777-x" style="color:var(--accent)">Nature Digital Medicine 2025</a>).
+        </div>
+        <div class="gate-row"><span class="gate-label">Synthetic (oracle factors): 85%</span><span class="gate-label" style="background:var(--amber-soft);color:var(--amber)">NHAMCS (structured): 48%</span><span class="gate-label" style="background:var(--green-soft);color:var(--green)">Different datasets and labels</span></div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">5</div>
+      <div class="finding-body">
+        <div class="finding-title">Reformatting structured data as text does not create signal</div>
+        <div class="finding-text">
+          We generated pseudo-clinical-notes from NHAMCS structured fields and ran Jev (TypeSafe) on 300 test cases.
+          <strong>Jev standalone scored 24.0%</strong> [19.5%, 29.1%] &mdash; below random (33% for 3 classes).
+          The Jev+GAE sidecar scored 48.0%, close to GAE alone (48.7%). Jev's confidence gating added nothing.
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0">
+          <div style="text-align:center;padding:10px;background:var(--surface-alt);border-radius:8px">
+            <div style="font-size:20px;font-weight:700;color:var(--red)">24.0%</div>
+            <div style="font-size:11px;color:var(--text-muted)">Jev on pseudo-notes</div>
+          </div>
+          <div style="text-align:center;padding:10px;background:var(--surface-alt);border-radius:8px">
+            <div style="font-size:20px;font-weight:700;color:var(--amber)">48.0%</div>
+            <div style="font-size:11px;color:var(--text-muted)">Sidecar (same info)</div>
+          </div>
+          <div style="text-align:center;padding:10px;background:var(--surface-alt);border-radius:8px">
+            <div style="font-size:20px;font-weight:700;color:var(--amber)">48.7%</div>
+            <div style="font-size:11px;color:var(--text-muted)">GAE alone (structured)</div>
+          </div>
+          <div style="text-align:center;padding:10px;background:var(--green-soft);border-radius:8px;border:1px solid var(--green)">
+            <div style="font-size:20px;font-weight:700;color:var(--green)">85.0%</div>
+            <div style="font-size:11px;color:var(--text-muted)">GAE (rich oracle factors)</div>
+          </div>
+        </div>
+        <div class="finding-text">
+          The pseudo-notes are the structured fields rephrased as prose ("45yo M, ESI 3, vitals borderline").
+          Jev can't extract information that isn't there. On synthetic data with rich clinical narratives, Jev
+          scored 60% and the sidecar reached 85%. <strong>The lesson: Jev's value comes from reading information
+          not in the structured record</strong> &mdash; clinical narratives, imaging reports, lab interpretation,
+          physician reasoning. Reformatting the same vitals as text adds zero signal. This is consistent with
+          <a href="https://www.nature.com/articles/s41746-025-01777-x" style="color:var(--accent)">Nature Digital Medicine 2025</a>:
+          pseudo-notes help only when they synthesize across multiple EHR streams, not when they reformat one source.
+        </div>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-num">6</div>
+      <div class="finding-body">
+        <div class="finding-title">Monitoring has the smallest evidence base</div>
+        <div class="finding-text">
+          Only 41 of 1,000 reference actions were monitor. The original GAE model recovered 26.0% of monitor cases across splits, balanced random forest 3.3%, and unweighted GLVQ 0%. Report the denominator alongside escalation and discharge recall.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scope callout -->
+  <div class="callout teal" style="margin-top:20px">
+    <strong>Scope and limitations:</strong>
+    <ul style="margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.7">
+      <li>NHAMCS experiments use structured fields only &mdash; no clinical notes, no imaging results, no lab values</li>
+      <li>NHAMCS experiments ran locally (GAE ProfileScorer + GLVQScorer); <strong>not yet run through the JM hosted API</strong>. The synthetic experiments used JM for production path validation</li>
+      <li>GLVQScorer ships in GAE 0.11.0 &mdash; multi-prototype competitive learning with conservation gate. The JM hosted API does not yet expose GLVQ</li>
+      <li>On matched NHAMCS comparisons, the original scorer averaged 65.1% escalation recall. GLVQ at 3.5:1 reached 76.5% recall with 66.9% overall accuracy.</li>
+      <li>Penalty sweep used 3 seeds per value (vs 5&ndash;10 for synthetic experiments) due to GLVQ training cost</li>
+    </ul>
+    <span style="font-size:12px;display:block;margin-top:8px;color:var(--text-secondary)">
+      References:
+      <a href="https://arxiv.org/pdf/2109.10436" style="color:var(--accent)">NDC (arxiv 2109.10436)</a> &middot;
+      <a href="https://arxiv.org/pdf/1509.07093" style="color:var(--accent)">GLVQ survey (arxiv 1509.07093)</a> &middot;
+      <a href="https://link.springer.com/article/10.1186/s12873-024-01152-1" style="color:var(--accent)">ED NLP triage (BMC EM 2024)</a> &middot;
+      <a href="https://www.nature.com/articles/s41746-025-01777-x" style="color:var(--accent)">Pseudo-notes CDS (Nature 2025)</a>
+    </span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<a id="limitations"></a>
+<!-- ═══ LIMITATIONS ═══ -->
+<section>
+  <div class="section-label">Methodology</div>
+  <h2>Limitations and Scope Boundaries</h2>
+
+  <div style="display:grid;gap:14px;margin-top:16px">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px">
+      <strong style="color:var(--accent)">Oracle alignment in synthetic data.</strong>
+      <ul class="bullet-list" style="margin:8px 0 0;font-size:13px">
+        <li>Synthetic oracle uses nearest-centroid in 6D factor space &mdash; aligned with the method, giving it an inherent advantage on synthetic data</li>
+        <li><strong>Ceiling:</strong> 94.3% with clean oracle factors (1,000 cases, 300 test)</li>
+        <li><strong>Floor:</strong> 48% on NHAMCS structured fields (real physician dispositions, no oracle alignment)</li>
+        <li>On the consolidated NHAMCS splits, random forest averaged 69.3% accuracy, k-NN 73.5%, and the single-centroid model 48.7%</li>
+        <li>Production accuracy depends on factor extraction quality &mdash; the sidecar uses Jev or domain NLP, not raw structured fields</li>
+      </ul>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px">
+      <strong style="color:var(--accent)">No real clinical text evaluated.</strong>
+      <ul class="bullet-list" style="margin:8px 0 0;font-size:13px">
+        <li>Jev tested on synthetic narratives (60%) and NHAMCS pseudo-notes (24%) &mdash; neither is real clinical text with imaging reads or physician reasoning</li>
+        <li>The <a href="#shadow" style="color:var(--accent)">shadow evaluation protocol</a> closes this gap on your population's data</li>
+        <li>Standard for clinical AI: no vendor has your data before the first engagement</li>
+      </ul>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px">
+      <strong style="color:var(--accent)">Sample sizes and decision cycles.</strong>
+      <ul class="bullet-list" style="margin:8px 0 0;font-size:13px">
+        <li>LLM comparison: 200 synthetic cases, 140/60 split (60-case test panel matches LLM evaluation budget)</li>
+        <li>Extended: 1,000 cases, 700/300 split, 10 seeds &rarr; <strong>94.3% mean</strong> (seed SD 1.0 pp)</li>
+        <li>Held-out compounding: 50 streams &times; 2,000 decisions &rarr; <strong>+16.2pp</strong> [15.18, 17.13]</li>
+        <li>NHAMCS: 1,000 real cases, 700/300 split</li>
+        <li>Choose checkpoints based on the observed volume in each category.</li>
+      </ul>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px">
+      <strong style="color:var(--accent)">GLVQ (76.5%) ships in GAE, not yet in JM hosted API.</strong>
+      <span style="font-size:14px;color:var(--text-secondary);display:block;margin-top:4px">
+        On the NHAMCS penalty sweep, GLVQ reached 76.5% escalation sensitivity at 3.5:1. GAE 0.11.0 includes the local scorer and hybrid warmup. The production JM v1.0 API uses the single-centroid scorer.
+      </span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CTA: SHADOW EVAL PROTOCOL ═══ -->
+<section id="shadow">
+  <div class="section-label">Next Step</div>
+  <h2>30-Day Shadow Evaluation Protocol</h2>
+  <p class="sub">For 30 days, score alongside your experts and compare predictions with independently observed outcomes. Use the <a href="#compounding">held-out simulation</a> to plan checkpoints and measure the gain on your own cases.</p>
+
+  <div class="stats" style="margin-bottom:20px">
+    <div class="stat"><div class="stat-label">Duration</div><div class="stat-val accent">30 days</div><div class="stat-note">Shadow mode &mdash; observe, never intervene</div></div>
+    <div class="stat"><div class="stat-label">Data exposure</div><div class="stat-val teal">Minimal</div><div class="stat-note">Only factor vectors cross the API (6 floats)</div></div>
+    <div class="stat"><div class="stat-label">Decision authority</div><div class="stat-val green">Expert</div><div class="stat-note">JM scores in parallel, experts decide</div></div>
+    <div class="stat"><div class="stat-label">Synthetic benchmark</div><div class="stat-val green">+7&ndash;16 pp</div><div class="stat-note">Based on 100&ndash;2,000 verified decisions</div></div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card hi">
+      <div class="tag">What the eval measures</div>
+      <ul class="bullet-list" style="margin:4px 0 0">
+        <li><strong>Week 1&ndash;2 (warmup):</strong> JM learns from physician dispositions silently. Conservation gate stays CLOSED. Baseline accuracy measured.</li>
+        <li><strong>Week 3&ndash;4 (measurement):</strong> Compare JM's recommendation vs actual physician action on each case. Per-category accuracy, escalation sensitivity, conservation gate status.</li>
+        <li><strong>Success criteria:</strong> escalation sensitivity &gt; 60% on your data, conservation gate correctly identifies weak categories, latency &lt; 200ms end-to-end.</li>
+        <li><strong>Exit criteria:</strong> escalation sensitivity &lt; 40% after 500 decisions &rarr; factor extraction needs richer inputs (clinical notes, not just structured fields).</li>
+      </ul>
+    </div>
+    <div class="compare-card dim">
+      <div class="tag">What you provide</div>
+      <ul class="bullet-list" style="margin:4px 0 0">
+        <li>Factor extraction from your triage assessment &mdash; 6 normalized floats per case (vitals stability, acuity, comorbidity, prior response, urgency, clinician signal)</li>
+        <li>Physician disposition as the verification signal (discharge, observe, admit/transfer)</li>
+        <li>CDS Hooks integration point: <code style="font-family:'JetBrains Mono',monospace;font-size:.85em">encounter-start</code> or <code style="font-family:'JetBrains Mono',monospace;font-size:.85em">patient-view</code> hook sends factors to JM, receives recommendation + confidence</li>
+        <li>FHIR resources: Encounter, Condition, Observation (vitals), Patient (demographics)</li>
+        <li><code style="font-family:'JetBrains Mono',monospace;font-size:.85em">pip install graph-attention-engine[hosted]</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout teal" style="margin-top:16px;text-align:left">
+    <strong style="font-size:13px">Expert effort trajectory:</strong>
+    <p>Record the action actually taken and verify the associated receipt. JM v3.2 adds expert corrections and implicit outcomes in development.</p>
+  </div>
+
+  <pre class="language-bash"><code># Sign up (free, 10K decisions/month)
+curl -X POST https://dlj.dakshineshwari.net/jm/register \
+  -H "Content-Type: application/json" \
+  -d '{"email": "you@hospital.org"}'
+
+# Install
+pip install "graph-attention-engine[hosted]"
+
+# Create a space and start scoring
+python -c "
+import os
+from graph_attention_engine.hosted import JMClient
+client = JMClient(
+    api_key=os.environ['JM_API_KEY'],
+    base_url='https://dlj.dakshineshwari.net/jm',
+)
+space = client.create_space(
+    name='triage-shadow',
+    categories=['chest_pain', 'respiratory', 'neurological', 'abdominal'],
+    actions=['discharge', 'monitor', 'escalate', 'refer_specialist'],
+    factors=['vitals_stability', 'lab_trend', 'comorbidity_load',
+             'prior_response', 'time_since_onset', 'escalation_signal'],
+    oracle_policy='reported',
+)
+print(f'Space created: {space.id}')
+print(f'Start scoring at: https://dlj.dakshineshwari.net/jm')
+"</code></pre>
+
+  <p style="text-align:center;margin-top:16px;font-size:14px;color:var(--text-secondary)">
+    Questions? <strong>banerji.arindam@gmail.com</strong> &middot;
+    <a href="https://rgi.dakshineshwari.net" style="color:var(--accent);text-decoration:none">rgi.dakshineshwari.net</a> &middot;
+    <a href="https://dlj.dakshineshwari.net/jm" style="color:var(--accent);text-decoration:none">dlj.dakshineshwari.net/jm</a>
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ APPENDIX: REPRODUCE ═══ -->
+<section>
+  <div class="section-label">Appendix</div>
+  <a id="reproduce"></a>
+  <h2>Run Your Own Evaluation with JM</h2>
+  <p class="sub">The synthetic experiments (A&ndash;M) used the JM production API. The NHAMCS experiments used GAE locally. Five steps to run your own evaluation with JM.</p>
+
+  <div class="callout teal" style="margin-bottom:16px;text-align:left">
+    <strong style="font-size:13px">JM v1.0 &mdash; stable, live, free tier. v2.0 and v3.0 implemented.</strong>
+    <span style="font-size:13px;color:var(--text-secondary);display:block;margin-top:4px">The hosted experiments on this page use JM v1.0, the production API at dlj.dakshineshwari.net/jm. JM v2.0 (entity memory, factor maps, revision-keyed caching, scoped erasure) and v3.0 (propagation, agent registry, tenant conservation) are implemented. JM v3.2 (preference learning from expert corrections, implicit outcomes, regime detection) is in active development. The v1.0 API surface is stable and will remain supported.</span>
+  </div>
+
+  <h3>1 &mdash; Get your API key</h3>
+  <pre class="language-bash"><code># Sign up — API key arrives in the response (free tier: 10K decisions/month)
+curl -X POST https://dlj.dakshineshwari.net/jm/register \
+  -H "Content-Type: application/json" \
+  -d '{"email": "you@example.com"}'
+# → {"tenant_id": "...", "api_key": "cBP..."}
+
+# Set the key in your environment
+export JM_API_KEY="cBP..."   # the api_key value from above</code></pre>
+
+  <h3 style="margin-top:20px">2 &mdash; Install + create a space</h3>
+  <pre class="language-bash"><code>pip install "graph-attention-engine[hosted]"</code></pre>
+  <pre class="language-python"><code>from graph_attention_engine.hosted import JMClient
+import os
+
+client = JMClient(
+    api_key=os.environ["JM_API_KEY"],
+    base_url="https://dlj.dakshineshwari.net/jm",
+)
+
+space = client.create_space(
+    name="my-eval-space",
+    categories=["billing", "shipping", "returns"],          # your categories
+    actions=["auto-resolve", "escalate-L1", "escalate-L2"], # your actions
+    factors=["urgency", "amount", "history", "complexity"],  # your factors
+    oracle_policy="reported",
+)</code></pre>
+
+  <h3 style="margin-top:20px">3 &mdash; Score + verify in a loop</h3>
+  <pre class="language-python"><code>import time
+from datetime import datetime, timezone
+
+for case in your_evaluation_data:
+    # Score — JM recommends an action from learned centroids
+    scored = client.score(
+        space.id,
+        category=case["category"],
+        factors=case["factor_dict"],           # {factor_name: float}
+        reference={"reference_id": case["id"]},
+    )
+
+    # Verify — tell JM what actually happened
+    time.sleep(0.3)                            # clock-skew guard
+    client.verify(
+        space.id,
+        scored.receipt_id,
+        evidence_id=f"ev-{case['id']}",
+        observed_at=datetime.now(timezone.utc),
+        executed_action=case["actual_action"],  # ground truth
+    )</code></pre>
+
+  <h3 style="margin-top:20px">4 &mdash; Query what the system learned</h3>
+  <pre class="language-python"><code># Conservation gate — which categories are safe to automate?
+gate = client.gate(space.id)
+for cat in gate.categories:
+    print(f"  {cat.category}: {cat.status} (verified={cat.verified})")
+
+# JEV metric — did accuracy improve over cold start?
+jev = client.jev(space.id)
+delta = "awaiting paired outcomes" if jev.delta is None else f"{jev.delta:+.1%}"
+print(jev.scored, jev.paired, delta)
+
+# Usage
+usage = client.usage()
+print(f"  Plan: {usage.plan}, Used: {usage.scored}/{usage.quota}")</code></pre>
+
+  <h3 style="margin-top:20px">5 &mdash; Transfer to a new domain (warm start)</h3>
+  <pre class="language-python"><code># Continue from the trained local scorer in the architecture example.
+new_space = client.create_space(
+    name="second-triage-site", categories=categories, actions=actions,
+    factors=factors, oracle_policy="reported", prior=scorer.centroids.ravel().tolist(),
+)</code></pre>
+
+  <div class="callout green">
+    Compare the hosted score with the reviewer’s action, then inspect the category gate and evidence count.
+    <span style="font-size:12px;display:block;margin-top:8px;color:var(--text-secondary)">
+      API: <a href="https://dlj.dakshineshwari.net/jm" style="color:var(--accent)">dlj.dakshineshwari.net/jm</a> &middot;
+      SDK: <a href="https://github.com/ArindamBanerji/graph-attention-engine" style="color:var(--accent)">github.com/ArindamBanerji/graph-attention-engine</a> &middot;
+      Guide: <a href="https://rgi.dakshineshwari.net/integrations/langsmith-jm.html" style="color:var(--accent)">rgi.dakshineshwari.net/integrations/langsmith-jm.html</a>
+    </span>
+  </div>
+</section>
+
+<!-- ═══ SO WHAT ═══ -->
+<section style="margin:48px 0 0">
+  <div style="background:linear-gradient(135deg, var(--accent-soft), var(--green-soft));border-radius:16px;padding:32px;text-align:center">
+    <h2 style="font-size:22px;margin-bottom:16px">So What?</h2>
+    <p>Across 50 synthetic streams, verified feedback produced 64.8 more correct decisions per 400 fresh cases than freezing the same scorer after its initial history. Measure that difference on your own cases before authorizing automation.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:20px">
+      <div style="background:var(--surface);border-radius:10px;padding:12px 20px;min-width:140px"><div style="font-size:28px;font-weight:800;color:var(--green)">+16.2 pp</div><div style="font-size:12px;color:var(--text-muted)">Held-out accuracy gap</div></div>
+      <div style="background:var(--surface);border-radius:10px;padding:12px 20px;min-width:140px"><div style="font-size:28px;font-weight:800;color:var(--green)">64.8</div><div style="font-size:12px;color:var(--text-muted)">Extra correct per 400</div></div>
+      <div style="background:var(--surface);border-radius:10px;padding:12px 20px;min-width:140px"><div style="font-size:28px;font-weight:800;color:var(--accent)">&lt;$1</div><div style="font-size:12px;color:var(--text-muted)">Modeled inference per 1,000 correct</div></div>
+      <div><strong>0 / 4</strong><br>Categories eligible in the gate illustration</div>
+    </div>
+    <p>Use the shadow protocol to compare accuracy, escalation recall, review volume and cost on your own cases.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <code style="font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--surface-alt);color:var(--text);padding:10px 20px;border-radius:8px">pip install graph-attention-engine</code>
+      <a href="https://rgi.dakshineshwari.net" style="font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;padding:10px 20px;border:2px solid var(--accent);border-radius:8px">rgi.dakshineshwari.net &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer">
+  <div class="footer-quote">"Your eval tools measure. RGI learns. JM deploys."</div>
+  <div class="footer-meta">
+    Arindam Banerji &middot; <a href="https://www.dakshineshwari.net">dakshineshwari.net</a> &middot; <a href="https://rgi.dakshineshwari.net">rgi.dakshineshwari.net</a>
+  </div>
+  <div class="footer-fine">200 synthetic scenarios + 1,000 real CDC NHAMCS 2021 ED visits + 50-stream &times; 2,000-decision held-out confirmation &middot; Wilson / paired 95% intervals</div>
+  <div class="footer-fine">December 2026 &middot; GAE v0.11.0 &middot; Jev v1.14.0 &middot; JM v1.0 hosted at dlj.dakshineshwari.net &middot; NHAMCS: ftp.cdc.gov &middot; Modeled figures labeled</div>
+  <div class="footer-fine" style="margin-top:4px;opacity:0.6">Page version: evals-v17 &middot; Last updated: 2026-12-14</div>
+</div>
+
+</div>
+</body>
+</html>
