@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service — JM Enterprise Brain</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1a1a2e; --muted: #555; --accent: #2563eb;
+  --border: #e5e7eb; --surface: #f9fafb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f172a; --fg: #e2e8f0; --muted: #94a3b8; --accent: #60a5fa;
+    --border: #334155; --surface: #1e293b; color-scheme: dark;
+  }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+.container { max-width: 720px; margin: 0 auto; }
+h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+.subtitle { color: var(--muted); margin-bottom: 2rem; font-size: 0.9rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+h2:first-of-type { border-top: none; padding-top: 0; }
+p { margin-bottom: 1rem; }
+a { color: var(--accent); }
+.effective { background: var(--surface); padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 2rem; font-size: 0.9rem; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Terms of Service</h1>
+<p class="subtitle">JM Enterprise Brain — Dakshineshwari LLC</p>
+<div class="effective">Effective Date: January 1, 2027</div>
+
+<h2>1. Service Description</h2>
+<p>JM Enterprise Brain ("the Service") is a decision-learning API operated by Dakshineshwari LLC ("we," "us," "our"). The Service scores decisions, accumulates expertise from verified outcomes, and provides conservation-gated learning through a hosted API at dlj.dakshineshwari.net/jm.</p>
+
+<h2>2. Account Terms</h2>
+<p>You must provide accurate information when registering. Each person or organization may hold one account. You are responsible for all activity under your API key. Keep your API key confidential — treat it like a password.</p>
+
+<h2>3. Plans and Billing</h2>
+<p>The Service offers Free, Starter, Pro, and Enterprise tiers. Free accounts require no payment. Paid plans are billed monthly through Paddle (our merchant of record), which handles payment processing, tax collection, invoicing, and refunds. Prices are listed on our landing page and may change with 30 days' notice. Downgrading a plan does not delete your data — it restricts access to tier-gated features and enforces the lower tier's space and entity limits on new creation.</p>
+
+<h2>4. Acceptable Use</h2>
+<p>You may use the Service for any lawful business purpose. You may not use the Service to make automated decisions about individuals in ways that violate applicable anti-discrimination laws, including but not limited to hiring, lending, housing, insurance underwriting, or criminal sentencing, without appropriate human oversight and compliance controls. You may not attempt to circumvent conservation gates, rate limits, or tier entitlements. You may not use the Service to process data belonging to others without their authorization.</p>
+
+<h2>5. Data Ownership</h2>
+<p>You own your data. We process your decisions, factors, and outcomes solely to operate the Service — scoring, learning, and reporting. We do not sell your data or use it to train models for other customers. Your data is isolated per tenant and not accessible to other users of the Service.</p>
+
+<h2>6. Data Handling</h2>
+<p>Data is stored in PostgreSQL on Railway (US-East), encrypted at rest and in transit (TLS 1.3). API keys are SHA-256 hashed and never stored in plaintext. Scan credentials are Fernet-encrypted and tenant-bound. For details, see our <a href="/privacy">Privacy Policy</a>.</p>
+
+<h2>7. Availability</h2>
+<p>We target high availability but do not guarantee a specific uptime percentage for Free or Starter plans. Pro plans target 99.9% monthly uptime, measured at the /jm/health endpoint. Enterprise plans include a formal SLA. Scheduled maintenance is announced at least 24 hours in advance when possible.</p>
+
+<h2>8. Termination</h2>
+<p>Either party may terminate at any time. You may cancel your paid subscription through the billing portal; access continues through the end of the billing period. We may suspend or terminate accounts that violate these terms, with notice when practicable. Upon termination, you may export your data (CSV or JSON) for 30 days. After 30 days, we delete your data in accordance with the retention schedule for your tier.</p>
+
+<h2>9. Intellectual Property</h2>
+<p>The Service, its algorithms, and the Graph Attention Engine are our intellectual property or licensed under Apache 2.0 (for the open-source GAE library). Your use of the Service does not grant you rights to our source code, algorithms, or internal methods beyond what the open-source license provides.</p>
+
+<h2>10. Limitation of Liability</h2>
+<p>To the maximum extent permitted by law, our total liability for any claim arising from or related to the Service is limited to the fees you paid us in the 12 months preceding the claim. We are not liable for indirect, incidental, special, consequential, or punitive damages, including lost profits, lost data, or business interruption.</p>
+
+<h2>11. Disclaimer of Warranties</h2>
+<p>The Service is provided "as is" without warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the Service will be uninterrupted, error-free, or that scores or recommendations will be accurate or suitable for any particular use case. You are responsible for evaluating the suitability of the Service's outputs for your specific application.</p>
+
+<h2>12. Changes to These Terms</h2>
+<p>We may update these terms with 30 days' notice via email to your registered address. Continued use after the notice period constitutes acceptance. Material changes (pricing, data handling, liability) are highlighted in the notification.</p>
+
+<h2>13. Governing Law</h2>
+<p>These terms are governed by the laws of the State of California, without regard to conflict-of-law principles. Any dispute arising from these terms shall be resolved in the courts of Santa Clara County, California.</p>
+
+<h2>14. Contact</h2>
+<p>Dakshineshwari LLC<br>
+Email: banerji.arindam@gmail.com<br>
+Product: <a href="https://dlj.dakshineshwari.net/jm">dlj.dakshineshwari.net/jm</a></p>
+
+<footer>
+&copy; 2027 Dakshineshwari LLC. All rights reserved.
+</footer>
+
+</div>
+</body>
+</html>

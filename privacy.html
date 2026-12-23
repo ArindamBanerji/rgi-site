@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — JM Enterprise Brain</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1a1a2e; --muted: #555; --accent: #2563eb;
+  --border: #e5e7eb; --surface: #f9fafb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f172a; --fg: #e2e8f0; --muted: #94a3b8; --accent: #60a5fa;
+    --border: #334155; --surface: #1e293b; color-scheme: dark;
+  }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+.container { max-width: 720px; margin: 0 auto; }
+h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+.subtitle { color: var(--muted); margin-bottom: 2rem; font-size: 0.9rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+h2:first-of-type { border-top: none; padding-top: 0; }
+p { margin-bottom: 1rem; }
+a { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.5rem 0.75rem; border: 1px solid var(--border); }
+th { background: var(--surface); font-weight: 600; }
+.effective { background: var(--surface); padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 2rem; font-size: 0.9rem; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Privacy Policy</h1>
+<p class="subtitle">JM Enterprise Brain — Dakshineshwari LLC</p>
+<div class="effective">Effective Date: January 1, 2027</div>
+
+<h2>1. Who We Are</h2>
+<p>Dakshineshwari LLC ("we," "us") operates JM Enterprise Brain, a decision-learning API at dlj.dakshineshwari.net/jm. This policy describes how we collect, use, store, and protect your information.</p>
+
+<h2>2. What We Collect</h2>
+<table>
+<tr><th>Category</th><th>Data</th><th>Purpose</th></tr>
+<tr><td>Account</td><td>Email address</td><td>Authentication, billing, support</td></tr>
+<tr><td>API usage</td><td>Decisions, factors, outcomes, scores, verification events</td><td>Core service: scoring, learning, conservation</td></tr>
+<tr><td>Entity data</td><td>Entity identifiers and running statistics (count, sum, sum²)</td><td>Entity Memory: per-entity quality offsets</td></tr>
+<tr><td>Scan data</td><td>Source text submitted for expertise extraction (encrypted, auto-deleted after 15 minutes)</td><td>Expertise scavenging pipeline</td></tr>
+<tr><td>Billing</td><td>Handled entirely by Paddle (our merchant of record) — we do not store payment card numbers, bank accounts, or billing addresses</td><td>Subscription management</td></tr>
+<tr><td>Technical</td><td>IP address, request timestamps, response latency</td><td>Rate limiting, security, debugging</td></tr>
+</table>
+
+<h2>3. What We Do Not Collect</h2>
+<p>We do not collect personal information about the individuals whose decisions you score. Factor values and category names are defined by you and are opaque to us — we process them mathematically without interpreting their meaning. We do not use cookies, tracking pixels, or third-party analytics on the API. The landing page may use privacy-respecting analytics (Plausible) with no personal data collection.</p>
+
+<h2>4. How We Use Your Data</h2>
+<p>Your decision data is used exclusively to operate the Service for your tenant: scoring, learning, conservation gating, Entity Memory, drift detection, cohort monitoring, and expertise transfer — all within your own tenant boundary. We do not use your data to train models for other customers. We do not sell, rent, or share your data with third parties except as required by law.</p>
+
+<h2>5. Data Isolation</h2>
+<p>Each tenant's data is isolated using per-tenant schema boundaries in PostgreSQL. Your decisions, entities, scores, and learned patterns are not accessible to other tenants. This isolation is verified by our automated test suite (2,100+ tests including tenant-isolation checks).</p>
+
+<h2>6. Data Storage and Security</h2>
+<table>
+<tr><th>Measure</th><th>Implementation</th></tr>
+<tr><td>Hosting</td><td>Railway (US-East region)</td></tr>
+<tr><td>Encryption at rest</td><td>AES-256 (Railway encrypted EBS volumes)</td></tr>
+<tr><td>Encryption in transit</td><td>TLS 1.3 on all endpoints</td></tr>
+<tr><td>API key storage</td><td>SHA-256 hashed — never stored in plaintext</td></tr>
+<tr><td>Scan credentials</td><td>Fernet symmetric encryption, tenant-bound</td></tr>
+<tr><td>Backups</td><td>Railway automated database backups</td></tr>
+<tr><td>Access control</td><td>API key authentication, per-tenant isolation, tier-based feature gating</td></tr>
+</table>
+
+<h2>7. Data Retention</h2>
+<table>
+<tr><th>Tier</th><th>Decision data retention</th></tr>
+<tr><td>Free</td><td>30 days</td></tr>
+<tr><td>Starter</td><td>1 year</td></tr>
+<tr><td>Pro</td><td>3 years</td></tr>
+<tr><td>Enterprise</td><td>Custom (contractual)</td></tr>
+</table>
+<p>Scan source content is encrypted and automatically deleted within 15 minutes of processing, or immediately upon completion, failure, or erasure request — whichever comes first. Aggregated statistics (entity counts, centroids) are retained for the duration of the space.</p>
+
+<h2>8. Data Export and Deletion</h2>
+<p>You may export your decision data at any time via the API (CSV or JSON format, tier-dependent). You may delete individual spaces, which cascades to all associated decisions, outcomes, scores, and entity data. To delete your entire account and all associated data, contact us at the email below. We will complete the deletion within 30 days.</p>
+
+<h2>9. Your Rights</h2>
+<p>Depending on your jurisdiction, you may have the right to access, correct, delete, or export your personal data, restrict or object to processing, and withdraw consent. To exercise any of these rights, contact us at the email below. We will respond within 30 days. If you are in the European Economic Area, you have the right to lodge a complaint with your local data protection authority.</p>
+
+<h2>10. Third-Party Services</h2>
+<table>
+<tr><th>Service</th><th>Role</th><th>Data shared</th></tr>
+<tr><td>Paddle</td><td>Merchant of record (billing)</td><td>Email, subscription tier, payment details (Paddle stores these; we do not)</td></tr>
+<tr><td>Railway</td><td>Hosting infrastructure</td><td>All service data (stored encrypted)</td></tr>
+</table>
+<p>We do not share your decision data, factor values, or learned patterns with any third party.</p>
+
+<h2>11. Children's Privacy</h2>
+<p>The Service is designed for business use and is not directed at individuals under 18. We do not knowingly collect data from minors.</p>
+
+<h2>12. Changes to This Policy</h2>
+<p>We may update this policy with 30 days' notice via email. Material changes are highlighted. Continued use after the notice period constitutes acceptance.</p>
+
+<h2>13. Contact</h2>
+<p>Dakshineshwari LLC<br>
+Email: banerji.arindam@gmail.com<br>
+Product: <a href="https://dlj.dakshineshwari.net/jm">dlj.dakshineshwari.net/jm</a><br>
+Terms: <a href="/terms">Terms of Service</a></p>
+
+<footer>
+&copy; 2027 Dakshineshwari LLC. All rights reserved.
+</footer>
+
+</div>
+</body>
+</html>
