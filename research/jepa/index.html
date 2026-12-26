@@ -1,4 +1,4 @@
-<!-- RGI-JEPA-RESEARCH v17 | 2026-12-26 -->
+<!-- RGI-JEPA-RESEARCH v18 | 2026-12-26 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -196,7 +196,7 @@
 <h2>3. Architecture: Where Pretrained Encoders Sit</h2>
 
 <div class="chart-container">
-<img alt="Architecture diagram: Where Pretrained Encoders Sit — two parallel flows, one encoder slot, opposite decisions" src="jepa/jepa_chart_1.jpg" />
+<img alt="Architecture diagram: Where Pretrained Encoders Sit — two parallel flows, one encoder slot, opposite decisions" src="jepa_chart_1.jpg" />
 <div class="chart-caption">Two parallel flows share the same encoder slot but make opposite decisions based on input structure. Left: purpose-built factors bypass the encoder &mdash; centroid scoring wins. Right: raw images need the frozen encoder (DINOv2/CLIP) to extract structure. All results simulated.</div>
 </div>
 
@@ -231,21 +231,21 @@
 <h3>4.2 Two Tasks, Two Answers</h3>
 
 <div class="chart-container">
-<img src="jepa/jepa_chart_2.png" alt="Two tasks two answers">
+<img src="jepa_chart_2.png" alt="Two tasks two answers">
 <div class="chart-caption">Left: copilot quality prediction (labeler quality AUROC). Right: DLJ mislabel detection (image-label AUROC). Pretrained embeddings win only the image task. All simulated.</div>
 </div>
 
 <h3>4.3 SSL vs Linear &mdash; Label Fraction Sweep</h3>
 
 <div class="chart-container">
-<img src="jepa/jepa_chart_3.png" alt="SSL vs Linear R-squared">
+<img src="jepa_chart_3.png" alt="SSL vs Linear R-squared">
 <div class="chart-caption">Masked-prediction pre-training on 99K unlabeled, probe on labeled subset. R&sup2; metric. 10 seeds, simulated. &Delta;AUROC = -1.0pp (p=0.059) at 1% labeled &mdash; not significant at &alpha;=0.05.</div>
 </div>
 
 <h3>4.4 DLJ Mislabel Detection</h3>
 
 <div class="chart-container">
-<img src="jepa/jepa_chart_4.png" alt="DLJ AUROC by mislabel rate">
+<img src="jepa_chart_4.png" alt="DLJ AUROC by mislabel rate">
 <div class="chart-caption">Realistic CIFAR-10N proxy: class overlap, confused pairs, heterogeneous variance. Simulated embeddings. 10 seeds.</div>
 </div>
 
@@ -273,12 +273,12 @@
 <h2>5. Boundaries Defined</h2>
 
 <div class="chart-container">
-<img src="jepa/jepa_chart_5.png" alt="Boundaries defined">
+<img src="jepa_chart_5.png" alt="Boundaries defined">
 <div class="chart-caption">Six mechanisms characterized against baselines. All simulated.</div>
 </div>
 
 <div class="chart-container" style="margin-top: 1.5rem;">
-<img alt="Conservation law tradeoff and RGI mechanism map" src="jepa/jepa_chart_6.jpg" />
+<img alt="Conservation law tradeoff and RGI mechanism map" src="jepa_chart_6.jpg" />
 <div class="chart-caption">Left: the conservation law (&#x3B1;&middot;q&middot;V &ge; &#x3B8;<sub>min</sub>) &mdash; mechanism complexity consumes verification budget, so realized decision quality drops even when scorer quality rises. Right: mechanism map plotting quality gain vs cost under the conservation constraint. Entity Memory (+0.79&ndash;1.00 R&sup2;, O(1)) dominates; JEPA-family mechanisms land in the penalty zone. All simulated.</div>
 </div>
 
