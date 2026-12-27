@@ -1,4 +1,4 @@
-<!-- RGI-JUDGMENT-EVALS v8 | 2026-12-27 -->
+<!-- RGI-JUDGMENT-EVALS v10 | 2026-12-27 -->
 <title>Judgment Evals</title>
 <meta name="description" content="Plug learning into your existing eval pipeline. Every verified correction compounds.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -122,9 +122,9 @@ img { max-width: 100%; }
 .cap-card p { color: var(--ink2); font-size: .93rem; }
 
 /* Getting started */
-.start-steps { counter-reset: s; margin-top: 24px; }
-.start-step { display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.start-step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 900; }
+.start-steps { list-style: none; counter-reset: s; margin-top: 24px; padding: 0; }
+.start-step { display: flex; gap: 16px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.start-step::before { counter-increment: s; content: counter(s); display: flex; align-items: center; justify-content: center; min-width: 36px; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 900; flex-shrink: 0; }
 .start-step h3 { font-size: 1rem; margin-bottom: 2px; }
 .start-step p { color: var(--ink2); font-size: .93rem; }
 .start-step code { background: var(--surface2); padding: 2px 8px; border-radius: 6px; font-size: .88rem; }
@@ -262,12 +262,12 @@ footer a { margin-right: 16px; }
       <h2>Get started in 5 minutes</h2>
       <p>Three steps from zero to a learning evaluator.</p>
     </div>
-    <div class="start-steps">
-      <div class="start-step"><div></div><div><h3>Install the SDK</h3><p><code>pip install graph-attention-engine[hosted]</code></p></div></div>
-      <div class="start-step"><div></div><div><h3>Get your free API key</h3><p>Sign up at <a href="https://dlj.dakshineshwari.net/jm/brain/">dlj.dakshineshwari.net/jm/brain</a> &mdash; free tier, 10K eval decisions/month, no credit card.</p>
-<div class="screenshot"><img src="screenshots_je/je_01_registration.png" alt="Enterprise Brain registration screen showing API key input and Register link" loading="lazy"><div class="screenshot-caption">JE runs on Judgment Memory &mdash; the same infrastructure as Enterprise Brain. Register here for a free API key.</div></div></div></div>
-      <div class="start-step"><div></div><div><h3>Score, verify, learn</h3><p>Create a space, score eval decisions with factors, verify outcomes. The scorer improves with every correction. See the <a href="#quickstart">quickstart code</a> below.</p></div></div>
-    </div>
+    <ol class="start-steps">
+      <li class="start-step"><h3>Install the SDK</h3><p><code>pip install graph-attention-engine[hosted]</code></p></li>
+      <li class="start-step"><h3>Get your free API key</h3><p>Sign up at <a href="https://dlj.dakshineshwari.net/jm/brain/">dlj.dakshineshwari.net/jm/brain</a> &mdash; free tier, 10K eval decisions/month, no credit card.</p></li>
+      <li class="start-step"><h3>Score, verify, learn</h3><p>Create a space, score eval decisions with factors, verify outcomes. The scorer improves with every correction. See the <a href="#quickstart">quickstart code</a> below.</p></li>
+    </ol>
+    <div class="screenshot" style="margin-top:24px"><img src="screenshots_je/je_01_registration.png" alt="Enterprise Brain registration screen showing API key input and Register link" loading="lazy"><div class="screenshot-caption">JE runs on Judgment Memory &mdash; the same infrastructure as Enterprise Brain. Register here for a free API key.</div></div>
   </section>
 
   <!-- Quickstart -->
