@@ -1,4 +1,4 @@
-<!-- RGI-JUDGMENT-EVALS v14 | 2026-12-28 -->
+<!-- RGI-JUDGMENT-EVALS v15 | 2026-12-29 -->
 <title>Judgment Evals</title>
 <meta name="description" content="Plug learning into your existing eval pipeline. Every verified correction compounds.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -194,6 +194,7 @@ footer a { margin-right: 16px; }
       <a href="#pricing">Pricing</a>
       <a href="#agents">Agents</a>
       <a href="#cicd">CI/CD</a>
+      <a href="#dashboard">Dashboard</a>
       <a href="https://rgi.dakshineshwari.net/evals/">Research</a>
     </div>
   </nav>
@@ -211,6 +212,7 @@ footer a { margin-right: 16px; }
           <a class="btn btn-primary" href="#start">Get started &rarr;</a>
           <a class="btn btn-secondary" href="#quickstart">See the code</a>
           <a class="btn btn-secondary" href="https://colab.research.google.com/drive/18KgccfIWcgqteSIHwE7_2M5jSUCJxvpr?usp=sharing" style="font-size:.85rem">Try the Colab &rarr;</a>
+          <a class="btn btn-secondary" href="#dashboard" style="font-size:.85rem">See the dashboard</a>
         </div>
       </div>
       <div class="hero-card">
@@ -344,7 +346,7 @@ footer a { margin-right: 16px; }
       </div>
     </div>
 
-    <p style="margin-top:20px;color:var(--ink2)"><strong>That&rsquo;s the whole integration.</strong> Your API key is free &mdash; <a href="https://dlj.dakshineshwari.net/jm/brain/">get one here</a> (10K eval decisions/month, no credit card). For the full product &mdash; dashboards, expert panels, entity tracking &mdash; see <a href="https://rgi.dakshineshwari.net/jm-eb/">Enterprise Brain</a>.</p>
+    <p style="margin-top:20px;color:var(--ink2)"><strong>That&rsquo;s the whole integration.</strong> The script also generates an interactive results dashboard (see below). Your API key is free &mdash; <a href="https://dlj.dakshineshwari.net/jm/brain/">get one here</a> (10K eval decisions/month, no credit card). For the full product &mdash; dashboards, expert panels, entity tracking &mdash; see <a href="https://rgi.dakshineshwari.net/jm-eb/">Enterprise Brain</a>.</p>
   </section>
 
   <!-- What you can do -->
@@ -368,6 +370,48 @@ footer a { margin-right: 16px; }
   <!-- Eval Agents (EXT-1) -->
   <section class="w section" id="agents">
     <div class="section-head">
+
+  <!-- Results Dashboard -->
+  <section class="w section" id="dashboard">
+    <div class="section-head">
+      <h2>Inspect every run in the results dashboard</h2>
+      <p>The quickstart generates a self-contained interactive report. Six tabs, no server required.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+      <div class="proof-card" style="text-align:left">
+        <div style="font-size:2.4rem;font-weight:700;color:var(--accent);letter-spacing:-.03em">+12.4 pp</div>
+        <div style="color:var(--ink2);margin-top:4px">Learned vs cold accuracy delta</div>
+        <div style="margin-top:12px;font-size:.9rem;color:var(--ink3)">97 paired decisions &middot; 3/3 gates open &middot; 45 learned correct vs 33 cold</div>
+      </div>
+      <div class="proof-card" style="text-align:left">
+        <div style="font-size:1.1rem;font-weight:600;margin-bottom:8px">Six interactive tabs</div>
+        <div style="font-size:.9rem;color:var(--ink2);line-height:1.6">
+          <strong>Overview</strong> &mdash; hero delta, gate status, paired counts<br>
+          <strong>Cases</strong> &mdash; sortable table, every decision inspectable<br>
+          <strong>Factors</strong> &mdash; per-case input signals as bars<br>
+          <strong>Conservation</strong> &mdash; timeline slider, replay gate transitions<br>
+          <strong>Learning Curve</strong> &mdash; inline SVG, learned vs cold<br>
+          <strong>Integrate</strong> &mdash; code snippets, Colab link, CI/CD
+        </div>
+      </div>
+    </div>
+    <div class="screenshot" style="margin-top:24px">
+      <img src="screenshots_je/je_dashboard_overview.png" alt="JE Results Dashboard showing +12.4pp delta, 97 paired cases, 3/3 gates open, with six interactive tabs" loading="lazy">
+      <div class="screenshot-caption">Overview tab &mdash; the hero stat from your actual run. Click any tab to drill into cases, factors, conservation checkpoints, or the learning curve.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px">
+      <div class="screenshot">
+        <img src="screenshots_je/je_dashboard_conservation.png" alt="Conservation tab showing timeline slider with 4 checkpoints, gates transitioning from 0/3 closed to 3/3 open" loading="lazy">
+        <div class="screenshot-caption">Conservation tab &mdash; drag the slider to replay gate transitions</div>
+      </div>
+      <div class="screenshot">
+        <img src="screenshots_je/je_dashboard_curve.png" alt="Learning Curve tab showing inline SVG with learned accuracy diverging from cold baseline after ~25 decisions" loading="lazy">
+        <div class="screenshot-caption">Learning Curve &mdash; learned (teal) vs cold (gray), same cases</div>
+      </div>
+    </div>
+    <p style="margin-top:16px;color:var(--ink2)">The dashboard is generated by <code>je_quickstart.py</code> after every run. No server, no login &mdash; open the HTML file in any browser. Dark mode included.</p>
+  </section>
+
       <h2>Register your agents</h2>
       <p>Named, versioned agents with warm-start on version change. Score and verify through the agent, not the raw space.</p>
     </div>
