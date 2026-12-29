@@ -1,6 +1,6 @@
-<!-- RGI-JUDGMENT-EVALS v16 | 2026-12-29 -->
+<!-- RGI-JUDGMENT-EVALS v20 | 2026-12-29 -->
 <title>Judgment Evals</title>
-<meta name="description" content="Plug learning into your existing eval pipeline. Every verified correction compounds.">
+<meta name="description" content="AI evaluation platform — outsource what costs $2M to build. Two API calls, conservation-bounded learning, CI gate.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root {
@@ -189,6 +189,7 @@ footer a { margin-right: 16px; }
   <nav class="nav">
     <a class="nav-brand" href="https://rgi.dakshineshwari.net">RGI <span style="color:var(--ink3);font-weight:400">/ Judgment Evals</span></a>
     <div class="nav-links">
+      <a href="#platform">Platform</a>
       <a href="#start">Get started</a>
       <a href="#quickstart">Quickstart</a>
       <a href="#pricing">Pricing</a>
@@ -205,14 +206,13 @@ footer a { margin-right: 16px; }
   <section class="w hero" style="border-top:none">
     <div class="hero-grid">
       <div>
-        <div class="hero-eyebrow">Evaluation infrastructure that learns</div>
+        <div class="hero-eyebrow">Your AI evaluation platform</div>
         <h1>Judgment Evals</h1>
-        <p class="hero-sub">Your eval pipeline scores the same way on day 90 as day 1. Judgment Evals plugs a learning layer into your existing stack. Every verified correction makes the scorer more accurate. Conservation-bounded: it cannot regress.</p>
+        <p class="hero-sub">Building an AI evaluation platform in-house costs $2M+ and a year. Judgment Evals is that platform. <strong>Developers:</strong> add learning to your evaluator in an afternoon. <strong>Enterprise teams:</strong> stop building eval infrastructure and start using it.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#start">Get started &rarr;</a>
           <a class="btn btn-secondary" href="#quickstart">See the code</a>
           <a class="btn btn-secondary" href="https://colab.research.google.com/drive/18KgccfIWcgqteSIHwE7_2M5jSUCJxvpr?usp=sharing" style="font-size:.85rem">Try the Colab &rarr;</a>
-          <a class="btn btn-secondary" href="#dashboard" style="font-size:.85rem">See the dashboard</a>
         </div>
       </div>
       <div class="hero-card">
@@ -259,6 +259,39 @@ footer a { margin-right: 16px; }
         <text transform="translate(14 250) rotate(-90)" fill="var(--ink3)" font-size="13">Accuracy %</text>
       </svg>
       <div class="chart-caption">Crossover at ~25 decisions. Five-seed average. Synthetic learning comparison.</div>
+    </div>
+  </section>
+
+
+  <!-- Platform Architecture -->
+  <section class="w section" id="platform">
+    <div class="section-head">
+      <h2>The platform between your agents and your tools</h2>
+      <p>You bring your agents. You keep your frameworks. Judgment Evals is the decision-learning engine in between.</p>
+    </div>
+    <div class="screenshot" style="margin-top:0">
+      <img src="screenshots_je/je_platform_arch.jpg" alt="Judgment Evals architecture: your agents feed evaluations into the platform (Score API, Verify API, Conservation Gate, Agent Registry, CI/CD Gate, Results Dashboard), which connects to your existing frameworks (LangSmith, Braintrust, Weave, Custom REST) via callback adapters" loading="lazy">
+    </div>
+    <div style="margin-top:24px;padding:20px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface2)">
+      <div style="font-weight:600;margin-bottom:12px">Map the diagram to your code</div>
+      <div style="font-size:.88rem;color:var(--ink2);line-height:1.8">
+        <strong>Score API</strong> &rarr; SDK: <code>jm.score(category, factors, entity_id)</code> / REST: <code>POST /v1/spaces/{id}/score</code><br>
+        <strong>Verify API</strong> &rarr; SDK: <code>jm.verify(receipt_id, evidence_id, action)</code> / REST: <code>POST /v1/spaces/{id}/verify</code><br>
+        <strong>Conservation Gate</strong> &rarr; SDK: <code>jm.jev()</code> / REST: <code>GET /v1/spaces/{id}/gate</code> &mdash; &alpha;&middot;q&middot;V &ge; 23.53<br>
+        <strong>Agent Registry</strong> &rarr; REST: <code>POST /v1/eval-agents</code> &mdash; versioned, warm-start between versions<br>
+        <strong>CI/CD Gate</strong> &rarr; CLI: <code>je-eval --space-id $ID --min-delta 5</code> / GitHub Action<br>
+        <strong>Results Dashboard</strong> &rarr; <code>python je_quickstart.py</code> &mdash; generates self-contained HTML with 6 tabs
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+      <div style="padding:16px;border-radius:var(--radius);border:1px solid var(--line)">
+        <div style="font-weight:600;margin-bottom:4px;font-size:.9rem">Individual developer</div>
+        <div style="font-size:.85rem;color:var(--ink2)"><code>pip install</code>, two API calls, free tier (10K decisions/month). Add learning to your evaluator in an afternoon. No servers, no ops, no maintenance.</div>
+      </div>
+      <div style="padding:16px;border-radius:var(--radius);border:1px solid var(--line)">
+        <div style="font-weight:600;margin-bottom:4px;font-size:.9rem">Enterprise team</div>
+        <div style="font-size:.85rem;color:var(--ink2)">A major financial services firm is hiring a senior engineering leader just to build this internally. That role alone costs $300&ndash;500K fully loaded &mdash; before the team, the infrastructure, and the first year of iteration. JE delivers the same capability &mdash; versioned agents, CI gating, conservation-bounded learning, audit trail &mdash; as a managed service. Your team ships product instead of building infrastructure.</div>
+      </div>
     </div>
   </section>
 
@@ -323,7 +356,7 @@ footer a { margin-right: 16px; }
     <div class="screenshot" style="margin-top:20px"><img src="screenshots_je/je_02_terminal_output.png" alt="Terminal showing 24 passed verification checks including create_space, score, verify, JEV, and batch operations" loading="lazy"><div class="screenshot-caption">All 24 API checks pass against the live endpoint</div></div>
 
     <div class="code-block" style="margin-top:20px">
-      <div class="code-header"><span>Python</span> With LangChain / any eval framework</div>
+      <div class="code-header"><span>Python</span> With LangSmith / any eval framework</div>
       <div class="code-body"><pre><span class="tk-kw">from</span> <span class="tk-var">graph_attention_engine.hosted</span> <span class="tk-kw">import</span> <span class="tk-fn">JMClient</span>
 
 <span class="tk-cm"># Works with any eval framework — LangSmith, Braintrust, custom.</span>
@@ -360,10 +393,14 @@ footer a { margin-right: 16px; }
       <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">!</span> Catch regressions before they ship</h3><p>Conservation law guarantees the scorer cannot get worse. If a category degrades, the gate closes and flags it &mdash; automatically.</p></div>
       <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&Delta;</span> Compare learned vs. cold accuracy</h3><p>JEV (Judgment Eval Value) pairs every scored decision with what a cold scorer would have said. See exactly how much learning helped.</p></div>
       <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&check;</span> Learn from expert corrections</h3><p>Human reviewers confirm or override recommendations. Each correction is signed evidence that the scorer uses to improve.</p></div>
-      <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&harr;</span> Add to LangSmith, Braintrust, or custom</h3><p>JE works alongside any eval framework. Add the callback or call the REST API &mdash; your pipeline stays the same.</p></div>
+      <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&harr;</span> Works with LangSmith, Braintrust, Weave</h3><p>Wrap your existing evaluator &mdash; two lines. LangSmith: <code>from gae.integrations.langsmith import JudgmentEvaluator</code>, then pass it to <code>evaluate()</code>. Your eval pipeline stays the same. JE adds verified learning underneath. Braintrust adapter and REST API for everything else.</p></div>
       <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&#9881;</span> Register named agents</h3><p>Version your eval agents. Each version warm-starts from learned centroids &mdash; v2.1 starts where v2.0 finished. <a href="#agents">See how &rarr;</a></p></div>
       <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&#9632;</span> Gate your CI pipeline</h3><p>Block deploys when eval accuracy drops below your threshold. GitHub Action or CLI &mdash; one line. <a href="#cicd">See the YAML &rarr;</a></p></div>
       <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&uarr;</span> Scale to Enterprise Brain when ready</h3><p>JE runs on Judgment Memory (JM), the same infrastructure behind <a href="https://rgi.dakshineshwari.net/jm-eb/">Enterprise Brain</a>. Upgrade when you need dashboards, entity tracking, and expert panels.</p></div>
+    </div>
+    <div style="margin-top:32px;padding:24px;border-radius:var(--radius);background:var(--surface2);border:1px solid var(--line)">
+      <div style="font-weight:600;margin-bottom:8px">Who this is for</div>
+      <div style="font-size:.9rem;color:var(--ink2);line-height:1.6">Two audiences, one platform. Developers who want learning in their eval pipeline &mdash; two calls, free tier, done by lunch. And enterprise teams who need evaluation infrastructure but cannot justify the headcount. Building an eval platform in-house means a dedicated team, 12+ months, and ongoing maintenance. Outsourcing it to JE means API keys today, conservation-bounded learning this week, and a CI gate blocking regressions by next deploy.</div>
     </div>
   </section>
 
@@ -507,7 +544,7 @@ footer a { margin-right: 16px; }
       <h2>Fits the stack you already run</h2>
     </div>
     <div class="int-grid">
-      <div class="int-card"><h3>LangChain</h3><p>Wrap JMClient in your chain callback.</p><code>jm.score(...) in your callback</code></div>
+      <div class="int-card"><h3>LangSmith</h3><p>Wrap JMClient in your chain callback.</p><code>jm.score(...) in your callback</code></div>
       <div class="int-card"><h3>Direct REST</h3><p>Score and verify from any language over HTTPS.</p><code>POST /v1/spaces/{id}/score</code></div>
       <div class="int-card"><h3>Python SDK</h3><p>Typed client, context manager, full API.</p><code>pip install graph-attention-engine[hosted]</code></div>
       <div class="int-card"><h3>Your eval stack</h3><p>Works with LangSmith, Braintrust, and custom pipelines.</p><code>Same factors. New feedback loop.</code></div>
