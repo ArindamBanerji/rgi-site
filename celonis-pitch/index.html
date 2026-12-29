@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RGI for Celonis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #FAFBFC; --bg-card: #FFFFFF; --fg: #1A1D23; --fg-muted: #5A6270; --fg-subtle: #8B95A5;
+  --celonis-teal: #00B4D8; --celonis-teal-light: #E6F9FC;
+  --rgi-blue: #2563EB; --rgi-blue-light: #EEF4FF;
+  --accent-dark: #0F172A; --border: #E5E8ED; --border-light: #F0F2F5; --neutral-fill: #F4F5F7;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06); --shadow-lg: 0 4px 16px rgba(0,0,0,0.08);
+  --radius: 12px; --radius-sm: 8px;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --green: #059669; --red: #DC2626; --amber: #D97706;
+  --before-bg: #FFF7ED; --before-border: #F97316;
+  --after-bg: #EEF4FF; --after-border: #2563EB;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F1117; --bg-card: #1A1D25; --fg: #E8ECF1; --fg-muted: #9AA3B2; --fg-subtle: #6B7585;
+  --celonis-teal-light: #0A2A30; --rgi-blue-light: #111A2E;
+  --accent-dark: #E8ECF1; --border: #2A2E38; --border-light: #22262F; --neutral-fill: #1E2129;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3); --shadow-lg: 0 4px 16px rgba(0,0,0,0.4);
+  --green: #34D399; --red: #F87171; --amber: #FBBF24;
+  --before-bg: #1E1710; --before-border: #F97316;
+  --after-bg: #111A2E; --after-border: #2563EB;
+  color-scheme: dark;
+}}
+:root[data-theme="dark"] {
+  --bg: #0F1117; --bg-card: #1A1D25; --fg: #E8ECF1; --fg-muted: #9AA3B2; --fg-subtle: #6B7585;
+  --celonis-teal-light: #0A2A30; --rgi-blue-light: #111A2E;
+  --accent-dark: #E8ECF1; --border: #2A2E38; --border-light: #22262F; --neutral-fill: #1E2129;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3); --shadow-lg: 0 4px 16px rgba(0,0,0,0.4);
+  --green: #34D399; --red: #F87171; --amber: #FBBF24;
+  --before-bg: #1E1710; --before-border: #F97316;
+  --after-bg: #111A2E; --after-border: #2563EB;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 960px; margin: 0 auto; padding-block: 2rem; }
+
+.hero { text-align: center; padding: 3rem 1rem 2rem; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px;
+  background: var(--rgi-blue-light); border: 1px solid var(--rgi-blue); border-radius: 20px;
+  font-size: 13px; font-weight: 600; color: var(--rgi-blue); letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rgi-blue); }
+.hero h1 { font-family: var(--font-display); font-size: clamp(2.25rem, 5.5vw, 3.25rem); font-weight: 700;
+  line-height: 1.12; color: var(--fg); margin: 0 0 0.75rem; text-wrap: balance; }
+.hero h1 .teal { color: var(--celonis-teal); }
+.hero .subtitle { font-size: 1.15rem; color: var(--fg-muted); max-width: 640px; margin: 0 auto 2.5rem; }
+
+.linda-frame { margin: 0 0 2rem; }
+.linda-frame img { width: 100%; display: block; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.linda-bridge { text-align: center; margin: 1.5rem 0 2.5rem; }
+.linda-bridge p { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--fg); max-width: 640px; margin: 0 auto 0.5rem; text-wrap: balance; }
+.linda-bridge .sub { font-size: 0.9rem; color: var(--fg-muted); font-family: var(--font-body); font-weight: 400; }
+
+.flow-graphic { margin: 0 0 3rem; }
+.flow-panels { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: stretch; }
+@media (max-width: 700px) { .flow-panels { grid-template-columns: 1fr; } }
+.flow-panel { border-radius: var(--radius); padding: 1.75rem 1.5rem; }
+.flow-panel.today { background: var(--before-bg); border: 2px solid var(--before-border); }
+.flow-panel.tomorrow { background: var(--after-bg); border: 2px solid var(--after-border); }
+.flow-panel .panel-label { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.flow-panel.today .panel-label { color: var(--before-border); }
+.flow-panel.tomorrow .panel-label { color: var(--after-border); }
+.flow-panel .panel-headline { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin: 0 0 1.25rem; }
+.flow-step { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 1rem; }
+.flow-step:last-child { margin-bottom: 0; }
+.flow-icon { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+.today .flow-icon { background: rgba(249,115,22,0.15); color: var(--before-border); }
+.tomorrow .flow-icon { background: rgba(37,99,235,0.15); color: var(--after-border); }
+.flow-step .step-text { font-size: 0.85rem; color: var(--fg-muted); line-height: 1.4; padding-top: 5px; }
+.flow-step .step-text strong { color: var(--fg); }
+.flow-arrow-col { display: flex; align-items: center; justify-content: center; padding: 0 0.75rem; }
+@media (max-width: 700px) { .flow-arrow-col { padding: 1rem 0; } .flow-arrow-col svg { transform: rotate(90deg); } }
+.flow-outcome { margin-top: 1.25rem; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; text-align: center; }
+.today .flow-outcome { background: rgba(249,115,22,0.1); color: var(--before-border); border: 1px dashed var(--before-border); }
+.tomorrow .flow-outcome { background: rgba(37,99,235,0.1); color: var(--after-border); border: 1px solid var(--after-border); }
+
+/* Unlocks */
+.unlocks { margin: 0 0 2.5rem; }
+.unlocks-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; text-align: center; margin-bottom: 1.25rem; }
+.unlock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 700px) { .unlock-grid { grid-template-columns: 1fr; } }
+.unlock-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; display: flex; gap: 12px; align-items: flex-start; }
+.unlock-icon { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--rgi-blue-light); color: var(--rgi-blue); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; }
+.unlock-text { min-width: 0; }
+.unlock-label { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; color: var(--fg); margin-bottom: 0.3rem; }
+.unlock-before { font-size: 0.8rem; color: var(--before-border); margin-bottom: 0.2rem; }
+.unlock-after { font-size: 0.8rem; color: var(--after-border); font-weight: 500; }
+
+.chapter { margin-bottom: 3.5rem; }
+.chapter-num { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rgi-blue); margin-bottom: 0.4rem; }
+.chapter h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem; text-wrap: balance; }
+.chapter .scene-line { font-size: 0.95rem; color: var(--fg-muted); font-style: italic; margin-bottom: 1.25rem; max-width: 720px; }
+.chapter p { color: var(--fg-muted); max-width: 720px; margin-bottom: 1rem; }
+
+.screenshot { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); overflow: hidden; margin: 1.5rem 0; }
+.screenshot img { width: 100%; display: block; }
+.screenshot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+@media (max-width: 700px) { .screenshot-pair { grid-template-columns: 1fr; } }
+.screenshot-pair .screenshot { margin: 0; }
+.shot-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 16px 0; }
+.shot-before { color: var(--before-border); }
+.shot-after { color: var(--after-border); }
+
+.callout { background: var(--rgi-blue-light); border-left: 3px solid var(--rgi-blue); padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.85rem; color: var(--fg-muted); margin: 1.25rem 0; }
+
+.narrator { background: var(--neutral-fill); border-radius: var(--radius-sm); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+.narrator .who { font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg-subtle); margin-bottom: 0.5rem; }
+.narrator p { font-size: 0.9rem; color: var(--fg-muted); margin: 0; }
+
+/* Gate callout — the strongest selling point */
+.gate-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+@media (max-width: 640px) { .gate-pair { grid-template-columns: 1fr; } }
+.gate-box { border-radius: var(--radius-sm); padding: 1.25rem; }
+.gate-box.gate-red { background: #FEF2F2; border: 2px solid var(--red); }
+.gate-box.gate-green { background: #F0FDF4; border: 2px solid var(--green); }
+.gate-box .gate-title { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+.gate-red .gate-title { color: var(--red); }
+.gate-green .gate-title { color: var(--green); }
+.gate-box .gate-stats { font-size: 0.82rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.gate-box .gate-note { font-size: 0.82rem; color: var(--fg-muted); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 2rem 0 3rem; }
+.stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; text-align: center; }
+.stat-card .number { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
+.stat-card .label { font-size: 0.8rem; color: var(--fg-muted); margin-top: 4px; }
+.stat-card .source { font-size: 0.7rem; color: var(--fg-subtle); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.divider { border: none; border-top: 1px solid var(--border-light); margin: 3rem 0; }
+.section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rgi-blue); margin-bottom: 0.5rem; }
+
+.comp-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.85rem; }
+.comp-table th { background: var(--neutral-fill); padding: 10px 16px; text-align: left; font-weight: 600; color: var(--fg); border-bottom: 2px solid var(--border); font-size: 0.8rem; }
+.comp-table td { padding: 10px 16px; border-bottom: 1px solid var(--border-light); color: var(--fg-muted); vertical-align: top; }
+.comp-table tr:last-child td { border-bottom: none; }
+
+/* What RGI adds — card grid */
+.adds-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+@media (max-width: 640px) { .adds-grid { grid-template-columns: 1fr; } }
+.adds-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.5rem; position: relative; overflow: hidden; }
+.adds-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.adds-card:nth-child(1)::before { background: var(--celonis-teal); }
+.adds-card:nth-child(2)::before { background: #A78BFA; }
+.adds-card:nth-child(3)::before { background: var(--amber); }
+.adds-card:nth-child(4)::before { background: var(--green); }
+.adds-card .adds-component { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+.adds-card:nth-child(1) .adds-component { color: var(--celonis-teal); }
+.adds-card:nth-child(2) .adds-component { color: #8B5CF6; }
+.adds-card:nth-child(3) .adds-component { color: var(--amber); }
+.adds-card:nth-child(4) .adds-component { color: var(--green); }
+.adds-card .adds-does { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.75rem; }
+.adds-card .adds-rgi { font-size: 0.85rem; color: var(--fg); font-weight: 500; }
+
+.deploy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+@media (max-width: 640px) { .deploy-grid { grid-template-columns: 1fr; } }
+.deploy-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; }
+.deploy-card h4 { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; margin: 0 0 0.5rem; }
+.deploy-card p { font-size: 0.82rem; color: var(--fg-muted); margin: 0 0 0.25rem; }
+.deploy-card .mono { font-family: monospace; font-size: 0.78rem; color: var(--fg-subtle); }
+
+.code-section { margin: 2rem 0 1.5rem; }
+.code-section h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin: 0 0 1rem; }
+.code-steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+@media (max-width: 800px) { .code-steps { grid-template-columns: 1fr; } }
+.code-card { background: var(--accent-dark); border-radius: var(--radius-sm); padding: 1.25rem; overflow: hidden; }
+.code-card .code-step-label { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.code-card:nth-child(1) .code-step-label { color: var(--celonis-teal); }
+.code-card:nth-child(2) .code-step-label { color: #A78BFA; }
+.code-card:nth-child(3) .code-step-label { color: var(--green); }
+.code-card pre { margin: 0; font-size: 12px; line-height: 1.55; color: #E8ECF1; white-space: pre-wrap; word-break: break-word; font-family: 'Menlo', 'Consolas', monospace; }
+.code-card pre .comment { color: #6B7585; }
+.code-card pre .kw { color: #A78BFA; }
+.code-card pre .str { color: #34D399; }
+.code-card pre .res { color: #FBBF24; }
+
+.surface-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+@media (max-width: 640px) { .surface-map { grid-template-columns: 1fr; } }
+.stage { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; }
+.stage.current { border-color: var(--rgi-blue); background: var(--rgi-blue-light); }
+.stage-label { font-family: var(--font-display); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.25rem; }
+.stage-desc { font-size: 0.8rem; color: var(--fg-muted); margin-bottom: 0.75rem; }
+.stage-interface { font-size: 0.75rem; color: var(--fg-subtle); font-family: monospace; }
+
+.value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+@media (max-width: 640px) { .value-grid { grid-template-columns: 1fr; } }
+.value-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.5rem; }
+.value-card .tier-label { font-family: var(--font-display); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+.value-card .tier-label.current { color: var(--green); }
+.value-card .tier-label.future { color: var(--fg-subtle); }
+.value-card .val-line { font-size: 0.85rem; color: var(--fg-muted); margin-bottom: 0.5rem; }
+.value-card .val-total { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--fg); margin-top: 0.75rem; }
+
+.ask { background: var(--accent-dark); color: #fff; border-radius: var(--radius); padding: 2.5rem; text-align: center; margin: 3rem 0 2rem; }
+.ask h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; margin: 0 0 1rem; color: #fff; }
+.ask p { color: rgba(255,255,255,0.75); max-width: 560px; margin: 0 auto 1.5rem; }
+.ask .contact { font-size: 0.95rem; color: rgba(255,255,255,0.9); }
+.ask .contact a { color: var(--celonis-teal); text-decoration: none; }
+
+.footer { text-align: center; padding: 2rem 0; font-size: 0.8rem; color: var(--fg-subtle); border-top: 1px solid var(--border-light); }
+.next-up { font-size: 0.82rem; color: var(--fg-muted); margin-bottom: 0.75rem; }
+
+/* Story flow — horizontal invoice timeline */
+.story-flow { margin: 1.5rem 0 2.5rem; }
+.story-flow-label { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rgi-blue); margin-bottom: 1rem; }
+.story-flow-label span { color: var(--fg-subtle); font-weight: 500; letter-spacing: 0; text-transform: none; margin-left: 0.5em; }
+.invoice-track { display: flex; gap: 0; align-items: stretch; overflow-x: auto; padding-bottom: 4px; }
+.inv-node { flex: 1; min-width: 140px; position: relative; padding: 1rem 0.75rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); text-align: center; }
+.inv-node + .inv-node { margin-left: -1px; }
+.inv-node.recurred { border-color: var(--amber); background: #FFFBEB; }
+.inv-node.hero { border-color: var(--rgi-blue); border-width: 2px; background: var(--rgi-blue-light); }
+.inv-node.hold { border-style: dashed; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .inv-node.recurred { background: #1E1A10; } :root:not([data-theme="light"]) .inv-node.hero { background: var(--rgi-blue-light); } }
+:root[data-theme="dark"] .inv-node.recurred { background: #1E1A10; }
+:root[data-theme="dark"] .inv-node.hero { background: var(--rgi-blue-light); }
+.inv-id { font-family: monospace; font-size: 0.7rem; color: var(--fg-subtle); margin-bottom: 0.25rem; }
+.inv-action { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; color: var(--fg); margin-bottom: 0.4rem; }
+.inv-badge { display: inline-block; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.03em; }
+.inv-badge.voided { background: rgba(217,119,6,0.15); color: var(--amber); }
+.inv-badge.open { background: var(--neutral-fill); color: var(--fg-subtle); }
+.inv-badge.confirmed { background: rgba(5,150,105,0.12); color: var(--green); }
+.inv-arrow { flex-shrink: 0; display: flex; align-items: center; padding: 0 2px; color: var(--fg-subtle); font-size: 1.1rem; }
+.story-punchline { margin-top: 1rem; font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--fg); text-align: center; text-wrap: balance; }
+.story-punchline .sub { font-size: 0.82rem; color: var(--fg-muted); font-weight: 400; font-family: var(--font-body); margin-top: 0.3rem; }
+
+/* Landscape table */
+.landscape { margin: 2rem 0; }
+.landscape h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin: 0 0 0.75rem; }
+.ls-grid { display: grid; grid-template-columns: 1.2fr repeat(4, 1fr); gap: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; font-size: 0.78rem; }
+@media (max-width: 700px) { .ls-grid { font-size: 0.72rem; } }
+.ls-cell { padding: 10px 12px; border-bottom: 1px solid var(--border-light); color: var(--fg-muted); }
+.ls-cell:not(:last-child) { border-right: 1px solid var(--border-light); }
+.ls-head { background: var(--neutral-fill); font-weight: 600; color: var(--fg); font-family: var(--font-display); }
+.ls-row-head { font-weight: 600; color: var(--fg); font-size: 0.75rem; }
+.ls-cell .check { color: var(--green); font-weight: 700; }
+.ls-cell .dash { color: var(--fg-subtle); }
+.ls-cell .partial { color: var(--amber); }
+
+/* Math hint */
+.math-box { background: var(--neutral-fill); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin: 1rem 0; font-size: 0.85rem; }
+.math-box .formula { font-family: 'Menlo','Consolas',monospace; font-size: 0.9rem; color: var(--fg); margin-bottom: 0.4rem; }
+.math-box .explain { color: var(--fg-muted); font-size: 0.8rem; }
+
+/* Perf chart */
+.perf-chart { margin: 1.5rem 0; }
+.perf-chart h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin: 0 0 0.5rem; }
+.perf-chart .chart-note { font-size: 0.75rem; color: var(--fg-subtle); margin-top: 0.5rem; }
+</style>
+
+
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1><span style="color:var(--rgi-blue)">RGI</span> for <span class="teal">Celonis</span></h1>
+    <p class="subtitle">The verification and earned-autonomy layer for the Context Model — verified outcomes, trust tiers, and a full audit trail for every exception your agents touch.</p>
+  </div>
+
+  <!-- MARIA CHEN — the hook -->
+  <div class="linda-frame">
+    <img src="img/maria_chen.jpg" alt="Maria Chen — Senior AP Analyst. 15 years, 40,000 exceptions. She knew a simple PO mismatch ($120) from a hidden schema cascade ($48,000). The person who knew isn't here anymore.">
+  </div>
+  <div class="linda-bridge">
+    <p>Maria Chen knew which Aster invoices hid $48,000 schema cascades. When she left, the judgment left with her.</p>
+    <p class="sub">The new analyst sees the same queue. Same supplier. Same "price variance" label. Escalates to the buyer. The symptom is treated. It comes back next week. The root cause — a schema change that caused a 9× join fanout — is invisible without the judgment Maria carried.</p>
+  </div>
+
+  <!-- THE SHIFT — visual flow -->
+  <div class="flow-graphic">
+    <div class="flow-panels">
+      <div class="flow-panel today">
+        <div class="panel-label">Today</div>
+        <div class="panel-headline">Celonis shows where the bottleneck is. The resolution judgment isn’t captured.</div>
+        <div class="flow-step">
+          <div class="flow-icon">1</div>
+          <div class="step-text"><strong>Celonis flags the bottleneck</strong> — Aster Industrial, invoice matching, 1.49× slower</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">2</div>
+          <div class="step-text"><strong>Analyst escalates to buyer</strong> — treats the symptom, not the cause</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">3</div>
+          <div class="step-text"><strong>Resolution vanishes</strong> — no record of what worked or why</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">4</div>
+          <div class="step-text"><strong>Same exception, next week</strong> — the cycle repeats</div>
+        </div>
+        <div class="flow-outcome">↻ Symptom treated. Nothing learned.</div>
+      </div>
+
+      <div class="flow-arrow-col">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><path d="M8 20h24M24 12l8 8-8 8" stroke="var(--fg-subtle)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div class="flow-panel tomorrow">
+        <div class="panel-label">With RGI</div>
+        <div class="panel-headline">Every resolution becomes a verified outcome.</div>
+        <div class="flow-step">
+          <div class="flow-icon">1</div>
+          <div class="step-text"><strong>Cross-system evidence</strong> — SAP schema change + pipeline latency + retry pressure. Three systems, one root cause.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">2</div>
+          <div class="step-text"><strong>Engine recommends</strong> — route to master-data owner, not the buyer</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">3</div>
+          <div class="step-text"><strong>Oracle verifies</strong> — reads the event log. Resolution held. No rework. Receipt issued.</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">4</div>
+          <div class="step-text"><strong>Model sharpens</strong> — centroids update. Category earns its own trust level.</div>
+        </div>
+        <div class="flow-outcome">→ Root cause fixed. Judgment retained. Learning transfers.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UNLOCKS — what you can do now that you couldn't before -->
+  <div class="unlocks">
+    <div class="unlocks-title">What RGI unlocks for P2P exception handling on Celonis</div>
+    <div class="unlock-grid">
+      <div class="unlock-item">
+        <div class="unlock-icon">1</div>
+        <div class="unlock-text">
+          <div class="unlock-label">Verified outcomes without a labelling queue</div>
+          <div class="unlock-before">Without RGI: manual labelling or no labels at all</div>
+          <div class="unlock-after">Now: oracle reads the event log — 65.6% on real P2P data (BPI 2019), recurrence-filtered</div>
+        </div>
+      </div>
+      <div class="unlock-item">
+        <div class="unlock-icon">2</div>
+        <div class="unlock-text">
+          <div class="unlock-label">Per-category earned trust</div>
+          <div class="unlock-before">Without RGI: autonomy configured globally by policy</div>
+          <div class="unlock-after">Now: each category earns its own tier — SHADOW (score silently), PROPOSE (recommend to analyst), ACT (bounded automation) — from verified evidence, gated by the Wilson lower bound on agreement</div>
+        </div>
+      </div>
+      <div class="unlock-item">
+        <div class="unlock-icon">3</div>
+        <div class="unlock-text">
+          <div class="unlock-label">Recurrence detection across the resolution history</div>
+          <div class="unlock-before">Without RGI: each case judged independently — symptom fixes count as success</div>
+          <div class="unlock-after">Now: oracle flags when the same supplier + exception type recurs within 30 days</div>
+        </div>
+      </div>
+      <div class="unlock-item">
+        <div class="unlock-icon">4</div>
+        <div class="unlock-text">
+          <div class="unlock-label">Conservation gate — refuses to learn on thin evidence</div>
+          <div class="unlock-before">Without RGI: nothing stops an agent from acting on insufficient evidence</div>
+          <div class="unlock-after">Now: gate closes when coverage or volume is too low — learning paused per category</div>
+        </div>
+      </div>
+      <div class="unlock-item">
+        <div class="unlock-icon">5</div>
+        <div class="unlock-text">
+          <div class="unlock-label">Durable receipts — full audit trail for every decision</div>
+          <div class="unlock-before">Without RGI: no receipt for what was recommended, what happened, or why</div>
+          <div class="unlock-after">Now: every recommendation, every outcome, every model update — auditable and replayable</div>
+        </div>
+      </div>
+      <div class="unlock-item">
+        <div class="unlock-icon">6</div>
+        <div class="unlock-text">
+          <div class="unlock-label">Cross-system root-cause evidence</div>
+          <div class="unlock-before">Without RGI: each system's events graded independently</div>
+          <div class="unlock-after">Now: evidence ranked across systems — schema change + latency spike + retry pressure = one explanation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE SETTER — invoice flow graphic -->
+  <div class="story-flow">
+    <div class="story-flow-label">Follow one supplier through five exceptions <span>Aster Industrial · SUP-AST-01 · P2P price variance</span></div>
+    <div class="invoice-track">
+      <div class="inv-node recurred">
+        <div class="inv-id">AST-001</div>
+        <div class="inv-action">Escalate to buyer</div>
+        <div class="inv-badge voided">Recurred · voided</div>
+      </div>
+      <div class="inv-arrow">→</div>
+      <div class="inv-node recurred">
+        <div class="inv-id">AST-002</div>
+        <div class="inv-action">Escalate to buyer</div>
+        <div class="inv-badge voided">Recurred · voided</div>
+      </div>
+      <div class="inv-arrow">→</div>
+      <div class="inv-node recurred">
+        <div class="inv-id">AST-003</div>
+        <div class="inv-action">Escalate to buyer</div>
+        <div class="inv-badge voided">Recurred · voided</div>
+      </div>
+      <div class="inv-arrow">→</div>
+      <div class="inv-node hold">
+        <div class="inv-id">AST-004</div>
+        <div class="inv-action">Hold</div>
+        <div class="inv-badge open">Open</div>
+      </div>
+      <div class="inv-arrow">→</div>
+      <div class="inv-node hero">
+        <div class="inv-id">AST-005</div>
+        <div class="inv-action">Route to data owner</div>
+        <div class="inv-badge confirmed">✓ Confirmed</div>
+      </div>
+    </div>
+    <div class="story-punchline">Three symptom fixes voided by recurrence. One root-cause fix confirmed by the oracle.<div class="sub">The system finds the schema change behind the invoice mismatch, routes to the master-data owner, and retains the judgment.</div></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Chapter 1: WHERE -->
+  <div class="chapter">
+    <div class="chapter-num">Chapter 1 · Where</div>
+    <h2>Celonis sees the bottleneck. RGI sees deeper.</h2>
+    <p class="scene-line">Aster Industrial: 5 cases from one entity in 10 days. 1.49× slower than the cohort.</p>
+    <p>The left panel reads from your Celonis data model — variants, throughput, exception patterns. That's the Context Model doing its job. The right panel is what RGI adds: 39.3% of outcomes verified after recurrence filtering (symptom fixes voided), 76.7% checkpoint accuracy, 177 verified decisions, and a trust level earned from verified evidence — not configured by an admin.</p>
+    <div class="screenshot">
+      <img src="img/s1_process.jpg" alt="Process Signals screen: Context Model data left, RGI compute layer right">
+    </div>
+    <div class="callout">Something is different about Aster Industrial. But the process data only shows that it's slow — not why.</div>
+  </div>
+
+  <!-- Chapter 2: WHY + conservation gate -->
+  <div class="chapter">
+    <div class="chapter-num">Chapter 2 · Why</div>
+    <h2>No single system sees the root cause.</h2>
+    <p class="scene-line">The evidence comes from three systems. No one analyst has access to all three.</p>
+    <p>SAP schema change MATKL-V2: 9× join fanout, 6 days before the decision. Pipeline latency spike: 10.5×, 4 days before. Retry pressure: 6×, 3 days before. Each signal alone looks like noise. Together, they tell one story — the invoice-matching bottleneck isn't a process problem. It's a schema-change problem.</p>
+    <div class="screenshot">
+      <img src="img/s2_evidence.jpg" alt="Evidence screen: ranked cross-system evidence with source badges, factor signal strength">
+    </div>
+    <div class="callout">Three earlier Aster cases were escalated to buyers; a fourth remained on hold — treating the symptom each time. Evidence points to the MATKL-V2 schema change, not the invoice itself. RGI routes to the master-data owner. Resolution activities like "Route to Data Owner" and "Schema Correction Applied" come from linked master-data workflows or are mapped from your activity table's resolution codes.</div>
+
+    <!-- Conservation gate moment — elevated -->
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:600;margin:2rem 0 0.75rem;">What stops the AI from acting on thin evidence?</h3>
+    <p>Two independent controls. The conservation gate checks whether the system has enough verified evidence in a category to keep learning safely. The trust level checks whether verified agreement is high enough to recommend — bounded by sample size, not raw counts.</p>
+    <div class="math-box">
+      <div class="formula">α · q · V ≥ θ_min &nbsp;&nbsp;→&nbsp;&nbsp; gate opens</div>
+      <div class="explain">α = category coverage share · q = verified agreement rate · V = verified decision count · θ_min = conservation threshold (derived from decision-space size). The gate is a product, not a threshold on any single term — high agreement on few decisions doesn't pass.</div>
+    </div>
+    <div class="gate-pair">
+      <div class="gate-box gate-green">
+        <div class="gate-title">✓ Learning active — price variance</div>
+        <div class="gate-stats">177 verified · 76.7% checkpoint · Gate: open</div>
+        <div class="gate-note">Sufficient verified evidence. Ready for analyst-reviewed recommendations.</div>
+      </div>
+      <div class="gate-box gate-red">
+        <div class="gate-title">⛔ Learning paused — quantity variance</div>
+        <div class="gate-stats">25 verified · 56% agreement · Gate: closed</div>
+        <div class="gate-note">Not enough verified evidence to learn safely. The gate holds until coverage and volume meet the threshold.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 3: Score → Oracle → Learn (the core loop, consolidated) -->
+  <div class="chapter">
+    <div class="chapter-num">Chapter 3 · The Core Loop</div>
+    <h2>Score. Verify. Learn. One invoice, start to finish.</h2>
+    <p class="scene-line">The engine recommends. The oracle waits. Days pass. The event log records what happens.</p>
+    <p>The engine recommends "Route to master-data owner" at 37.2% confidence — five strategies, seven factors. But the receipt is PENDING. No shortcut. The analyst acts on the recommendation. Days later, the oracle reads the event trail: resolution held, no rework, no reversal. Verdict: CONFIRM. The centroid updates. Ledger revision updates.</p>
+    <div class="screenshot-pair">
+      <div class="screenshot">
+        <div class="shot-label shot-before">Score — receipt pending</div>
+        <img src="img/s3_score_before.jpg" alt="Score screen: recommendation issued, receipt PENDING">
+      </div>
+      <div class="screenshot">
+        <div class="shot-label shot-after">Oracle confirms — receipt issued</div>
+        <img src="img/s6_score_after.jpg" alt="Score screen: receipt CONFIRM, Resolution Held">
+      </div>
+    </div>
+    <div class="screenshot-pair">
+      <div class="screenshot">
+        <div class="shot-label shot-before">Learn — awaiting resolution</div>
+        <img src="img/s4_learn_before.jpg" alt="Learn screen: oracle awaiting, conservation gates shown">
+      </div>
+      <div class="screenshot">
+        <div class="shot-label shot-after">Oracle fires — model updates</div>
+        <img src="img/s5_learn_after.jpg" alt="Learn screen: Verdict CONFIRM, centroid change, ledger 403→404">
+      </div>
+    </div>
+    <div class="callout">The oracle doesn't copy what the analyst did — it reads the event trail to verify whether the resolution stuck. Rework or reversal voids the outcome. This is the verified-outcome supply that Prediction Builder, the Orchestration Engine, and agents need.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="number">39.3%</div>
+      <div class="label">Oracle verified (recurrence-filtered)</div>
+      <div class="source">Scenario · symptom fixes voided</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">65.6%</div>
+      <div class="label">BPI 2019 coverage</div>
+      <div class="source">Real P2P data · 5,000 cases</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">76.7%</div>
+      <div class="label">Checkpoint accuracy</div>
+      <div class="source">Scenario · improved after filtering</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">177</div>
+      <div class="label">Verified decisions</div>
+      <div class="source">After recurrence filtering</div>
+    </div>
+  </div>
+
+  <!-- Accuracy trajectory chart -->
+  <div class="perf-chart">
+    <h3>Checkpoint accuracy over verified decisions</h3>
+    <svg viewBox="0 0 600 200" style="width:100%;max-width:600px;display:block;margin:0 auto;" role="img" aria-label="Accuracy trajectory chart showing checkpoint accuracy rising from ~68% to 76.7% over 177 verified decisions">
+      <!-- axes -->
+      <line x1="50" y1="10" x2="50" y2="170" stroke="var(--border)" stroke-width="1"/>
+      <line x1="50" y1="170" x2="580" y2="170" stroke="var(--border)" stroke-width="1"/>
+      <!-- y labels -->
+      <text x="45" y="170" text-anchor="end" fill="var(--fg-subtle)" font-size="10" font-family="Inter,system-ui">0%</text>
+      <text x="45" y="130" text-anchor="end" fill="var(--fg-subtle)" font-size="10" font-family="Inter,system-ui">25%</text>
+      <text x="45" y="90" text-anchor="end" fill="var(--fg-subtle)" font-size="10" font-family="Inter,system-ui">50%</text>
+      <text x="45" y="50" text-anchor="end" fill="var(--fg-subtle)" font-size="10" font-family="Inter,system-ui">75%</text>
+      <text x="45" y="15" text-anchor="end" fill="var(--fg-subtle)" font-size="10" font-family="Inter,system-ui">100%</text>
+      <!-- grid -->
+      <line x1="50" y1="130" x2="580" y2="130" stroke="var(--border-light)" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="50" y1="90" x2="580" y2="90" stroke="var(--border-light)" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <line x1="50" y1="50" x2="580" y2="50" stroke="var(--border-light)" stroke-width="0.5" stroke-dasharray="4,4"/>
+      <!-- majority line -->
+      <line x1="50" y1="90" x2="580" y2="90" stroke="var(--amber)" stroke-width="1" stroke-dasharray="6,3" opacity="0.5"/>
+      <text x="583" y="93" fill="var(--amber)" font-size="9" font-family="Inter,system-ui" opacity="0.7">majority</text>
+      <!-- cold start line -->
+      <line x1="50" y1="130" x2="580" y2="130" stroke="var(--fg-subtle)" stroke-width="0.5" stroke-dasharray="3,6" opacity="0.4"/>
+      <text x="583" y="133" fill="var(--fg-subtle)" font-size="8" font-family="Inter,system-ui" opacity="0.5">cold start</text>
+      <!-- accuracy curve (simplified trajectory: starts ~68%, rises to 76.7%) -->
+      <polyline fill="none" stroke="var(--rgi-blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+        points="80,61 120,59 160,56 200,54 240,52 280,50 320,48 360,47 400,45 440,44 470,43"/>
+      <!-- checkpoint dot -->
+      <circle cx="470" cy="43" r="5" fill="var(--rgi-blue)" stroke="var(--bg-card)" stroke-width="2"/>
+      <text x="478" y="40" fill="var(--rgi-blue)" font-size="10" font-weight="600" font-family="Space Grotesk,system-ui">76.7%</text>
+      <!-- batch RF comparison (dashed, higher) -->
+      <polyline fill="none" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="6,3" stroke-linecap="round"
+        points="80,55 160,42 240,34 320,28 400,24 470,22"/>
+      <text x="478" y="25" fill="var(--green)" font-size="9" font-family="Inter,system-ui">RF batch</text>
+      <!-- x label -->
+      <text x="315" y="192" text-anchor="middle" fill="var(--fg-subtle)" font-size="10" font-family="Inter,system-ui">verified decisions</text>
+    </svg>
+    <div class="chart-note">Online checkpoint (blue) learns from oracle-verified outcomes only. Batch random forest (green, dashed) uses all labels with hindsight at each point — the ceiling, not a competitor. RGI works with any scorer.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- What RGI adds — with Ikigai positioning -->
+  <div class="chapter">
+    <div class="section-label">What RGI adds to each Celonis component</div>
+    <h2>Celonis has the channel. RGI supplies the standard for what goes into it.</h2>
+    <p>Celonis acquired Ikigai Labs in 2026 to bring forecasting, simulation and decision intelligence to the Context Model. RGI works with any scorer — Prediction Builder, Ikigai, a random forest, or the built-in centroid engine. RGI certifies outcomes. Ikigai and Prediction Builder predict and simulate. Complementary layers.</p>
+
+    <div class="adds-grid">
+      <div class="adds-card">
+        <div class="adds-component">Context Model + Ikigai</div>
+        <div class="adds-does">Living digital twin. Forecasting, simulation, decision intelligence.</div>
+        <div class="adds-rgi">+ RGI works with any scorer, including Ikigai. Adds outcome certification — verification that resolutions stuck, cross-system evidence ranking.</div>
+      </div>
+      <div class="adds-card">
+        <div class="adds-component">Prediction Builder</div>
+        <div class="adds-does">Predicts what will happen to a case (paid late, blocked, delivered on time).</div>
+        <div class="adds-rgi">+ RGI labels whether an intervention was the right one and whether it stuck — oracle-verified, no labelling queue.</div>
+      </div>
+      <div class="adds-card">
+        <div class="adds-component">Orchestration Engine</div>
+        <div class="adds-does">Executes workflows. Branching, looping, 100+ customers.</div>
+        <div class="adds-rgi">+ RGI decides when automation is earned — per category, from verified evidence, not admin configuration.</div>
+      </div>
+      <div class="adds-card">
+        <div class="adds-component">Agent Tools (MCP)</div>
+        <div class="adds-does">Agents act on process objects via tool calling.</div>
+        <div class="adds-rgi">+ RGI sets the trust boundary — the first agent incident on thin evidence will need a receipt that says what let the agent act.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Landscape -->
+  <div class="chapter">
+    <div class="landscape">
+      <h3>Where RGI sits in the Celonis ecosystem</h3>
+      <div class="ls-grid">
+        <div class="ls-cell ls-head"></div>
+        <div class="ls-cell ls-head">RGI</div>
+        <div class="ls-cell ls-head">Prediction Builder</div>
+        <div class="ls-cell ls-head">Ikigai (acquired)</div>
+        <div class="ls-cell ls-head">SAP Signavio</div>
+
+        <div class="ls-cell ls-row-head">Outcome verification</div>
+        <div class="ls-cell"><span class="check">✓</span> Oracle from event log</div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+
+        <div class="ls-cell ls-row-head">Recurrence detection</div>
+        <div class="ls-cell"><span class="check">✓</span> Entity-level, 30-day</div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+
+        <div class="ls-cell ls-row-head">Earned autonomy tiers</div>
+        <div class="ls-cell"><span class="check">✓</span> Per-category, evidence-based</div>
+        <div class="ls-cell"><span class="partial">◐</span> Confidence threshold</div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+        <div class="ls-cell"><span class="partial">◐</span> Process-level rules</div>
+
+        <div class="ls-cell ls-row-head">Conservation gate</div>
+        <div class="ls-cell"><span class="check">✓</span> α·q·V ≥ θ_min</div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+
+        <div class="ls-cell ls-row-head">Prediction / simulation</div>
+        <div class="ls-cell"><span class="dash">—</span> Uses any scorer</div>
+        <div class="ls-cell"><span class="check">✓</span> Case outcome</div>
+        <div class="ls-cell"><span class="check">✓</span> Forecast + sim</div>
+        <div class="ls-cell"><span class="partial">◐</span> What-if</div>
+
+        <div class="ls-cell ls-row-head">Cross-system evidence</div>
+        <div class="ls-cell"><span class="check">✓</span> SAP + pipeline + Celonis</div>
+        <div class="ls-cell"><span class="dash">—</span> Single-model</div>
+        <div class="ls-cell"><span class="partial">◐</span> Multi-source ingest</div>
+        <div class="ls-cell"><span class="partial">◐</span> SAP native</div>
+
+        <div class="ls-cell ls-row-head">Audit trail / receipts</div>
+        <div class="ls-cell"><span class="check">✓</span> Every decision</div>
+        <div class="ls-cell"><span class="dash">—</span></div>
+        <div class="ls-cell"><span class="partial">◐</span> Model explainability</div>
+        <div class="ls-cell"><span class="partial">◐</span> Process logs</div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--fg-subtle);margin-top:0.75rem;">RGI certifies outcomes. Ikigai and Prediction Builder predict and simulate. Complementary layers — not competing ones.</p>
+    </div>
+  </div>
+
+  <!-- Deployment: how hard is this -->
+  <div class="chapter">
+    <div class="section-label">Deployment</div>
+    <h2>One pycelonis connection. Read-only. Your existing data model.</h2>
+    <p>RGI reads from your P2P data model via pycelonis — PQL queries against your activity and case tables. SAP purchasing data already extracted into your Celonis data pool is read there, not through a separate path. One new telemetry source (pipeline latency and retries) requires half a day to onboard with your process owner.</p>
+
+    <div class="deploy-grid">
+      <div class="deploy-card">
+        <h4>What RGI reads</h4>
+        <p>Celonis activity + case tables (P2P process)</p>
+        <p>SAP purchasing data via Celonis data pool (already extracted)</p>
+        <p>Pipeline monitoring telemetry — latency and retry metrics from your ETL/integration layer (one new source to onboard)</p>
+        <p class="mono">pycelonis DataModel/PQL · OAuth 2.0</p>
+      </div>
+      <div class="deploy-card">
+        <h4>Setup work</h4>
+        <p>Activity mapping: resolution activities → 5 strategies</p>
+        <p>Factor definition: which columns compute the 7 factors</p>
+        <p>Pipeline telemetry onboarding (latency, retries)</p>
+        <p class="mono">Half a day with your process owner</p>
+      </div>
+      <div class="deploy-card">
+        <h4>Where it runs</h4>
+        <p>Hosted during pilot — only scored recommendations and receipts leave the customer environment; raw exception data stays in Celonis</p>
+        <p>Marketplace app deployment as partnership matures</p>
+        <p>In-tenant (customer VPC) available — Apache 2.0 engine</p>
+        <p class="mono">Read-only · no writes · no agent execution</p>
+      </div>
+    </div>
+
+    <div class="code-section">
+      <h3>The integration in code</h3>
+      <div class="code-steps">
+        <div class="code-card">
+          <div class="code-step-label">1 · Read from Celonis</div>
+          <pre><span class="comment"># pycelonis 2.x — OAuth 2.0 client credentials</span>
+<span class="comment"># Read-only — the same SDK your team uses</span>
+<span class="kw">from</span> pycelonis <span class="kw">import</span> get_celonis
+<span class="kw">from</span> pycelonis.utils <span class="kw">import</span> KeyType
+
+<span class="comment"># OAuth 2.0 token obtained via client_credentials</span>
+celonis = get_celonis(
+    base_url=<span class="str">CELONIS_URL</span>,
+    api_token=<span class="str">ACCESS_TOKEN</span>,
+    key_type=KeyType.BEARER
+)
+pool = celonis.data_integration \
+    .get_data_pool(POOL_ID)
+dm = pool.get_data_model(MODEL_ID)
+<span class="comment"># PQL against activity + case tables</span></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-step-label">2 · Score with GAE</div>
+          <pre><span class="comment"># pip install graph-attention-engine</span>
+<span class="comment"># Apache 2.0 · 1,376 tests · runs in-tenant</span>
+<span class="kw">from</span> gae.profile_scorer <span class="kw">import</span> ProfileScorer
+
+scorer = ProfileScorer(
+    mu=centroids, actions=ACTIONS,
+    categories=CATEGORIES, factors=FACTORS
+)
+result = scorer.score(factor_vector)
+
+<span class="comment"># → action = "investigate_root"</span>
+<span class="comment"># → confidence = 0.622</span></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-step-label">3 · Oracle verifies</div>
+          <pre><span class="comment"># Reads your Celonis event log after each</span>
+<span class="comment"># resolution — no labelling queue needed</span>
+<span class="kw">from</span> gae_celonis <span class="kw">import</span> EventLogOracle
+
+oracle = EventLogOracle(source, policy)
+obs = oracle.observe(
+    case_id, decision_time,
+    recommended_strategy, now
+)
+<span class="comment"># → status = "confirm"</span>
+<span class="comment"># → resolution_held = True</span>
+<span class="comment"># → rework_detected = False</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="surface-map">
+      <div class="stage current">
+        <div class="stage-label">Shadow (pilot)</div>
+        <div class="stage-desc">Read-only. Score silently. Oracle verifies from your event log. Build a track record.</div>
+        <div class="stage-interface">Context Model (read) · pycelonis · OAuth 2.0</div>
+      </div>
+      <div class="stage">
+        <div class="stage-label">Propose (earned)</div>
+        <div class="stage-desc">Publish recommendations. Analyst reviews. KM Trigger routes actions.</div>
+        <div class="stage-interface">DataPool.create_table · KM Trigger → Action Flow</div>
+      </div>
+      <div class="stage">
+        <div class="stage-label">Act (future)</div>
+        <div class="stage-desc">Bounded automation. Verified agreement ≥ 80% + operator exposure cap.</div>
+        <div class="stage-interface">Agent Tools (MCP) · OpenAPI tool calling</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Value model — anchored to customer profile -->
+  <div class="chapter">
+    <div class="section-label">Value</div>
+    <h2>What a retrospective replay returns</h2>
+    <p>Replay 6–12 months of your existing event log: score each historical exception at decision time, then grade against what the log shows afterwards. Hundreds of verified receipts in days, not weeks. Anchored to a customer processing 100,000 exceptions/year with a current 40% touchless rate.</p>
+
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="tier-label current">Analyst-reviewed recommendations (current tier)</div>
+        <div class="val-line">100,000 exceptions / year · 76.7% recommendation coverage (from checkpoint accuracy)</div>
+        <div class="val-line">Handling time saved: 15 min → 5 min per reviewed exception</div>
+        <div class="val-line">Analyst cost: $45/hour</div>
+        <div class="val-total">$575,000 / year</div>
+      </div>
+      <div class="value-card">
+        <div class="tier-label future">Bounded automation (future — earned per sub-category)</div>
+        <div class="val-line">Requires verified agreement ≥ 80% in a sub-category</div>
+        <div class="val-line">Sub-categories with high agreement (e.g., release-within-tolerance) qualify first</div>
+        <div class="val-line">Value scales with each qualifying category</div>
+        <div class="val-total">Sized per customer</div>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--fg-subtle);">Modeled. Inputs adjustable per customer. The replay produces the data to size the bounded-automation tier.</p>
+  </div>
+
+  <!-- Why not build it -->
+  <div class="chapter">
+    <div class="section-label">Why partner</div>
+    <h2>Speed, not scope.</h2>
+    <p>The hard part is outcome semantics per process type — what counts as a resolution, how long to wait, what constitutes a reversal — plus the conservation gate that decides when evidence is sufficient. Keeping the certifier separate from the actor is a governance feature auditors want: the system that scores decisions should not be the same system that grades them. Apache 2.0 means trying it carries no lock-in. RGI delivers a working Celonis adapter today, with the oracle already validated on the BPI Challenge 2019 public P2P dataset (65.6% coverage on 5,000 real cases). Scenario coverage drops to 39.3% after recurrence filtering — the oracle finds most symptom fixes didn't stick.</p>
+  </div>
+
+  <!-- Next step -->
+  <div class="ask">
+    <h2>Next step</h2>
+    <p>The oracle has already been validated on the BPI Challenge 2019 public P2P dataset — 65.6% coverage on 5,000 real cases, same code, same policy. The natural next step is to repeat the replay on Celonis demo data.</p>
+    <p style="font-size:0.85rem;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto 1.5rem;">A 30-minute technical session and a sandbox tenant would be enough to run it. Apache 2.0 engine — no lock-in, no commitment beyond the session.</p>
+    <div class="contact">
+      Arindam Banerji · <a href="https://dakshineshwari.net">dakshineshwari.net</a> · arindam@dakshineshwari.net
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="next-up"><strong>What comes next:</strong> Cross-process transfer (P2P learning seeds O2C — 59% vs 17% at cold start, early evidence). Multi-category autonomy scaling. Agent Tools integration via MCP.</div>
+    Scenario data, offline. Celonis adapter built; tenant pending.<br>
+    gae-celonis 0.2.0 · 152 tests · graph-attention-engine 0.8.0 (Apache 2.0, PyPI)
+  </div>
+
+</div>
+
+</body>
+</html>

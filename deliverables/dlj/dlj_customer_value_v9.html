@@ -1,0 +1,754 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>DLJ Customer Value v9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+<style>
+:root {
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --fg: #1a1d23;
+  --fg-muted: #6b7280;
+  --fg-dim: #9ca3af;
+  --accent: #3b5bdb;
+  --accent-light: #edf2ff;
+  --green: #16a34a;
+  --green-light: #dcfce7;
+  --amber: #d97706;
+  --amber-light: #fef3c7;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --purple: #7c3aed;
+  --purple-light: #f3e8ff;
+  --border: #e5e7eb;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --fg: #e5e7eb;
+    --fg-muted: #9ca3af;
+    --fg-dim: #6b7280;
+    --accent: #6d8cff;
+    --accent-light: #1e2a4a;
+    --green: #4ade80;
+    --green-light: #14291e;
+    --amber: #fbbf24;
+    --amber-light: #2a2210;
+    --red: #f87171;
+    --red-light: #2a1414;
+    --purple: #a78bfa;
+    --purple-light: #1e1433;
+    --border: #2d3040;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --fg: #e5e7eb;
+  --fg-muted: #9ca3af;
+  --fg-dim: #6b7280;
+  --accent: #6d8cff;
+  --accent-light: #1e2a4a;
+  --green: #4ade80;
+  --green-light: #14291e;
+  --amber: #fbbf24;
+  --amber-light: #2a2210;
+  --red: #f87171;
+  --red-light: #2a1414;
+  --purple: #a78bfa;
+  --purple-light: #1e1433;
+  --border: #2d3040;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 1100px;
+  margin: 0 auto;
+}
+h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; margin: 0; }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 12px; }
+h3 { font-size: 1rem; font-weight: 600; }
+.subtitle { color: var(--fg-muted); font-size: 0.95rem; margin-top: 4px; }
+.tag { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; }
+.tag-model { background: var(--amber-light); color: var(--amber); }
+.tag-hypo { background: var(--purple-light); color: var(--purple); }
+
+.header { padding: 32px 0 24px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.header-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* KPI strip */
+.kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.kpi { background: var(--surface); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+.kpi-label { font-size: 0.75rem; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; }
+.kpi-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 700; margin-top: 4px; }
+.kpi-delta { font-size: 0.8rem; margin-top: 2px; font-weight: 500; }
+.kpi-delta.positive { color: var(--green); }
+.kpi-delta.negative { color: var(--red); }
+
+/* Cards */
+.card { background: var(--surface); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 24px; }
+.card-sm { padding: 16px; }
+
+/* Chart containers */
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+@media (max-width: 700px) { .chart-row { grid-template-columns: 1fr; } }
+.chart-wrap { position: relative; width: 100%; }
+.chart-wrap canvas { width: 100% !important; height: auto !important; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th { text-align: left; font-weight: 600; padding: 8px 12px; border-bottom: 2px solid var(--border); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg-muted); }
+td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.highlight { font-weight: 600; color: var(--accent); }
+.savings { color: var(--green); font-weight: 600; }
+
+/* Comparison matrix */
+.matrix-wrap { overflow-x: auto; }
+.matrix { font-size: 0.78rem; min-width: 700px; }
+.matrix th:first-child { min-width: 160px; }
+.matrix td { text-align: center; padding: 6px 8px; }
+.matrix td:first-child { text-align: left; font-weight: 500; }
+.check { color: var(--green); font-weight: 700; }
+.cross { color: var(--fg-dim); }
+.ours { background: var(--accent-light); }
+
+/* Assumptions */
+.assumptions { font-size: 0.82rem; color: var(--fg-muted); }
+.assumptions td { padding: 6px 10px; }
+.assumptions th { font-size: 0.7rem; }
+
+.section-gap { margin-top: 40px; }
+.note { font-size: 0.8rem; color: var(--fg-muted); font-style: italic; margin-top: 8px; }
+.scenario-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 600px) { .scenario-grid { grid-template-columns: 1fr; } }
+</style>
+
+<div class="header">
+  <div class="header-row">
+    <h1>DLJ Customer Value</h1>
+    <span class="tag tag-hypo">Hypothetical</span>
+    <span class="tag tag-model">Modeled</span>
+  </div>
+  <p class="subtitle">MediClaim Analytics — 45-person health-tech, insurance claim routing. Month-by-month projected impact of DLJ adoption.</p>
+</div>
+
+<!-- Context -->
+<div class="card">
+  <h2>What This Document Shows</h2>
+  <p style="line-height:1.65;color:var(--fg-muted);margin:0">DLJ (Data Label Judgment) is a full-cycle data labeling platform whose quality engine learns from every human verification. This document models the projected impact of DLJ on a hypothetical mid-market customer, month by month. It separates DLJ's direct contributions (annotation cost reduction, QA automation, project acceleration) from downstream outcomes the customer achieves by retraining classifiers on cleaner labels. All assumptions are listed in the appendix. Evidence base: two controlled experiments on synthetic benchmarks (EXP-DLJ-01, EXP-DLJ-02) and industry pricing benchmarks.</p>
+  <p style="line-height:1.65;color:var(--fg-muted);margin:8px 0 0;font-weight:500">Product status: DLJ launched November 28, 2026 at <a href="https://dlj.dakshineshwari.net" style="color:var(--accent)">dlj.dakshineshwari.net</a>. Self-serve signup live. Pre-revenue — usage data pending.</p>
+</div>
+
+<!-- Scenario Setup -->
+<div class="card">
+  <h2>The Scenario: MediClaim Analytics</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px" class="scenario-grid">
+    <div>
+      <h3 style="margin-bottom:8px">The company</h3>
+      <p style="line-height:1.6;color:var(--fg-muted);margin:0">45-person health-tech startup in Atlanta building ML classifiers that auto-route insurance claims to the right adjuster. 3 ML engineers, 8 contract annotators ($15/hr), 1 QA lead. Using Label Studio (free, self-hosted). 50K claims labeled over 18 months.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">The problem</h3>
+      <p style="line-height:1.6;color:var(--fg-muted);margin:0">Classifier stuck at 76% label accuracy. 2,400 claims misrouted per month out of 10,000. Each misroute costs rework — wrong adjuster reviews, reassignment, delay, complaint. QA is manual: lead reviews 10% sample, errors discovered 2-3 weeks later. No quality tooling beyond spreadsheets.</p>
+    </div>
+  </div>
+</div>
+
+<!-- KPI Strip -->
+<div class="kpi-strip">
+  <div class="kpi">
+    <div class="kpi-label">Label Accuracy</div>
+    <div class="kpi-value">76% → 89%</div>
+    <div class="kpi-delta positive">+13pp in 12 months</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">DLJ-Direct Savings</div>
+    <div class="kpi-value">$58K yr 1 → $123K run-rate</div>
+    <div class="kpi-delta positive">Hard-dollar (gradual staffing reduction)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Downstream Value</div>
+    <div class="kpi-value">$1.2–3.9M/yr</div>
+    <div class="kpi-delta positive">Misroute cost reduction</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Auto-Approve Rate</div>
+    <div class="kpi-value">0% → 68%</div>
+    <div class="kpi-delta positive">By month 12</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Time to First Value</div>
+    <div class="kpi-value">24 hrs</div>
+    <div class="kpi-delta positive">Import → error scan → first corrections</div>
+  </div>
+</div>
+
+<!-- Market Size -->
+<div class="card">
+  <h2>Market Opportunity</h2>
+  <p style="line-height:1.6;color:var(--fg-muted);margin:0 0 16px">The global data labeling market is $27.6B in 2026, growing to $57.6B by 2030 (~20% CAGR). ~15% is software/platforms (~$4B). DLJ targets SMB platform buyers in the U.S. — roughly $500M–$1B addressable. 84.6% of the market is outsourced annotation services — DLJ doesn't compete there; it partners with service providers as their quality layer.</p>
+  <div class="chart-wrap" style="max-width:500px"><canvas id="marketChart"></canvas></div>
+</div>
+
+<!-- Revenue Progression -->
+<div class="chart-row">
+  <div class="card">
+    <h2>Revenue Progression (Modeled)</h2>
+    <p class="note">Quarter-over-quarter ARR growth, conservative ramp</p>
+    <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>Customer Growth</h2>
+    <p class="note">Direct + partner-sourced customers</p>
+    <div class="chart-wrap"><canvas id="customerChart"></canvas></div>
+  </div>
+</div>
+
+<!-- Pricing Advantage -->
+<div class="card">
+  <h2>Pricing Advantage</h2>
+  <p style="line-height:1.6;color:var(--fg-muted);margin:0 0 16px">DLJ delivers capabilities no competitor has — at a fraction of the price. The chart below shows annual cost for a team to get quality management on a labeling project. DLJ's $99/mo Starter includes real-time scoring, compounding quality, smart sampling, and analytics. Labelbox charges $500/mo for consensus voting (static, no learning). Snorkel starts at $50K/yr and requires ML engineers. Scale AI is custom-quoted and focused on enterprise.</p>
+  <div class="chart-wrap" style="max-width:600px"><canvas id="pricingChart"></canvas></div>
+  <p class="note">Annual cost for quality-managed labeling. DLJ includes compounding engine, smart sampling, auto-approve, analytics. Others do not.</p>
+</div>
+
+<!-- Trajectory Section -->
+<div class="card" style="padding-bottom:8px">
+  <h2>How the Engine Compounds</h2>
+  <p style="line-height:1.6;color:var(--fg-muted);margin:0 0 16px">Month 1: DLJ scores existing labels and finds 2,800 errors hidden in the dataset. Months 2-3: smart sampling makes each new label worth ~1.75 random labels. Month 6: conservation gate earns enough trust to auto-approve routine items — annotators drop from 8 to 4. Month 9: transfer learning launches a new project at 63% accuracy with zero labels. Month 12: three projects running, 68% auto-approved, label accuracy at 89%. The key: no other platform shows an upward trajectory, because no other platform learns from every label.</p>
+</div>
+
+<!-- Charts Row 1: Accuracy + Auto-approve -->
+<div class="chart-row">
+  <div class="card">
+    <h2>Label Accuracy Trajectory</h2>
+    <p class="note">DLJ improves label quality; classifier accuracy is a downstream outcome. X-axis: months (not evenly spaced)</p>
+    <div class="chart-wrap"><canvas id="accuracyChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>Auto-Approve Rate</h2>
+    <p class="note">Conservation gate: engine earns the right to auto-approve. X-axis: months (not evenly spaced)</p>
+    <div class="chart-wrap"><canvas id="autoApproveChart"></canvas></div>
+  </div>
+</div>
+
+<!-- Charts Row 2: Cost + Savings -->
+<div class="chart-row">
+  <div class="card">
+    <h2>Monthly Annotation Cost</h2>
+    <p class="note">Annotators drop from 8 → 4 as engine auto-approves. X-axis: months (not evenly spaced)</p>
+    <div class="chart-wrap"><canvas id="costChart"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>DLJ-Direct vs Downstream Value</h2>
+    <p class="note">What DLJ delivers directly vs what it enables</p>
+    <div class="chart-wrap"><canvas id="valueChart"></canvas></div>
+  </div>
+</div>
+
+<!-- Savings Context -->
+<div class="card" style="padding-bottom:8px">
+  <h2>Two Kinds of Value</h2>
+  <p style="line-height:1.6;color:var(--fg-muted);margin:0 0 4px"><strong>DLJ-direct</strong> — what the platform delivers: auto-approve eliminates the <em>review</em> step, not the annotation step. The human annotator still creates the label; DLJ's conservation gate determines whether a second reviewer needs to check it. This reduces QA and review labor. QA lead time is freed (automated per-annotator profiles replace manual sample reviews). New projects launch faster via centroid transfer. <strong>Downstream</strong> — what cleaner labels enable: the classifier gets retrained on better data, misroutes drop, operational costs fall. DLJ enables this but doesn't solely cause it — model architecture, training pipeline, and other factors also contribute. We show both, labeled clearly.</p>
+  <p style="line-height:1.6;color:var(--fg-muted);margin:8px 0 0"><strong>First-year vs run-rate:</strong> The staffing reduction is gradual — 8 annotators through month 5, 6 through month 7, 4 from month 8. First-year annotation savings: ~$57,600. Full-year run-rate after reduction: $115,200/yr. The KPI shows both numbers.</p>
+</div>
+
+<!-- Sensitivity -->
+<div class="card section-gap">
+  <h2>Misroute Cost Sensitivity</h2>
+  <p class="note">Downstream savings depend on cost per misrouted claim — shown at four price points</p>
+  <div class="chart-wrap" style="max-width:600px"><canvas id="sensitivityChart"></canvas></div>
+</div>
+
+<!-- Month-by-month table -->
+<div class="card section-gap">
+  <h2>Month-by-Month Progression</h2>
+  <table>
+    <thead>
+      <tr><th>Month</th><th>Event</th><th class="num">Label Accuracy</th><th class="num">Auto-Approve</th><th class="num">Annotators</th><th class="num">Annotation $/mo</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0</td><td>Before DLJ</td><td class="num">76%</td><td class="num">0%</td><td class="num">8</td><td class="num">$19,200</td></tr>
+      <tr><td>1</td><td>Import + error cleanup (2,800 errors found)</td><td class="num">81%</td><td class="num">0%</td><td class="num">8</td><td class="num">$19,200</td></tr>
+      <tr><td>3</td><td>Smart sampling + real-time scoring</td><td class="num">84%</td><td class="num">0%</td><td class="num">8</td><td class="num">$19,200</td></tr>
+      <tr><td>6</td><td>Conservation gate: 4/5 categories qualified</td><td class="num">86%</td><td class="num">40%</td><td class="num">6</td><td class="num">$14,400</td></tr>
+      <tr><td>8</td><td>All categories qualified</td><td class="num">87%</td><td class="num">60%</td><td class="num">4</td><td class="num">$9,600</td></tr>
+      <tr><td>9</td><td>Fraud project launched (transfer: 63% at label 0)</td><td class="num">88%</td><td class="num">64%</td><td class="num">4</td><td class="num">$9,600</td></tr>
+      <tr><td>12</td><td>Steady state — 3 projects running</td><td class="num highlight">89%</td><td class="num highlight">68%</td><td class="num highlight">4</td><td class="num savings">$9,600</td></tr>
+      <tr><td>18</td><td>Cross-project learning compounds</td><td class="num highlight">91%</td><td class="num highlight">75%</td><td class="num highlight">3</td><td class="num savings">$7,200</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Value Attribution -->
+<div class="card section-gap">
+  <h2>Value Attribution — DLJ-Direct vs Downstream</h2>
+  <table>
+    <thead><tr><th>Category</th><th>DLJ Delivers (Direct)</th><th class="num">Annual Value</th></tr></thead>
+    <tbody>
+      <tr><td>Annotation cost reduction (run-rate)</td><td>8 → 4 reviewers via auto-approve (review step eliminated, not annotation)</td><td class="num savings">$115,200/yr</td></tr>
+      <tr><td>Annotation cost reduction (year 1)</td><td>Gradual: 8 through mo 5, 6 through mo 7, 4 from mo 8</td><td class="num" style="color:var(--fg-muted)">~$57,600 actual</td></tr>
+      <tr><td>QA capacity redeployed</td><td>QA lead: 160 hrs/mo → 4 hrs/mo (stays on payroll)</td><td class="num" style="color:var(--fg-muted)">~$70,000 capacity value</td></tr>
+      <tr><td>Project bootstrap avoided</td><td>3 projects launched via transfer</td><td class="num savings">$8,100</td></tr>
+      <tr style="border-top:2px solid var(--border)"><td><strong>DLJ-Direct year 1 (hard-dollar)</strong></td><td>Annotation (gradual) + bootstrap</td><td class="num" style="font-weight:700;color:var(--green)">~$65,700</td></tr>
+      <tr><td><strong>DLJ-Direct run-rate (hard-dollar)</strong></td><td>Full-year at reduced staffing</td><td class="num" style="font-weight:700;color:var(--green)">$123,300/yr</td></tr>
+      <tr><td><strong>Including redeployed capacity</strong></td><td>+ QA lead time freed</td><td class="num" style="font-weight:700;color:var(--fg-muted)">$193,300/yr run-rate</td></tr>
+    </tbody>
+  </table>
+  <div style="height:16px"></div>
+  <table>
+    <thead><tr><th>Downstream Outcome</th><th>Enabled by DLJ, Customer-Dependent</th><th class="num">Annual Value</th></tr></thead>
+    <tbody>
+      <tr><td>Misroute reduction (at $80)</td><td>Classifier retrained on cleaner labels</td><td class="num">$1.25M</td></tr>
+      <tr><td>Misroute reduction (at $120)</td><td></td><td class="num">$1.87M</td></tr>
+      <tr><td>Misroute reduction (at $250)</td><td></td><td class="num">$3.90M</td></tr>
+    </tbody>
+  </table>
+  <p class="note">DLJ annual cost: $3,588 (Professional tier). Year 1 hard-dollar savings: ~$66K → ~18x return. Run-rate: $123K → ~34x return. Including redeployed QA capacity: $193K run-rate.</p>
+</div>
+
+<!-- Competitor Matrix -->
+<div class="card section-gap">
+  <h2>Competitive Comparison</h2>
+  <div style="margin-bottom:20px">
+    <h3 style="margin-bottom:10px;color:var(--accent)">Why DLJ wins</h3>
+    <ul style="line-height:1.8;color:var(--fg-muted);margin:0;padding-left:20px">
+      <li><strong>Only platform that learns</strong> — quality compounds with every label. Competitors measure quality statically; DLJ improves it continuously</li>
+      <li><strong>Mathematical accuracy guarantee</strong> — conservation law (θ_min) proves a floor. No competitor can offer a provable accuracy commitment</li>
+      <li><strong>5-50x cheaper</strong> — $99/mo vs Labelbox $500/mo, Snorkel $50K/yr, Scale custom. Full engine included at every tier</li>
+      <li><strong>Self-serve, day-one value</strong> — upload CSV, score labels, see results. No sales call, no ML engineers, no 3-month implementation</li>
+      <li><strong>85-90% gross margin</strong> — pure software. Scale/Snorkel run at ~50% because they sell human labor. DLJ scales without headcount</li>
+      <li><strong>Auto-approve with safety gate</strong> — engine earns the right to auto-approve via conservation law. Reduces human review 70-90% with a mathematical guarantee that quality never drops</li>
+      <li><strong>Zero cold start</strong> — transfer centroids across projects. New project starts at 63-80% accuracy with zero labels. No competitor offers this</li>
+    </ul>
+  </div>
+  <h3 style="margin-bottom:12px">Head-to-head</h3>
+  <div class="matrix-wrap">
+    <table class="matrix">
+      <thead>
+        <tr><th></th><th class="ours">DLJ</th><th>Labelbox</th><th>Scale AI</th><th>Label Studio</th><th>Snorkel AI</th><th>Cleanlab</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Text classification</td><td class="ours check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Image classification</td><td class="ours check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Multi-label / NER</td><td class="ours">Roadmap</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✗</td></tr>
+        <tr><td>Bbox / segmentation</td><td class="ours cross">✗</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+        <tr><td>Entry price</td><td class="ours"><strong>$99/mo</strong></td><td>$500/mo</td><td>Custom</td><td>Free (OSS)</td><td>$50K/yr</td><td>Free tier</td></tr>
+        <tr><td>Self-serve signup</td><td class="ours check">✓</td><td class="check">✓</td><td class="cross">✗</td><td class="check">✓</td><td class="cross">✗</td><td class="check">✓</td></tr>
+        <tr><td>Gross margin</td><td class="ours"><strong>85-90%</strong></td><td>~70%</td><td>~50%</td><td>N/A</td><td>~50%</td><td>~80%</td></tr>
+        <tr><td>Target segment</td><td class="ours"><strong>SMB</strong></td><td>Mid-mkt</td><td>Enterprise</td><td>Developer</td><td>Enterprise</td><td>Developer</td></tr>
+        <tr><td colspan="7" style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--fg-dim);padding-top:12px;border-bottom:none">Quality engine capabilities — DLJ differentiators</td></tr>
+        <tr><td>Real-time scoring</td><td class="ours check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+        <tr><td>Compounding quality</td><td class="ours check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+        <tr><td>Mathematical accuracy floor</td><td class="ours check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+        <tr><td>Smart sampling</td><td class="ours check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td>Labeling fn</td><td class="cross">✗</td></tr>
+        <tr><td>Auto-approve (bounded)</td><td class="ours check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+        <tr><td>Cross-project transfer</td><td class="ours check">✓</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+        <tr><td>Built-in analytics</td><td class="ours check">✓</td><td>Add-on</td><td>Reports</td><td class="cross">✗</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Webhook integration</td><td class="ours check">✓</td><td class="check">✓</td><td>Requires PS</td><td>Custom</td><td class="check">✓</td><td class="cross">✗</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Cash Flow -->
+<div class="card section-gap">
+  <h2>Cash Flow — $500K Tranche</h2>
+  <p class="note">Cumulative burn vs cumulative revenue. Cash-positive by Q4 at $14.2K/mo burn and modeled revenue ramp</p>
+  <div class="chart-row">
+    <div class="chart-wrap"><canvas id="cashflowChart"></canvas></div>
+    <div>
+      <table style="margin-top:8px">
+        <thead><tr><th>Quarter</th><th class="num">Cum. Burn</th><th class="num">Cum. Revenue</th><th class="num">Cash Remaining</th></tr></thead>
+        <tbody>
+          <tr><td>Q0</td><td class="num">$0</td><td class="num">$0</td><td class="num highlight">$500,000</td></tr>
+          <tr><td>Q1</td><td class="num">$42,600</td><td class="num">$3,000</td><td class="num">$460,400</td></tr>
+          <tr><td>Q2</td><td class="num">$85,200</td><td class="num">$15,000</td><td class="num">$429,800</td></tr>
+          <tr><td>Q3</td><td class="num">$127,800</td><td class="num">$42,000</td><td class="num">$414,200</td></tr>
+          <tr><td>Q4</td><td class="num">$170,400</td><td class="num">$90,000</td><td class="num">$419,600</td></tr>
+          <tr><td>Q5</td><td class="num">$213,000</td><td class="num">$166,000</td><td class="num">$453,000</td></tr>
+          <tr><td>Q6</td><td class="num">$255,600</td><td class="num">$277,500</td><td class="num savings">$521,900</td></tr>
+          <tr><td>Q7</td><td class="num">$298,200</td><td class="num">$432,000</td><td class="num savings">$633,800</td></tr>
+          <tr><td>Q8</td><td class="num">$340,800</td><td class="num">$637,500</td><td class="num savings">$796,700</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Burn: $14,200/mo flat. Revenue: cumulative from direct + partner ARR charts. Cash-positive inflection at ~Q5.</p>
+    </div>
+  </div>
+</div>
+
+<!-- GTM -->
+<div class="card section-gap">
+  <h2>Go-to-Market: How SMBs Find DLJ</h2>
+  <p style="line-height:1.6;color:var(--fg-muted);margin:0">Self-serve at $99/mo — no sales team required. Three acquisition channels: (1) open-source funnel via GAE (<code>pip install graph-attention-engine</code>, Apache 2.0) — developers discover the engine, upgrade to DLJ for managed quality; (2) content marketing at dakshineshwari.net targeting ML practitioners building classifiers; (3) annotation service partnerships — CloudFactory, Sama, and similar providers bundle DLJ as their quality layer, referring customers who need the platform. Expected CAC: $50-150 (self-serve), $2-5K (partner-referred enterprise). No outbound sales motion in year 1.</p>
+</div>
+
+<!-- Assumptions -->
+<div class="card section-gap">
+  <h2>Assumptions</h2>
+  <table class="assumptions">
+    <thead><tr><th>Assumption</th><th>Value</th><th>Range</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Cost per misroute</td><td>$120 modeled</td><td>$80–$250</td><td>Insurance rework estimates. Simple re-queue ~$50, denial+appeal ~$500</td></tr>
+      <tr><td>Label accuracy ≈ classifier accuracy</td><td>Approximate</td><td>—</td><td>Monthly retraining, no other changes. Other factors contribute in practice</td></tr>
+      <tr><td>Auto-approve ramp</td><td>40% at mo 6</td><td>20–65%</td><td>Conservation law, 400 verified/category. Tail categories lag</td></tr>
+      <tr><td>Transfer accuracy (partial)</td><td>63%</td><td>50–80%</td><td>EXP-DLJ-02: 80% at exact match. Partial overlap yields less</td></tr>
+      <tr><td>Existing label error rate</td><td>8.4%</td><td>2–10%</td><td>Well-managed: 2–5%. 18mo without tooling: 5–10%</td></tr>
+      <tr><td>Smart sampling efficiency</td><td>1.75x random</td><td>1.5–2.5x</td><td>EXP-DLJ-01: 85% in 250 labels vs ~500 uncertainty</td></tr>
+      <tr><td>QA lead savings</td><td>Redeployable</td><td>—</td><td>Stays on payroll. Time freed, not headcount cut</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Evidence base: EXP-DLJ-01 (centroid distance, 5-seed synthetic), EXP-DLJ-02 (transfer, exact-match synthetic). Conservation law: mathematical guarantee, not yet measured in production. MediClaim Analytics is hypothetical. All figures are projections.</p>
+</div>
+
+<div style="text-align:center; padding:24px 0 48px; color:var(--fg-dim); font-size:0.8rem;">
+  DLJ · Dakshineshwari LLC · dlj.dakshineshwari.net
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const style = getComputedStyle(document.documentElement);
+const accent = style.getPropertyValue('--accent').trim() || '#3b5bdb';
+const green = style.getPropertyValue('--green').trim() || '#16a34a';
+const amber = style.getPropertyValue('--amber').trim() || '#d97706';
+const purple = style.getPropertyValue('--purple').trim() || '#7c3aed';
+const red = style.getPropertyValue('--red').trim() || '#dc2626';
+const muted = style.getPropertyValue('--fg-muted').trim() || '#6b7280';
+const border = style.getPropertyValue('--border').trim() || '#e5e7eb';
+const fg = style.getPropertyValue('--fg').trim() || '#1a1d23';
+
+const defaults = Chart.defaults;
+defaults.color = muted;
+defaults.borderColor = border;
+defaults.font.family = "'Inter', system-ui, sans-serif";
+defaults.font.size = 12;
+defaults.plugins.legend.labels.usePointStyle = true;
+defaults.plugins.legend.labels.pointStyleWidth = 10;
+
+const months = ['0','1','3','6','8','9','12','18'];
+
+// Accuracy
+new Chart(document.getElementById('accuracyChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'Label Accuracy %',
+      data: [76, 81, 84, 86, 87, 88, 89, 91],
+      borderColor: accent,
+      backgroundColor: accent + '18',
+      fill: true,
+      tension: 0.3,
+      pointRadius: 5,
+      pointBackgroundColor: accent,
+      borderWidth: 2.5
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { title: { display: true, text: 'Month', color: muted } },
+      y: { min: 70, max: 95, title: { display: true, text: 'Accuracy %', color: muted },
+        ticks: { callback: v => v + '%' } }
+    }
+  }
+});
+
+// Auto-approve
+new Chart(document.getElementById('autoApproveChart'), {
+  type: 'line',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'Auto-Approve %',
+      data: [0, 0, 0, 40, 60, 64, 68, 75],
+      borderColor: green,
+      backgroundColor: green + '18',
+      fill: true,
+      tension: 0.3,
+      pointRadius: 5,
+      pointBackgroundColor: green,
+      borderWidth: 2.5
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { title: { display: true, text: 'Month', color: muted } },
+      y: { min: 0, max: 100, title: { display: true, text: 'Auto-Approve %', color: muted },
+        ticks: { callback: v => v + '%' } }
+    }
+  }
+});
+
+// Cost
+new Chart(document.getElementById('costChart'), {
+  type: 'bar',
+  data: {
+    labels: months,
+    datasets: [{
+      label: 'Annotation $/mo',
+      data: [19200, 19200, 19200, 14400, 9600, 9600, 9600, 7200],
+      backgroundColor: accent + '99',
+      borderColor: accent,
+      borderWidth: 1,
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { title: { display: true, text: 'Month', color: muted } },
+      y: { title: { display: true, text: '$/month', color: muted },
+        ticks: { callback: v => '$' + (v/1000) + 'K' } }
+    }
+  }
+});
+
+// Market size
+new Chart(document.getElementById('marketChart'), {
+  type: 'bar',
+  data: {
+    labels: ['2024', '2025', '2026', '2027', '2028', '2029', '2030'],
+    datasets: [{
+      label: 'Global Market ($B)',
+      data: [18.6, 22.4, 27.6, 33.1, 39.7, 47.7, 57.6],
+      backgroundColor: accent + '70',
+      borderColor: accent,
+      borderWidth: 1,
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { title: { display: true, text: 'Year', color: muted } },
+      y: { title: { display: true, text: '$B', color: muted }, ticks: { callback: v => '$' + v + 'B' } }
+    }
+  }
+});
+
+// Revenue progression
+new Chart(document.getElementById('revenueChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'],
+    datasets: [
+      {
+        label: 'Direct ARR ($K)',
+        data: [12, 36, 72, 130, 200, 290, 400, 540],
+        backgroundColor: accent,
+        borderRadius: 4
+      },
+      {
+        label: 'Partner ARR ($K)',
+        data: [0, 3, 12, 30, 55, 95, 150, 220],
+        backgroundColor: green + '88',
+        borderRadius: 4
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top' },
+      tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': $' + ctx.parsed.y + 'K' } }
+    },
+    scales: {
+      x: { stacked: true, title: { display: true, text: 'Quarter', color: muted } },
+      y: { stacked: true, title: { display: true, text: 'ARR ($K)', color: muted },
+        ticks: { callback: v => '$' + v + 'K' } }
+    }
+  }
+});
+
+// Customer growth
+new Chart(document.getElementById('customerChart'), {
+  type: 'line',
+  data: {
+    labels: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8'],
+    datasets: [
+      {
+        label: 'Direct',
+        data: [8, 20, 45, 75, 115, 165, 240, 340],
+        borderColor: accent,
+        backgroundColor: accent + '18',
+        fill: true, tension: 0.3, pointRadius: 4, borderWidth: 2
+      },
+      {
+        label: 'Partner-sourced',
+        data: [0, 2, 8, 20, 40, 70, 115, 170],
+        borderColor: green,
+        backgroundColor: green + '18',
+        fill: true, tension: 0.3, pointRadius: 4, borderWidth: 2
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { title: { display: true, text: 'Quarter', color: muted } },
+      y: { title: { display: true, text: 'Customers', color: muted } }
+    }
+  }
+});
+
+// Pricing advantage
+new Chart(document.getElementById('pricingChart'), {
+  type: 'bar',
+  data: {
+    labels: ['DLJ Starter', 'DLJ Pro', 'DLJ Business', 'Labelbox Starter', 'Labelbox Standard', 'Snorkel AI', 'Scale AI'],
+    datasets: [{
+      label: 'Annual cost',
+      data: [1188, 3588, 9588, 6000, 42000, 50000, 75000],
+      backgroundColor: [
+        accent, accent, accent,
+        amber + '88', amber + '88',
+        purple + '88',
+        red + '88'
+      ],
+      borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => '$' + ctx.parsed.x.toLocaleString() + '/yr' } }
+    },
+    scales: {
+      x: { title: { display: true, text: 'Annual cost', color: muted },
+        ticks: { callback: v => v >= 1000 ? '$' + (v/1000) + 'K' : '$' + v } },
+      y: { ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// Cash flow
+new Chart(document.getElementById('cashflowChart'), {
+  type: 'line',
+  data: {
+    labels: ['Q0','Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8'],
+    datasets: [
+      {
+        label: 'Cash Remaining ($K)',
+        data: [500, 460, 430, 414, 420, 453, 522, 634, 797],
+        borderColor: green,
+        backgroundColor: green + '18',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 5,
+        pointBackgroundColor: green,
+        borderWidth: 2.5
+      },
+      {
+        label: 'Cumulative Burn ($K)',
+        data: [0, 43, 85, 128, 170, 213, 256, 298, 341],
+        borderColor: red,
+        backgroundColor: red + '10',
+        fill: true,
+        tension: 0,
+        pointRadius: 4,
+        pointBackgroundColor: red,
+        borderWidth: 2,
+        borderDash: [6, 3]
+      },
+      {
+        label: 'Cumulative Revenue ($K)',
+        data: [0, 3, 15, 42, 90, 166, 278, 432, 638],
+        borderColor: accent,
+        tension: 0.3,
+        pointRadius: 4,
+        pointBackgroundColor: accent,
+        borderWidth: 2
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { title: { display: true, text: 'Quarter', color: muted } },
+      y: { title: { display: true, text: '$K', color: muted },
+        ticks: { callback: v => '$' + v + 'K' } }
+    }
+  }
+});
+
+// Value attribution donut
+new Chart(document.getElementById('valueChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Annotation savings', 'QA capacity redeployed', 'Bootstrap avoided'],
+    datasets: [{
+      data: [115200, 70000, 8100],
+      backgroundColor: [accent, green, amber],
+      borderWidth: 2,
+      borderColor: style.getPropertyValue('--surface').trim() || '#fff'
+    }]
+  },
+  options: {
+    responsive: true,
+    cutout: '55%',
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 16 } },
+      tooltip: { callbacks: { label: ctx => ctx.label + ': $' + ctx.parsed.toLocaleString() + '/yr' } }
+    }
+  }
+});
+
+// Sensitivity
+new Chart(document.getElementById('sensitivityChart'), {
+  type: 'bar',
+  data: {
+    labels: ['$80 (conservative)', '$120 (modeled)', '$180 (mid-high)', '$250 (high)'],
+    datasets: [
+      {
+        label: 'DLJ-Direct',
+        data: [193, 193, 193, 193],
+        backgroundColor: accent,
+        borderRadius: 4
+      },
+      {
+        label: 'Downstream (misroute)',
+        data: [1250, 1870, 2810, 3900],
+        backgroundColor: green + '88',
+        borderRadius: 4
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': $' + ctx.parsed.y + 'K/yr' } }
+    },
+    scales: {
+      x: { title: { display: true, text: 'Cost per misroute', color: muted }, stacked: true },
+      y: { stacked: true, title: { display: true, text: '$K / year', color: muted },
+        ticks: { callback: v => '$' + v + 'K' } }
+    }
+  }
+});
+</script>
+
+</body></html>

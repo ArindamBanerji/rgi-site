@@ -1,0 +1,246 @@
+<title>Data Handling Policy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #F8F9FB; --fg: #1a1f36; --muted: #64698a; --accent: #2563EB; --accent-light: #DBEAFE;
+  --green: #16a34a; --green-light: #DCFCE7; --amber: #d97706; --amber-light: #FEF3C7;
+  --red: #dc2626; --red-light: #FEE2E2;
+  --border: #E2E5EC; --card: #FFFFFF; --card-hover: #F1F5F9; --code-bg: #F1F3F8;
+  --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #94A3B8; --hero-accent: #60A5FA;
+  --section-line: #CBD5E1; --heading: 'Space Grotesk', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C0F1A; --fg: #E2E8F0; --muted: #94A3B8; --accent: #60A5FA; --accent-light: #1E3A5F;
+    --green: #4ADE80; --green-light: #0A2618; --amber: #FBBF24; --amber-light: #2A1D00;
+    --red: #F87171; --red-light: #2A0A0A;
+    --border: #1E293B; --card: #141829; --card-hover: #1E2340; --code-bg: #1A1F35;
+    --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #64748B; --hero-accent: #60A5FA;
+    --section-line: #334155; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C0F1A; --fg: #E2E8F0; --muted: #94A3B8; --accent: #60A5FA; --accent-light: #1E3A5F;
+  --green: #4ADE80; --green-light: #0A2618; --amber: #FBBF24; --amber-light: #2A1D00;
+  --red: #F87171; --red-light: #2A0A0A;
+  --border: #1E293B; --card: #141829; --card-hover: #1E2340; --code-bg: #1A1F35;
+  --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #64748B; --hero-accent: #60A5FA;
+  --section-line: #334155; color-scheme: dark;
+}
+*{box-sizing:border-box}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+.hero { background: var(--hero-bg); margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem); padding-bottom: 3rem;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.hero-inner { max-width: 800px; margin: 0 auto; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(96,165,250,0.12);
+  color: var(--hero-accent); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 1rem; }
+.hero h1 { font-family: var(--heading); font-size: 2.2rem; font-weight: 700; color: var(--hero-fg); margin: 0 0 0.5rem; text-wrap: balance; }
+.hero p { color: var(--hero-muted); font-size: 1rem; margin: 0; max-width: 620px; }
+.wrap { max-width: 800px; margin: 0 auto; padding-block: 2.5rem; }
+.section { margin-bottom: 3rem; }
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--section-line); }
+.section-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 1rem; flex-shrink: 0; }
+.section-icon.blue { background: var(--accent-light); color: var(--accent); }
+.section-icon.green { background: var(--green-light); color: var(--green); }
+.section-icon.amber { background: var(--amber-light); color: var(--amber); }
+.section-icon.red { background: var(--red-light); color: var(--red); }
+h2 { font-family: var(--heading); font-size: 1.3rem; font-weight: 600; margin: 0; }
+h3 { font-family: var(--heading); font-size: 1.05rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+p { font-size: 0.93rem; margin: 0.6rem 0; }
+a { color: var(--accent); text-decoration: none; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.8rem 0; }
+thead { background: var(--card); }
+th { text-align: left; font-weight: 600; padding: 10px 14px; border-bottom: 2px solid var(--border); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--card-hover); }
+code { font-family: 'SF Mono','Fira Code',monospace; font-size: 0.82em; background: var(--code-bg); padding: 2px 7px; border-radius: 4px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border-radius: 100px; font-size: 0.76rem; font-weight: 600; }
+.b-green { background: var(--green-light); color: var(--green); }
+.b-amber { background: var(--amber-light); color: var(--amber); }
+.b-red { background: var(--red-light); color: var(--red); }
+.b-blue { background: var(--accent-light); color: var(--accent); }
+.subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.sub { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; }
+.sub-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--accent-light); color: var(--accent);
+  display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+.sub-info .sn { font-weight: 600; font-size: 0.93rem; }
+.sub-info .sr { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+.sub-info .sd { font-size: 0.78rem; color: var(--muted); margin-top: 1px; font-style: italic; }
+.sub-info .sg { font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
+.callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 1rem 0; font-size: 0.9rem; }
+.footer { margin-top: 2rem; padding: 1.5rem 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; }
+@media (max-width: 520px) { .hero h1 { font-size: 1.7rem; } .subs { grid-template-columns: 1fr; } .footer { flex-direction: column; } }
+</style>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">⬡ Data Handling</div>
+    <h1>Data Handling Policy</h1>
+    <p>Dakshineshwari LLC — Judgment Memory (JM) and Data Label Judgment (DLJ). Covers all data processed by both services.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- §1 Scope -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">◇</div><h2>1. Scope</h2></div>
+  <p>This policy covers all data processed by the Judgment Memory (JM) API and the Data Label Judgment (DLJ) platform, both operated by Dakshineshwari LLC and hosted at <code>dlj.dakshineshwari.net</code>.</p>
+</div>
+
+<!-- §2 Classification -->
+<div class="section">
+  <div class="section-header"><div class="section-icon amber">△</div><h2>2. Data Classification</h2></div>
+  <table>
+    <thead><tr><th>Level</th><th>Definition</th><th>Examples</th><th>Handling</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-green">Public</span></td><td>Intended for public access</td><td>API docs, pricing, open-source engine</td><td>No restrictions</td></tr>
+      <tr><td><span class="badge b-blue">Internal</span></td><td>Business data, not public</td><td>Factor vectors, centroids, label decisions</td><td>Encrypted at rest, tenant-scoped, deleted on request</td></tr>
+      <tr><td><span class="badge b-amber">Confidential</span></td><td>Requires protection from unauthorized disclosure</td><td>Tenant email, API key hashes, billing state</td><td>HMAC-hashed or encrypted, minimum-access, audit-logged</td></tr>
+      <tr><td><span class="badge b-red">Restricted</span></td><td>Must never be stored</td><td>PII, financial account numbers, health data</td><td>Rejected on ingress by <code>validate_no_pii</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- §3 JM Data -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">▤</div><h2>3. Judgment Memory Data</h2></div>
+  <table>
+    <thead><tr><th>Category</th><th>Examples</th><th>Level</th><th>Retention</th></tr></thead>
+    <tbody>
+      <tr><td>Factor vectors</td><td>Normalized floats (0.0–1.0)</td><td><span class="badge b-blue">Internal</span></td><td>Until space deletion</td></tr>
+      <tr><td>Category labels</td><td>"invoice", "contract", "purchase_order"</td><td><span class="badge b-blue">Internal</span></td><td>Until space deletion</td></tr>
+      <tr><td>Scoring geometry</td><td>Centroids, action probabilities</td><td><span class="badge b-blue">Internal</span></td><td>Until space deletion</td></tr>
+      <tr><td>Reference IDs</td><td>Opaque alphanumeric (max 64 chars)</td><td><span class="badge b-blue">Internal</span></td><td>Until space deletion</td></tr>
+      <tr><td>Account data</td><td>Email, API key hashes, billing state</td><td><span class="badge b-amber">Confidential</span></td><td>Until account deletion</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- §4 DLJ Data -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">▤</div><h2>4. DLJ Data</h2></div>
+  <table>
+    <thead><tr><th>Category</th><th>Examples</th><th>Level</th><th>Retention</th></tr></thead>
+    <tbody>
+      <tr><td>Label decisions</td><td>Category assignments, quality scores, timestamps</td><td><span class="badge b-blue">Internal</span></td><td>Until project deletion</td></tr>
+      <tr><td>Labeler identifiers</td><td>Opaque UUIDs (not reversible)</td><td><span class="badge b-blue">Internal</span></td><td>Until project deletion</td></tr>
+      <tr><td>Project config</td><td>Label schemas, automation policies</td><td><span class="badge b-blue">Internal</span></td><td>Until project deletion</td></tr>
+      <tr><td>Account data</td><td>Email, billing state, project ownership</td><td><span class="badge b-amber">Confidential</span></td><td>Until account deletion</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- §5 Never Collect -->
+<div class="section">
+  <div class="section-header"><div class="section-icon red">✕</div><h2>5. Data We Never Collect</h2></div>
+  <div class="callout">
+    Neither JM nor DLJ collects, stores, or processes: government-issued ID numbers, payment card or bank account details, health/biometric/genetic data, raw labeling assets (images, text, documents), Social Security numbers, geolocation data, or advertising identifiers.
+  </div>
+  <p>JM enforces this structurally: <code>validate_no_pii</code> inspects every inbound scoring request and rejects payloads matching SSN, payment card (Luhn), email, and phone patterns. Rejected requests return HTTP 422 — data is never persisted.</p>
+</div>
+
+<!-- §6 Data Flow -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">◇</div><h2>6. Data Flow</h2></div>
+  <h3>JM</h3>
+  <p>Your application computes normalized factor vectors from your own business data. Only the resulting floats (0–1) and category labels are sent to the JM API. JM cannot reconstruct your underlying business data from these vectors — privacy-preserving by architecture.</p>
+  <h3>DLJ</h3>
+  <p>Your labeling pipeline sends label decisions (category, score, labeler ID) to the DLJ API. The underlying assets (images, documents) remain in your storage. DLJ processes label quality signals, not the content being labeled.</p>
+</div>
+
+<!-- §7 Encryption -->
+<div class="section">
+  <div class="section-header"><div class="section-icon green">⊘</div><h2>7. Encryption</h2></div>
+  <table>
+    <thead><tr><th>Layer</th><th>Standard</th></tr></thead>
+    <tbody>
+      <tr><td>In transit</td><td>TLS 1.2+ on all endpoints (enforced by Railway)</td></tr>
+      <tr><td>At rest</td><td>AES-256 disk encryption (<a href="https://railway.com/security">Railway managed PostgreSQL</a>)</td></tr>
+      <tr><td>API keys</td><td>HMAC-SHA256 with per-deployment pepper — plaintext never stored</td></tr>
+      <tr><td>Webhook secrets</td><td>Fernet symmetric encryption (AES-128-CBC + HMAC-SHA256)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- §8 Access -->
+<div class="section">
+  <div class="section-header"><div class="section-icon green">⊘</div><h2>8. Access Controls</h2></div>
+  <p>Tenant data scoped by <code>tenant_id</code> on every database query. Cross-tenant access is architecturally prevented. API keys are role-scoped (owner, scorer, verifier) with least-privilege defaults. Rate limits enforced per key and per tier (60–3,000 rpm).</p>
+</div>
+
+<!-- §9 Deletion -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">▤</div><h2>9. Data Deletion and Portability</h2></div>
+  <p><strong>Deletion:</strong> Spaces (JM) and projects (DLJ) deletable via API. Full account erasure via durable journal — replayed on startup. ZDR mode available on request.</p>
+  <p><strong>Portability:</strong> JM: <code>GET /v1/spaces/{id}/state</code> exports full engine state. DLJ: bounded snapshot exports (REPEATABLE READ, 500-row keyset pages). Both standard JSON.</p>
+</div>
+
+<!-- §10 Subprocessors -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">⬡</div><h2>10. Subprocessors</h2></div>
+  <div class="subs">
+    <div class="sub"><div class="sub-icon">R</div><div class="sub-info"><div class="sn">Railway</div><div class="sr">Application hosting, PostgreSQL</div><div class="sd">Data: all application and database data</div><div class="sg">US East</div></div></div>
+    <div class="sub"><div class="sub-icon">P</div><div class="sub-info"><div class="sn">Paddle</div><div class="sr">Subscription billing</div><div class="sd">Data: email, subscription state, payment method</div><div class="sg">EU (UK)</div></div></div>
+    <div class="sub"><div class="sub-icon">S</div><div class="sub-info"><div class="sn">Resend</div><div class="sr">Transactional email</div><div class="sd">Data: recipient email, message content</div><div class="sg">US</div></div></div>
+    <div class="sub"><div class="sub-icon">E</div><div class="sub-info"><div class="sn">Sentry</div><div class="sr">Error monitoring</div><div class="sd">Data: stack traces, request metadata (PII scrubbed)</div><div class="sg">US</div></div></div>
+  </div>
+  <p style="margin-top:0.8rem;font-size:0.88rem">No external AI/ML services, no LLM providers, no GPU compute. Subprocessors evaluated before integration, re-assessed annually.</p>
+</div>
+
+<!-- §11 Cross-Border -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">◇</div><h2>11. Cross-Border Transfers</h2></div>
+  <p>Application data stored in Railway US East. Billing via Paddle in the UK under EU data protection standards. Email (Resend) and monitoring (Sentry) in the US. No data transferred outside US and UK.</p>
+</div>
+
+<!-- §12 BCP/DR -->
+<div class="section">
+  <div class="section-header"><div class="section-icon amber">△</div><h2>12. Business Continuity</h2></div>
+  <table>
+    <thead><tr><th>Component</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Hosting</td><td>Railway US East, managed infrastructure</td></tr>
+      <tr><td>Backups</td><td>Automated daily PostgreSQL backups (Railway Pro), 7-day retention</td></tr>
+      <tr><td>RPO</td><td>24 hours (daily backup cadence)</td></tr>
+      <tr><td>RTO</td><td>Under 30 minutes (redeploy from Git + restore from backup)</td></tr>
+      <tr><td>Deployment</td><td>Auto-deploy from GitHub. Rollback via <code>git revert</code> (< 5 min)</td></tr>
+      <tr><td>Durability</td><td>Erasure journal replayed on startup ensures deletion completeness</td></tr>
+      <tr><td>Multi-region</td><td>Planned — single-region acknowledged as current limitation</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- §13 Change Mgmt -->
+<div class="section">
+  <div class="section-header"><div class="section-icon green">◈</div><h2>13. Change Management</h2></div>
+  <p>All changes: feature branches → automated code review → full test suite gate (330+ tests, zero failures required) → mypy type checking → architectural invariant checks → auto-deploy on merge. Rollback: <code>git revert</code> + push (< 5 minutes).</p>
+  <p>Compensating controls for solo-developer operation: AI-assisted code review, production E2E verification after every deploy (43 live tests), and structural invariant checks enforcing no cross-tenant patterns, no PII in logs, no plaintext credentials.</p>
+</div>
+
+<!-- §14 Vuln Mgmt -->
+<div class="section">
+  <div class="section-header"><div class="section-icon amber">△</div><h2>14. Vulnerability Management</h2></div>
+  <p>Dependencies scanned with <code>pip-audit</code> on every release. GitHub Dependabot enabled for continuous CVE monitoring. Container images from pinned base images. Patch cadence: 7 days (critical/high), 30 days (medium/low).</p>
+</div>
+
+<!-- §15 DPA -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">◇</div><h2>15. Data Processing Agreement</h2></div>
+  <p>A DPA is available on request for enterprise accounts. Contact <strong>security@dakshineshwari.net</strong> to request one or discuss specific data handling requirements.</p>
+</div>
+
+<div class="footer">
+  <span>Dakshineshwari LLC</span>
+  <span><a href="https://rgi.dakshineshwari.net">rgi.dakshineshwari.net</a></span>
+  <span><a href="https://dlj.dakshineshwari.net">dlj.dakshineshwari.net</a></span>
+  <span style="flex-basis:100%;margin-top:0.3rem">Reviewed when subprocessors, data categories, or hosting regions change. Current version: December 2026.</span>
+</div>
+
+</div>

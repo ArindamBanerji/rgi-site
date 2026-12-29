@@ -1,0 +1,210 @@
+<title>DLJ Security</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #F8F9FB; --fg: #1a1f36; --muted: #64698a; --accent: #2563EB; --accent-light: #DBEAFE;
+  --green: #16a34a; --green-light: #DCFCE7; --amber: #d97706; --amber-light: #FEF3C7;
+  --border: #E2E5EC; --card: #FFFFFF; --card-hover: #F1F5F9; --code-bg: #F1F3F8;
+  --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #94A3B8; --hero-accent: #60A5FA;
+  --section-line: #CBD5E1; --heading: 'Space Grotesk', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C0F1A; --fg: #E2E8F0; --muted: #94A3B8; --accent: #60A5FA; --accent-light: #1E3A5F;
+    --green: #4ADE80; --green-light: #0A2618; --amber: #FBBF24; --amber-light: #2A1D00;
+    --border: #1E293B; --card: #141829; --card-hover: #1E2340; --code-bg: #1A1F35;
+    --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #64748B; --hero-accent: #60A5FA;
+    --section-line: #334155; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C0F1A; --fg: #E2E8F0; --muted: #94A3B8; --accent: #60A5FA; --accent-light: #1E3A5F;
+  --green: #4ADE80; --green-light: #0A2618; --amber: #FBBF24; --amber-light: #2A1D00;
+  --border: #1E293B; --card: #141829; --card-hover: #1E2340; --code-bg: #1A1F35;
+  --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #64748B; --hero-accent: #60A5FA;
+  --section-line: #334155; color-scheme: dark;
+}
+*{box-sizing:border-box}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+.hero { background: var(--hero-bg); margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem); padding-bottom: 3rem;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.hero-inner { max-width: 800px; margin: 0 auto; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(96,165,250,0.12);
+  color: var(--hero-accent); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 1rem; }
+.hero h1 { font-family: var(--heading); font-size: 2.2rem; font-weight: 700; color: var(--hero-fg); margin: 0 0 0.5rem; text-wrap: balance; }
+.hero p { color: var(--hero-muted); font-size: 1rem; margin: 0; max-width: 580px; }
+.hero-stats { display: flex; gap: 2rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.hero-stat { display: flex; flex-direction: column; }
+.hero-stat .num { font-family: var(--heading); font-size: 1.5rem; font-weight: 700; color: var(--hero-fg); font-variant-numeric: tabular-nums; }
+.hero-stat .lbl { font-size: 0.75rem; color: var(--hero-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.wrap { max-width: 800px; margin: 0 auto; padding-block: 2.5rem; }
+.section { margin-bottom: 3rem; }
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--section-line); }
+.section-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 1rem; flex-shrink: 0; }
+.section-icon.blue { background: var(--accent-light); color: var(--accent); }
+.section-icon.green { background: var(--green-light); color: var(--green); }
+.section-icon.amber { background: var(--amber-light); color: var(--amber); }
+h2 { font-family: var(--heading); font-size: 1.3rem; font-weight: 600; margin: 0; }
+h3 { font-family: var(--heading); font-size: 1.05rem; font-weight: 600; margin: 1.5rem 0 0.5rem; }
+p { font-size: 0.93rem; margin: 0.6rem 0; }
+a { color: var(--accent); text-decoration: none; }
+.controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.ctrl { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; display: flex; align-items: flex-start; gap: 10px; }
+.ctrl-check { width: 20px; height: 20px; border-radius: 50%; background: var(--green-light); color: var(--green);
+  display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+.ctrl-text .cl { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 2px; }
+.ctrl-text .cv { font-size: 0.88rem; font-weight: 500; color: var(--fg); }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.8rem 0; }
+thead { background: var(--card); }
+th { text-align: left; font-weight: 600; padding: 10px 14px; border-bottom: 2px solid var(--border); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--card-hover); }
+code { font-family: 'SF Mono','Fira Code',monospace; font-size: 0.82em; background: var(--code-bg); padding: 2px 7px; border-radius: 4px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border-radius: 100px; font-size: 0.76rem; font-weight: 600; }
+.b-green { background: var(--green-light); color: var(--green); }
+.b-amber { background: var(--amber-light); color: var(--amber); }
+.subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.sub { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; gap: 12px; align-items: flex-start; }
+.sub-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--accent-light); color: var(--accent);
+  display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+.sub-info .sn { font-weight: 600; font-size: 0.93rem; }
+.sub-info .sr { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+.sub-info .sg { font-size: 0.75rem; color: var(--muted); margin-top: 1px; }
+.callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 1rem 0; font-size: 0.9rem; }
+.footer { margin-top: 2rem; padding: 1.5rem 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; }
+@media (max-width: 520px) { .hero h1 { font-size: 1.7rem; } .hero-stats { gap: 1.2rem; } .controls { grid-template-columns: 1fr; } .subs { grid-template-columns: 1fr; } .footer { flex-direction: column; } }
+</style>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">⬡ Security</div>
+    <h1>Data Label Judgment — Security</h1>
+    <p>How DLJ protects your labeling data. Machine predictions and human-verified outcomes are strictly separated by design.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">474</span><span class="lbl">Backend Tests</span></div>
+      <div class="hero-stat"><span class="num">53</span><span class="lbl">E2E + Smoke Tests</span></div>
+      <div class="hero-stat"><span class="num">21</span><span class="lbl">Live Ops Tests</span></div>
+      <div class="hero-stat"><span class="num">0</span><span class="lbl">Raw Assets Stored</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">◇</div><h2>Architecture</h2></div>
+  <p>DLJ (Data Label Judgment) is a hosted labeling quality platform. Your team submits labels, corrections, and quality assessments through the DLJ interface or API. DLJ scores labeling decisions using the Graph Attention Engine — learning which labelers are accurate on which data types, detecting quality drift, and recommending review priorities.</p>
+  <div class="callout">
+    <strong>Label metadata only.</strong> DLJ processes category assignments, quality scores, labeler identifiers, and timestamps. The actual data being labeled (images, text, documents) stays in your labeling pipeline — DLJ never receives the underlying assets.
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header"><div class="section-icon green">⊘</div><h2>Technical Controls</h2></div>
+  <div class="controls">
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Encryption in Transit</div><div class="cv">TLS 1.2+ on all endpoints</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Encryption at Rest</div><div class="cv">AES-256 (<a href="https://railway.com/security">Railway</a>)</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Authentication</div><div class="cv">Admin API keys, session-based UI auth</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Tenant Isolation</div><div class="cv">Project-scoped data, per-tenant billing</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Rate Limiting</div><div class="cv">Per-endpoint throttling</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Input Validation</div><div class="cv">Strict Pydantic models, schema enforcement</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Webhook Auth</div><div class="cv">HMAC-signed, encrypted secrets</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Error Monitoring</div><div class="cv">Sentry with PII scrubbing</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Billing Security</div><div class="cv">Paddle-managed, no card data stored</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Export Controls</div><div class="cv">Bounded snapshots, concurrent limits</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Prediction Isolation</div><div class="cv">Machine predictions never train the engine</div></div></div>
+    <div class="ctrl"><div class="ctrl-check">✓</div><div class="ctrl-text"><div class="cl">Self-Serve Signup</div><div class="cv">Rate-limited registration, email verification</div></div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">▤</div><h2>Data Handling</h2></div>
+  <h3>What DLJ stores</h3>
+  <table>
+    <thead><tr><th>Data</th><th>Content</th><th>Classification</th></tr></thead>
+    <tbody>
+      <tr><td>Label decisions</td><td>Category assignments, quality scores, timestamps</td><td><span class="badge b-green">Internal</span></td></tr>
+      <tr><td>Labeler identifiers</td><td>Opaque UUIDs assigned at project creation (not reversible)</td><td><span class="badge b-green">Internal</span></td></tr>
+      <tr><td>Project config</td><td>Label schemas, automation policies, thresholds</td><td><span class="badge b-green">Internal</span></td></tr>
+      <tr><td>Scoring geometry</td><td>Centroids, factor vectors (0–1 floats)</td><td><span class="badge b-green">Internal</span></td></tr>
+      <tr><td>Account metadata</td><td>Email, billing state, project ownership</td><td><span class="badge b-amber">Confidential</span></td></tr>
+    </tbody>
+  </table>
+  <h3>What DLJ never stores</h3>
+  <p>The images, text, documents, or other media being labeled. Payment card numbers (Paddle handles all payment processing). Passwords in plaintext (all credentials are hashed).</p>
+  <h3>Data Deletion</h3>
+  <p>Projects deleted by account owner. Full tenant erasure via durable journal — replayed on startup for completeness across all data stores.</p>
+</div>
+
+<div class="section">
+  <div class="section-header"><div class="section-icon amber">△</div><h2>Labeling-Specific Security</h2></div>
+  <p>DLJ enforces strict separation between machine predictions and human-verified outcomes. Machine predictions (auto-approve, confidence-based routing) are tracked in a separate store and <strong>never call the learning engine</strong>. Only human-observed outcomes train the scoring geometry. This prevents feedback loops where machine errors compound.</p>
+  <p>Automation policies require explicit opt-in per project. The conservation gate monitors aggregate accuracy and pauses autonomous scoring if quality degrades, requiring human review to resume.</p>
+</div>
+
+<div class="section">
+  <div class="section-header"><div class="section-icon green">◈</div><h2>Reliability</h2></div>
+  <table>
+    <thead><tr><th>Suite</th><th>Tests</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Backend (pytest)</td><td>474</td><td><span class="badge b-green">Passing</span></td></tr>
+      <tr><td>Playwright smoke</td><td>7</td><td><span class="badge b-green">Passing</span></td></tr>
+      <tr><td>Playwright screens</td><td>25</td><td><span class="badge b-green">Passing</span></td></tr>
+      <tr><td>Ops E2E (live Railway)</td><td>21</td><td><span class="badge b-green">Passing</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-header"><div class="section-icon amber">△</div><h2>Vulnerability Management</h2></div>
+  <p>Dependencies scanned with <code>pip-audit</code> on every release. GitHub Dependabot enabled for continuous CVE monitoring. Vulnerabilities patched within 7 days (critical) or 30 days (non-critical).</p>
+</div>
+
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">⊕</div><h2>Incident Response</h2></div>
+  <p>Incidents follow the <a href="incident-response.html">Incident Response Plan</a>. Detection via Sentry alerting and Railway monitoring. Incidents acknowledged within 4 hours, affected accounts notified within 72 hours of confirmed unauthorized access.</p>
+  <p>Primary: <strong>security@dakshineshwari.net</strong> · Escalation: <strong>arindam.banerji@dakshineshwari.net</strong></p>
+</div>
+
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">⬡</div><h2>Subprocessors</h2></div>
+  <div class="subs">
+    <div class="sub"><div class="sub-icon">R</div><div class="sub-info"><div class="sn">Railway</div><div class="sr">Application hosting, PostgreSQL</div><div class="sg">US East</div></div></div>
+    <div class="sub"><div class="sub-icon">P</div><div class="sub-info"><div class="sn">Paddle</div><div class="sr">Subscription billing</div><div class="sg">EU (UK)</div></div></div>
+    <div class="sub"><div class="sub-icon">S</div><div class="sub-info"><div class="sn">Resend</div><div class="sr">Transactional email</div><div class="sg">US</div></div></div>
+    <div class="sub"><div class="sub-icon">E</div><div class="sub-info"><div class="sn">Sentry</div><div class="sr">Error monitoring (PII scrubbed)</div><div class="sg">US</div></div></div>
+  </div>
+  <p style="margin-top:0.8rem;font-size:0.88rem">No external AI/ML services, no LLM calls, no GPU compute. Scoring is deterministic computational geometry.</p>
+</div>
+
+<div class="section">
+  <div class="section-header"><div class="section-icon green">◉</div><h2>Compliance</h2></div>
+  <table>
+    <thead><tr><th>Standard</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>GDPR</td><td><span class="badge b-amber">Aligned</span> — minimal data, deletion on request, subprocessor disclosure. ROPA in progress.</td></tr>
+      <tr><td>CCPA</td><td><span class="badge b-green">Compliant</span> — no sale of personal data, deletion supported</td></tr>
+      <tr><td>SOC 2 Type I</td><td><span class="badge b-amber">Planned</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">⬢</div><h2>Open Source</h2></div>
+  <p>Core Graph Attention Engine: Apache 2.0, <a href="https://github.com/ArindamBanerji/graph-attention-engine">github.com/ArindamBanerji/graph-attention-engine</a>. GAE 0.9.2, 1,462 engine tests.</p>
+</div>
+
+<div class="footer">
+  <span>Dakshineshwari LLC</span>
+  <span><a href="https://dlj.dakshineshwari.net">dlj.dakshineshwari.net</a></span>
+  <span>security@dakshineshwari.net</span>
+  <span style="flex-basis:100%;margin-top:0.3rem">Security posture as of December 2026.</span>
+</div>
+
+</div>

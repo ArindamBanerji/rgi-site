@@ -1,4 +1,4 @@
-<!-- RGI-JUDGMENT-EVALS v13 | 2026-12-27 -->
+<!-- RGI-JUDGMENT-EVALS v14 | 2026-12-28 -->
 <title>Judgment Evals</title>
 <meta name="description" content="Plug learning into your existing eval pipeline. Every verified correction compounds.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -171,6 +171,7 @@ footer a { margin-right: 16px; }
   .price-card.featured { transform: none; }
 }
 @media (max-width: 480px) {
+  [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
   .hero { padding: 48px 0 56px; }
   .section { padding-block: 48px; }
   .int-grid, .price-grid { grid-template-columns: 1fr; }
@@ -191,6 +192,8 @@ footer a { margin-right: 16px; }
       <a href="#start">Get started</a>
       <a href="#quickstart">Quickstart</a>
       <a href="#pricing">Pricing</a>
+      <a href="#agents">Agents</a>
+      <a href="#cicd">CI/CD</a>
       <a href="https://rgi.dakshineshwari.net/evals/">Research</a>
     </div>
   </nav>
@@ -207,6 +210,7 @@ footer a { margin-right: 16px; }
         <div class="hero-actions">
           <a class="btn btn-primary" href="#start">Get started &rarr;</a>
           <a class="btn btn-secondary" href="#quickstart">See the code</a>
+          <a class="btn btn-secondary" href="https://colab.research.google.com/drive/18KgccfIWcgqteSIHwE7_2M5jSUCJxvpr?usp=sharing" style="font-size:.85rem">Try the Colab &rarr;</a>
         </div>
       </div>
       <div class="hero-card">
@@ -314,7 +318,7 @@ footer a { margin-right: 16px; }
       </div>
     </div>
 
-    <div class="screenshot" style="margin-top:20px"><img src="screenshots_je/je_02_terminal_output.png" alt="Terminal showing 19 passed verification checks including create_space, score, verify, JEV, and batch operations" loading="lazy"><div class="screenshot-caption">All 19 API checks pass against the live endpoint</div></div>
+    <div class="screenshot" style="margin-top:20px"><img src="screenshots_je/je_02_terminal_output.png" alt="Terminal showing 24 passed verification checks including create_space, score, verify, JEV, and batch operations" loading="lazy"><div class="screenshot-caption">All 24 API checks pass against the live endpoint</div></div>
 
     <div class="code-block" style="margin-top:20px">
       <div class="code-header"><span>Python</span> With LangChain / any eval framework</div>
@@ -355,7 +359,86 @@ footer a { margin-right: 16px; }
       <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&Delta;</span> Compare learned vs. cold accuracy</h3><p>JEV (Judgment Eval Value) pairs every scored decision with what a cold scorer would have said. See exactly how much learning helped.</p></div>
       <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&check;</span> Learn from expert corrections</h3><p>Human reviewers confirm or override recommendations. Each correction is signed evidence that the scorer uses to improve.</p></div>
       <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&harr;</span> Add to LangSmith, Braintrust, or custom</h3><p>JE works alongside any eval framework. Add the callback or call the REST API &mdash; your pipeline stays the same.</p></div>
+      <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&#9881;</span> Register named agents</h3><p>Version your eval agents. Each version warm-starts from learned centroids &mdash; v2.1 starts where v2.0 finished. <a href="#agents">See how &rarr;</a></p></div>
+      <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&#9632;</span> Gate your CI pipeline</h3><p>Block deploys when eval accuracy drops below your threshold. GitHub Action or CLI &mdash; one line. <a href="#cicd">See the YAML &rarr;</a></p></div>
       <div class="cap-card"><h3><span class="cap-icon" aria-hidden="true">&uarr;</span> Scale to Enterprise Brain when ready</h3><p>JE runs on Judgment Memory (JM), the same infrastructure behind <a href="https://rgi.dakshineshwari.net/jm-eb/">Enterprise Brain</a>. Upgrade when you need dashboards, entity tracking, and expert panels.</p></div>
+    </div>
+  </section>
+
+  <!-- Eval Agents (EXT-1) -->
+  <section class="w section" id="agents">
+    <div class="section-head">
+      <h2>Register your agents</h2>
+      <p>Named, versioned agents with warm-start on version change. Score and verify through the agent, not the raw space.</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>Python</span> Register + score through an agent</div>
+      <div class="code-body"><pre><span class="tk-cm"># Register a named eval agent (REST — SDK wrapper in progress)</span>
+<span class="tk-var">agent</span> <span class="tk-op">=</span> <span class="tk-var">jm</span><span class="tk-op">.</span><span class="tk-fn">post</span><span class="tk-op">(</span><span class="tk-str">"/v1/eval-agents"</span><span class="tk-op">,</span> json<span class="tk-op">={</span>
+    <span class="tk-str">"name"</span><span class="tk-op">:</span> <span class="tk-str">"my-classifier"</span><span class="tk-op">,</span>
+    <span class="tk-str">"version"</span><span class="tk-op">:</span> <span class="tk-str">"2.1.0"</span><span class="tk-op">,</span>
+    <span class="tk-str">"owner"</span><span class="tk-op">:</span> <span class="tk-str">"ml-team"</span><span class="tk-op">,</span>
+    <span class="tk-str">"categories"</span><span class="tk-op">:</span> <span class="tk-op">[</span><span class="tk-str">"accuracy"</span><span class="tk-op">,</span> <span class="tk-str">"safety"</span><span class="tk-op">],</span>
+    <span class="tk-str">"actions"</span><span class="tk-op">:</span> <span class="tk-op">[</span><span class="tk-str">"pass"</span><span class="tk-op">,</span> <span class="tk-str">"review"</span><span class="tk-op">],</span>
+    <span class="tk-str">"factors"</span><span class="tk-op">:</span> <span class="tk-op">[</span><span class="tk-str">"coherence"</span><span class="tk-op">,</span> <span class="tk-str">"relevance"</span><span class="tk-op">],</span>
+    <span class="tk-str">"oracle_policy"</span><span class="tk-op">:</span> <span class="tk-str">"fixture"</span>
+<span class="tk-op">})</span>
+
+<span class="tk-cm"># Score through the agent (auto-routed to its space)</span>
+<span class="tk-var">result</span> <span class="tk-op">=</span> <span class="tk-var">jm</span><span class="tk-op">.</span><span class="tk-fn">score</span><span class="tk-op">(</span>space_id<span class="tk-op">=</span><span class="tk-var">agent</span><span class="tk-op">[</span><span class="tk-str">"space_id"</span><span class="tk-op">],</span> <span class="tk-op">...)</span>
+
+<span class="tk-cm"># Version change → warm start from learned centroids</span>
+<span class="tk-cm"># PATCH /v1/eval-agents/{id} with {"version": "2.2.0"}</span>
+<span class="tk-cm"># New space seeded from old, old receipts preserved</span></pre>
+      </div>
+    </div>
+    <p style="margin-top:16px;color:var(--ink2)">Each agent creates a scoring space on registration. Version changes warm-start a new space from learned centroids &mdash; the new version starts where the old one finished. Soft delete preserves history.</p>
+  </section>
+
+  <!-- CI/CD Gate (EXT-4) -->
+  <section class="w section" id="cicd">
+    <div class="section-head">
+      <h2>Add to your CI pipeline</h2>
+      <p>Block a deploy when eval accuracy drops. The gate checks delta, accuracy, and drift &mdash; one YAML step.</p>
+    </div>
+    <div class="code-block">
+      <div class="code-header"><span>YAML</span> .github/workflows/eval.yml</div>
+      <div class="code-body"><pre><span class="tk-cm"># Add after your eval run completes</span>
+<span class="tk-kw">- name:</span> <span class="tk-str">JE Eval Gate</span>
+  <span class="tk-kw">uses:</span> <span class="tk-str">ArindamBanerji/jm-service/.github/actions/je-eval@main</span>
+  <span class="tk-kw">with:</span>
+    <span class="tk-var">api_key</span><span class="tk-op">:</span> <span class="tk-str">${{ secrets.JM_API_KEY }}</span>
+    <span class="tk-var">space_id</span><span class="tk-op">:</span> <span class="tk-str">${{ vars.JE_SPACE_ID }}</span>
+    <span class="tk-var">min_accuracy</span><span class="tk-op">:</span> <span class="tk-num">0.70</span>
+    <span class="tk-var">min_delta</span><span class="tk-op">:</span> <span class="tk-num">0.05</span>
+    <span class="tk-var">max_drift</span><span class="tk-op">:</span> <span class="tk-num">0.15</span></pre>
+      </div>
+    </div>
+    <div class="code-block" style="margin-top:16px">
+      <div class="code-header"><span>CLI</span> Or run locally</div>
+      <div class="code-body"><pre><span class="tk-cm"># pip install graph-attention-engine[hosted]</span>
+<span class="tk-var">$</span> <span class="tk-fn">je-eval</span> <span class="tk-op">--</span>space-id <span class="tk-str">$SPACE_ID</span> <span class="tk-op">--</span>min-accuracy <span class="tk-num">0.70</span> <span class="tk-op">--</span>min-delta <span class="tk-num">0.05</span>
+<span class="tk-cm"># Exit 0 = pass, Exit 1 = gate failed</span></pre>
+      </div>
+    </div>
+    <p style="margin-top:16px;color:var(--ink2)">The gate checks three things: learned accuracy above your threshold, delta (learned vs. cold) above minimum, and drift below maximum. Any failure blocks the deploy with a detailed report. Also available as a CLI command for local testing.</p>
+  </section>
+
+  <!-- Task Tracking + Framework note -->
+  <section class="w section">
+    <div class="section-head">
+      <h2>Track eval runs as tasks</h2>
+      <p>Group decisions into tasks. Each eval run, CI job, or experiment becomes a named task with its own accuracy.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px">
+        <h3 style="font-size:1.05rem;margin-bottom:8px">Task tracking (EXT-2)</h3>
+        <p style="color:var(--ink2);font-size:.93rem">Score and verify with an optional <code style="background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:.85rem">task_id</code>. Each task tracks its own accuracy, start time, and completion state. Filter decisions by task to see per-run performance.</p>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px">
+        <h3 style="font-size:1.05rem;margin-bottom:8px">Framework callbacks (EXT-3)</h3>
+        <p style="color:var(--ink2);font-size:.93rem">JMAgentCallback wraps score and verify with retry and task lifecycle. Works with LangSmith, Braintrust, W&amp;B Weave, and custom pipelines. Each framework adapter is a pip extra.</p>
+      </div>
     </div>
   </section>
 

@@ -1,0 +1,229 @@
+<title>Incident Response Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #F8F9FB; --fg: #1a1f36; --muted: #64698a; --accent: #2563EB; --accent-light: #DBEAFE;
+  --green: #16a34a; --green-light: #DCFCE7; --amber: #d97706; --amber-light: #FEF3C7;
+  --red: #dc2626; --red-light: #FEE2E2;
+  --border: #E2E5EC; --card: #FFFFFF; --card-hover: #F1F5F9; --code-bg: #F1F3F8;
+  --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #94A3B8; --hero-accent: #60A5FA;
+  --section-line: #CBD5E1; --heading: 'Space Grotesk', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C0F1A; --fg: #E2E8F0; --muted: #94A3B8; --accent: #60A5FA; --accent-light: #1E3A5F;
+    --green: #4ADE80; --green-light: #0A2618; --amber: #FBBF24; --amber-light: #2A1D00;
+    --red: #F87171; --red-light: #2A0A0A;
+    --border: #1E293B; --card: #141829; --card-hover: #1E2340; --code-bg: #1A1F35;
+    --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #64748B; --hero-accent: #60A5FA;
+    --section-line: #334155; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C0F1A; --fg: #E2E8F0; --muted: #94A3B8; --accent: #60A5FA; --accent-light: #1E3A5F;
+  --green: #4ADE80; --green-light: #0A2618; --amber: #FBBF24; --amber-light: #2A1D00;
+  --red: #F87171; --red-light: #2A0A0A;
+  --border: #1E293B; --card: #141829; --card-hover: #1E2340; --code-bg: #1A1F35;
+  --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #64748B; --hero-accent: #60A5FA;
+  --section-line: #334155; color-scheme: dark;
+}
+*{box-sizing:border-box}
+body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }
+.hero { background: var(--hero-bg); margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3rem); padding-bottom: 3rem;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.hero-inner { max-width: 800px; margin: 0 auto; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(96,165,250,0.12);
+  color: var(--hero-accent); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 1rem; }
+.hero h1 { font-family: var(--heading); font-size: 2.2rem; font-weight: 700; color: var(--hero-fg); margin: 0 0 0.5rem; text-wrap: balance; }
+.hero p { color: var(--hero-muted); font-size: 1rem; margin: 0; max-width: 620px; }
+.hero-contact { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.hero-contact span { color: var(--hero-fg); font-size: 0.9rem; font-weight: 500; }
+.hero-contact .lbl { color: var(--hero-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.wrap { max-width: 800px; margin: 0 auto; padding-block: 2.5rem; }
+.section { margin-bottom: 3rem; }
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem; padding-bottom: 0.6rem; border-bottom: 2px solid var(--section-line); }
+.section-icon { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 1rem; flex-shrink: 0; }
+.section-icon.blue { background: var(--accent-light); color: var(--accent); }
+.section-icon.green { background: var(--green-light); color: var(--green); }
+.section-icon.amber { background: var(--amber-light); color: var(--amber); }
+.section-icon.red { background: var(--red-light); color: var(--red); }
+h2 { font-family: var(--heading); font-size: 1.3rem; font-weight: 600; margin: 0; }
+p { font-size: 0.93rem; margin: 0.6rem 0; }
+a { color: var(--accent); text-decoration: none; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.8rem 0; }
+thead { background: var(--card); }
+th { text-align: left; font-weight: 600; padding: 10px 14px; border-bottom: 2px solid var(--border); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--card-hover); }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border-radius: 100px; font-size: 0.76rem; font-weight: 600; }
+.b-red { background: var(--red-light); color: var(--red); }
+.b-amber { background: var(--amber-light); color: var(--amber); }
+.b-green { background: var(--green-light); color: var(--green); }
+
+.phase { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin: 12px 0; display: flex; gap: 16px; align-items: flex-start; }
+.phase-num { font-family: var(--heading); font-size: 1.8rem; font-weight: 700; color: var(--accent); min-width: 36px; line-height: 1; }
+.phase-body { flex: 1; min-width: 0; }
+.phase-title { font-family: var(--heading); font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+.phase-time { color: var(--muted); font-size: 0.78rem; font-weight: 500; margin-bottom: 6px; }
+.phase-body p { margin: 4px 0; font-size: 0.88rem; }
+
+.callout { background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 1rem 0; font-size: 0.9rem; }
+.footer { margin-top: 2rem; padding: 1.5rem 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.5rem; }
+@media (max-width: 520px) { .hero h1 { font-size: 1.7rem; } .phase { flex-direction: column; gap: 8px; } .phase-num { font-size: 1.3rem; } .footer { flex-direction: column; } }
+</style>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">⬡ Incident Response</div>
+    <h1>Incident Response Plan</h1>
+    <p>Dakshineshwari LLC — Judgment Memory (JM) and Data Label Judgment (DLJ). Six-phase response from detection through post-incident review.</p>
+    <div class="hero-contact">
+      <div><div class="lbl">Primary</div><span>security@dakshineshwari.net</span></div>
+      <div><div class="lbl">Escalation</div><span>arindam.banerji@dakshineshwari.net</span></div>
+      <div><div class="lbl">Acknowledgment</div><span>Within 4 hours</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- §1 Scope -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">◇</div><h2>1. Scope</h2></div>
+  <p>This plan covers security incidents affecting JM, DLJ, and their shared infrastructure at <code>dlj.dakshineshwari.net</code>. A security incident is any event that compromises the confidentiality, integrity, or availability of tenant data or service operations.</p>
+</div>
+
+<!-- §2 Team -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">◇</div><h2>2. Incident Team</h2></div>
+  <table>
+    <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td>Incident Lead</td><td>Arindam Banerji, Founder/CDO — triage, containment, notification</td></tr>
+      <tr><td>Engineering</td><td>Root cause analysis, remediation, deployment</td></tr>
+      <tr><td>Communications</td><td>Customer notification, status updates</td></tr>
+    </tbody>
+  </table>
+  <p>All reports acknowledged within 4 hours. Outside business hours, the escalation address is monitored via mobile push notifications.</p>
+</div>
+
+<!-- §3 Severity -->
+<div class="section">
+  <div class="section-header"><div class="section-icon amber">△</div><h2>3. Severity Classification</h2></div>
+  <table>
+    <thead><tr><th>Severity</th><th>Definition</th><th>Response</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-red">Critical</span></td><td>Confirmed unauthorized data access, exfiltration, or complete service compromise</td><td>Begin within 1 hour</td></tr>
+      <tr><td><span class="badge b-amber">High</span></td><td>Credential compromise, active exploitation, sustained outage</td><td>Begin within 4 hours</td></tr>
+      <tr><td><span class="badge b-green">Low</span></td><td>Blocked access attempt, minor vulnerability, brief degradation</td><td>Begin within 24 hours</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- §4 Phases -->
+<div class="section">
+  <div class="section-header"><div class="section-icon green">◈</div><h2>4. Response Phases</h2></div>
+
+  <div class="phase">
+    <div class="phase-num">1</div>
+    <div class="phase-body">
+      <div class="phase-title">Detection</div>
+      <div class="phase-time">Ongoing</div>
+      <p><strong>Automated:</strong> Sentry error monitoring with alerting on anomalous error rates, authentication failures, and unexpected exceptions. Railway infrastructure monitoring for resource exhaustion and network anomalies.</p>
+      <p><strong>Indicators:</strong> Spike in 401/403 responses, unusual scoring volume from a single key, unhandled exceptions in auth or billing paths, CPU/memory anomalies.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">2</div>
+    <div class="phase-body">
+      <div class="phase-title">Triage</div>
+      <div class="phase-time">Within 1 hour</div>
+      <p>Classify severity. Determine affected tenants and data. Identify attack vector (compromised key, infrastructure vulnerability, application bug, subprocessor breach). Open incident record with timestamp, severity, and scope.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">3</div>
+    <div class="phase-body">
+      <div class="phase-title">Containment</div>
+      <div class="phase-time">Critical: immediate · High: within 4 hours</div>
+      <p><strong>Credential compromise:</strong> Revoke affected API keys immediately (takes effect within seconds). Issue replacement keys.</p>
+      <p><strong>Infrastructure compromise:</strong> Redeploy from known-good commit. Rotate all server-side secrets (operator token, Paddle keys, webhook encryption key, Sentry DSN).</p>
+      <p><strong>Application vulnerability:</strong> Deploy patch. If immediate patch unavailable, rate-limit or disable the affected endpoint.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">4</div>
+    <div class="phase-body">
+      <div class="phase-title">Notification</div>
+      <div class="phase-time">Within 72 hours of confirmation</div>
+      <p>Affected tenants notified via account email. Notification includes: what happened, data affected, containment actions, what the tenant should do, and a point of contact. Regulatory authorities notified per applicable law (GDPR Article 33, state breach statutes).</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">5</div>
+    <div class="phase-body">
+      <div class="phase-title">Remediation</div>
+      <div class="phase-time">Varies by severity</div>
+      <p><strong>Root cause:</strong> Identify the precise failure and document the attack chain. <strong>Fix:</strong> Deploy code/config change, add regression tests, update monitoring. <strong>Verify:</strong> Run full E2E production test suite (43 JM tests, 21 DLJ ops tests) to confirm fix and no regression.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">6</div>
+    <div class="phase-body">
+      <div class="phase-title">Post-Incident Review</div>
+      <div class="phase-time">Within 5 business days</div>
+      <p>Written review: timeline, root cause, impact assessment, actions taken, prevention measures. Shared with affected tenants on request. Lessons incorporated into the security program and test suite.</p>
+    </div>
+  </div>
+</div>
+
+<!-- §5 Breach -->
+<div class="section">
+  <div class="section-header"><div class="section-icon red">✕</div><h2>5. Data Breach Procedures</h2></div>
+  <table>
+    <thead><tr><th>Action</th><th>Timeline</th></tr></thead>
+    <tbody>
+      <tr><td>Revoke all potentially compromised keys</td><td>Immediately</td></tr>
+      <tr><td>Determine scope of data accessed</td><td>Within 24 hours</td></tr>
+      <tr><td>Notify affected tenants</td><td>Within 72 hours</td></tr>
+      <tr><td>Notify regulators (if required)</td><td>Per applicable statute</td></tr>
+      <tr><td>Complete post-incident review</td><td>Within 5 business days</td></tr>
+      <tr><td>Implement preventive measures</td><td>Within 15 business days</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>Inherently low-risk data model.</strong> JM factor vectors (0–1 floats) and category labels cannot reconstruct underlying business data or identify individuals. A breach of JM scoring data exposes decision geometry, not personal or financial information.
+  </div>
+</div>
+
+<!-- §6 Disclosure -->
+<div class="section">
+  <div class="section-header"><div class="section-icon green">◈</div><h2>6. Responsible Disclosure</h2></div>
+  <p>Security researchers who discover vulnerabilities are encouraged to report them to <strong>security@dakshineshwari.net</strong>. Reports acknowledged within 48 hours, initial assessment within 5 business days. No legal action against good-faith researchers.</p>
+</div>
+
+<!-- §7 Maintenance -->
+<div class="section">
+  <div class="section-header"><div class="section-icon blue">◇</div><h2>7. Plan Maintenance</h2></div>
+  <p>Reviewed after every incident and at minimum annually. Infrastructure, subprocessor, or team changes trigger a review. Current version: December 2026.</p>
+</div>
+
+<div class="footer">
+  <span>Dakshineshwari LLC</span>
+  <span><a href="https://rgi.dakshineshwari.net">rgi.dakshineshwari.net</a></span>
+  <span><a href="https://dlj.dakshineshwari.net">dlj.dakshineshwari.net</a></span>
+  <span>security@dakshineshwari.net</span>
+</div>
+
+</div>
