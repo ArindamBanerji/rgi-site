@@ -10,3 +10,8 @@
 
 /research/fixedops/ /research/fixedops/index.html 200
 /cdk/parts /research/fixedops/demo.html 301
+/rgi_evals_v15.html /evals/ 301
+/rgi_restaurant_dashboard_v23-fixed.html /procurement/restaurant-dashboard.html 301
+/rgi_trading_outreach.html /trading/outreach.html 301
+/integrations/langsmith /engine/langsmith-jm.html 301
+/integrations/langsmith/ /engine/langsmith-jm.html 301
