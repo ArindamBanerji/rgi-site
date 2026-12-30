@@ -15,16 +15,7 @@
   --sans:"IBM Plex Sans",system-ui,sans-serif; --head:"Archivo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#13171B; --ink:#ECEFF2; --soft:#C3CBD2; --muted:#93A0AB; --line:#2A323A; --card:#1A2026; --card2:#161C21;
-  --accent:#36B394; --accent-ink:#5CC6AB; --accent-wash:#36B39422; --ochre:#D79A4E; --ochre-wash:#D79A4e1f; --slate:#9DB0BE; --slate-wash:#9DB0BE1f;
-  --red:#E0795F; --red-wash:#E0795f1f; --live:#36B394; --near:#D79A4E; --road:#9DB0BE; color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --paper:#13171B; --ink:#ECEFF2; --soft:#C3CBD2; --muted:#93A0AB; --line:#2A323A; --card:#1A2026; --card2:#161C21;
-  --accent:#36B394; --accent-ink:#5CC6AB; --accent-wash:#36B39422; --ochre:#D79A4E; --ochre-wash:#D79A4e1f; --slate:#9DB0BE; --slate-wash:#9DB0BE1f;
-  --red:#E0795F; --red-wash:#E0795f1f; --live:#36B394; --near:#D79A4E; --road:#9DB0BE; color-scheme:dark;
-}
+
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1040px;margin:0 auto;padding-inline:20px}
@@ -147,7 +138,6 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 </style>
 </head>
 <body>
-
 
 <div class="wrap">
 
@@ -556,7 +546,6 @@ svg{display:block;width:100%;height:auto;overflow:visible}
     </div>
   </div>
 </section>
-
 
 <!-- START (reframed as learnability test) -->
 <section>

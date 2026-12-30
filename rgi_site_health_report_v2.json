@@ -1,0 +1,523 @@
+{
+  "links": {
+    "total": 66,
+    "broken": [
+      "jm/",
+      "jm/",
+      "integrations/langsmith/"
+    ]
+  },
+  "pages": [
+    {
+      "path": "cdk/index.html",
+      "url": "https://rgi.dakshineshwari.net/cdk/",
+      "status": 200,
+      "size": 159165,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "cdk/service-desk/index.html",
+      "url": "https://rgi.dakshineshwari.net/cdk/service-desk/",
+      "status": 200,
+      "size": 61192,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "celonis-pitch/index.html",
+      "url": "https://rgi.dakshineshwari.net/celonis-pitch/",
+      "status": 200,
+      "size": 52881,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "comparisons/rgi-vs-ontology.html",
+      "url": "https://rgi.dakshineshwari.net/comparisons/rgi-vs-ontology.html",
+      "status": 200,
+      "size": 77994,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "comparisons/rgi-vs-routers.html",
+      "url": "https://rgi.dakshineshwari.net/comparisons/rgi-vs-routers.html",
+      "status": 200,
+      "size": 234009,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "comparisons/rgi-vs-rsi-ge.html",
+      "url": "https://rgi.dakshineshwari.net/comparisons/rgi-vs-rsi-ge.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/comparisons/rgi-vs-rsi-ge.html\nCall log:\n  - na",
+      "ok": false
+    },
+    {
+      "path": "dataops/demo.html",
+      "url": "https://rgi.dakshineshwari.net/dataops/demo.html",
+      "status": 200,
+      "size": 548981,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "dataops/outreach.html",
+      "url": "https://rgi.dakshineshwari.net/dataops/outreach.html",
+      "status": 200,
+      "size": 509098,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "deliverables/dlj/dlj_customer_value_v9.html",
+      "url": "https://rgi.dakshineshwari.net/deliverables/dlj/dlj_customer_value_v9.html",
+      "status": 200,
+      "size": 38422,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "deliverables/dlj/dlj_landing_v9.html",
+      "url": "https://rgi.dakshineshwari.net/deliverables/dlj/dlj_landing_v9.html",
+      "status": 200,
+      "size": 740070,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "demo/index.html",
+      "url": "https://rgi.dakshineshwari.net/demo/",
+      "status": 200,
+      "size": 38495,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "engine/agentevolver-demo.html",
+      "url": "https://rgi.dakshineshwari.net/engine/agentevolver-demo.html",
+      "status": 200,
+      "size": 659167,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "engine/economics.html",
+      "url": "https://rgi.dakshineshwari.net/engine/economics.html",
+      "status": 200,
+      "size": 91676,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "engine/graph-attention.html",
+      "url": "https://rgi.dakshineshwari.net/engine/graph-attention.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/engine/graph-attention.html\nCall log:\n  - navig",
+      "ok": false
+    },
+    {
+      "path": "engine/infra-integrations.html",
+      "url": "https://rgi.dakshineshwari.net/engine/infra-integrations.html",
+      "status": 200,
+      "size": 46802,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "engine/langsmith-jm.html",
+      "url": "https://rgi.dakshineshwari.net/engine/langsmith-jm.html",
+      "status": 200,
+      "size": 64048,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "engine/product-engineering-v2.html",
+      "url": "https://rgi.dakshineshwari.net/engine/product-engineering-v2.html",
+      "status": 200,
+      "size": 44487,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "engine/product-engineering.html",
+      "url": "https://rgi.dakshineshwari.net/engine/product-engineering.html",
+      "status": 200,
+      "size": 44487,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "engine/product-engineering/index.html",
+      "url": "https://rgi.dakshineshwari.net/engine/product-engineering/",
+      "status": 200,
+      "size": 53237,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "engine/rgi.html",
+      "url": "https://rgi.dakshineshwari.net/engine/rgi.html",
+      "status": 200,
+      "size": 650295,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "engine/tech-explainer.html",
+      "url": "https://rgi.dakshineshwari.net/engine/tech-explainer.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/engine/tech-explainer.html\nCall log:\n  - naviga",
+      "ok": false
+    },
+    {
+      "path": "engine/tech-process-fusion.html",
+      "url": "https://rgi.dakshineshwari.net/engine/tech-process-fusion.html",
+      "status": 200,
+      "size": 544968,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "evals/index.html",
+      "url": "https://rgi.dakshineshwari.net/evals/",
+      "status": 200,
+      "size": 182503,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "index.html",
+      "url": "https://rgi.dakshineshwari.net/",
+      "status": 200,
+      "size": 626560,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "integrations/langsmith-jm.html",
+      "url": "https://rgi.dakshineshwari.net/integrations/langsmith-jm.html",
+      "status": 200,
+      "size": 26292,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "jm-eb/index.html",
+      "url": "https://rgi.dakshineshwari.net/jm-eb/",
+      "status": 200,
+      "size": 476605,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "judgment-evals/index.html",
+      "url": "https://rgi.dakshineshwari.net/judgment-evals/",
+      "status": 200,
+      "size": 49675,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "labeling/index.html",
+      "url": "https://rgi.dakshineshwari.net/labeling/",
+      "status": 200,
+      "size": 49920,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "math.html",
+      "url": "https://rgi.dakshineshwari.net/math.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/math.html\nCall log:\n  - navigating to \"https://",
+      "ok": false
+    },
+    {
+      "path": "mcp.html",
+      "url": "https://rgi.dakshineshwari.net/mcp.html",
+      "status": 200,
+      "size": 32873,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "privacy.html",
+      "url": "https://rgi.dakshineshwari.net/privacy.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/privacy.html\nCall log:\n  - navigating to \"https",
+      "ok": false
+    },
+    {
+      "path": "procurement/restaurant-dashboard.html",
+      "url": "https://rgi.dakshineshwari.net/procurement/restaurant-dashboard.html",
+      "status": 200,
+      "size": 872323,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "procurement/restaurant-demo.html",
+      "url": "https://rgi.dakshineshwari.net/procurement/restaurant-demo.html",
+      "status": 200,
+      "size": 453920,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "procurement/s2p-dashboard.html",
+      "url": "https://rgi.dakshineshwari.net/procurement/s2p-dashboard.html",
+      "status": 200,
+      "size": 270012,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "procurement/s2p-demo.html",
+      "url": "https://rgi.dakshineshwari.net/procurement/s2p-demo.html",
+      "status": 200,
+      "size": 878193,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "provenance.html",
+      "url": "https://rgi.dakshineshwari.net/provenance.html",
+      "status": 200,
+      "size": 28204,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "quickstart.html",
+      "url": "https://rgi.dakshineshwari.net/quickstart.html",
+      "status": 200,
+      "size": 148272,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "research/evals.html",
+      "url": "https://rgi.dakshineshwari.net/research/evals.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/research/evals.html\nCall log:\n  - navigating to",
+      "ok": false
+    },
+    {
+      "path": "research/fixedops.html",
+      "url": "https://rgi.dakshineshwari.net/research/fixedops.html",
+      "status": 200,
+      "size": 160448,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "research/fixedops/demo.html",
+      "url": "https://rgi.dakshineshwari.net/research/fixedops/demo.html",
+      "status": 200,
+      "size": 52920,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "research/fixedops/index.html",
+      "url": "https://rgi.dakshineshwari.net/research/fixedops/",
+      "status": 200,
+      "size": 160448,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "research/jepa/index.html",
+      "url": "https://rgi.dakshineshwari.net/research/jepa/",
+      "status": 200,
+      "size": 52912,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "research/jm-architecture.html",
+      "url": "https://rgi.dakshineshwari.net/research/jm-architecture.html",
+      "status": 200,
+      "size": 558932,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "research/jm-vs-agentic.html",
+      "url": "https://rgi.dakshineshwari.net/research/jm-vs-agentic.html",
+      "status": 200,
+      "size": 90308,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "research/last-mile.html",
+      "url": "https://rgi.dakshineshwari.net/research/last-mile.html",
+      "status": 200,
+      "size": 876000,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "research/paper/index.html",
+      "url": "https://rgi.dakshineshwari.net/research/paper/",
+      "status": 200,
+      "size": 103235,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "rgi_evals_v15.html",
+      "url": "https://rgi.dakshineshwari.net/rgi_evals_v15.html",
+      "status": 200,
+      "size": 143098,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "rgi_restaurant_dashboard_v23-fixed.html",
+      "url": "https://rgi.dakshineshwari.net/rgi_restaurant_dashboard_v23-fixed.html",
+      "status": 200,
+      "size": 872323,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "rgi_trading_outreach.html",
+      "url": "https://rgi.dakshineshwari.net/rgi_trading_outreach.html",
+      "status": 200,
+      "size": 77052,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "security/data-handling.html",
+      "url": "https://rgi.dakshineshwari.net/security/data-handling.html",
+      "status": 200,
+      "size": 17817,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "security/dlj-security.html",
+      "url": "https://rgi.dakshineshwari.net/security/dlj-security.html",
+      "status": 200,
+      "size": 17022,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "security/incident-response.html",
+      "url": "https://rgi.dakshineshwari.net/security/incident-response.html",
+      "status": 200,
+      "size": 14222,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "security/index.html",
+      "url": "https://rgi.dakshineshwari.net/security/",
+      "status": 200,
+      "size": 11957,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "security/jm-security.html",
+      "url": "https://rgi.dakshineshwari.net/security/jm-security.html",
+      "status": 200,
+      "size": 17793,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "src/evals/index.html",
+      "url": "https://rgi.dakshineshwari.net/src/evals/",
+      "status": 200,
+      "size": 143098,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "terms.html",
+      "url": "https://rgi.dakshineshwari.net/terms.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/terms.html\nCall log:\n  - navigating to \"https:/",
+      "ok": false
+    },
+    {
+      "path": "trading/demo.html",
+      "url": "https://rgi.dakshineshwari.net/trading/demo.html",
+      "status": 200,
+      "size": 299227,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "trading/outreach.html",
+      "url": "https://rgi.dakshineshwari.net/trading/outreach.html",
+      "status": 200,
+      "size": 77052,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "trmeric/index.html",
+      "url": "https://rgi.dakshineshwari.net/trmeric/",
+      "status": 200,
+      "size": 22190,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "weaviate/index.html",
+      "url": "https://rgi.dakshineshwari.net/weaviate/",
+      "status": 200,
+      "size": 49796,
+      "js_errors": [],
+      "ok": true
+    }
+  ],
+  "duplicates": [
+    {
+      "title": "RGI Judgment Evaluation",
+      "paths": [
+        "rgi_evals_v15.html",
+        "src/evals/index.html"
+      ]
+    },
+    {
+      "title": "Restaurant-RGI",
+      "paths": [
+        "rgi_restaurant_dashboard_v23-fixed.html",
+        "procurement/restaurant-dashboard.html"
+      ]
+    },
+    {
+      "title": "RGI Trading",
+      "paths": [
+        "rgi_trading_outreach.html",
+        "trading/outreach.html"
+      ]
+    },
+    {
+      "title": "AI Product Engineering &amp; Economics",
+      "paths": [
+        "engine/product-engineering-v2.html",
+        "engine/product-engineering.html"
+      ]
+    },
+    {
+      "title": "RGI for Fixed Operations",
+      "paths": [
+        "research/fixedops.html",
+        "research/fixedops/index.html"
+      ]
+    }
+  ],
+  "issues": []
+}

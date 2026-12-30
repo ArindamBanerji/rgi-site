@@ -14,16 +14,7 @@
   --sans:"IBM Plex Sans",system-ui,sans-serif;--head:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
   color-scheme:light;
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;--card:#1A2026;--inset:#12171C;
-  --accent:#36B394;--accent-ink:#5CCDB0;--accent-wash:#36B39422;--ochre:#D79A4E;--ochre-wash:#D79A4E1f;--green:#36B394;--green-wash:#36B39422;--slate:#9DB0BE;--red:#E86B7A;--red-wash:#E86B7A22;--amber:#D79A4E;--amber-wash:#D79A4E22;--blue:#5EA8E6;--blue-wash:#5EA8E622;
-  color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;--card:#1A2026;--inset:#12171C;
-  --accent:#36B394;--accent-ink:#5CCDB0;--accent-wash:#36B39422;--ochre:#D79A4E;--ochre-wash:#D79A4E1f;--green:#36B394;--green-wash:#36B39422;--slate:#9DB0BE;--red:#E86B7A;--red-wash:#E86B7A22;--amber:#D79A4E;--amber-wash:#D79A4E22;--blue:#5EA8E6;--blue-wash:#5EA8E622;
-  color-scheme:dark;
-}
+
 html{scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;margin:0;padding:96px 18px 60px;max-width:960px;margin-inline:auto}
@@ -140,16 +131,12 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   </div>
 </nav>
 
-
 <!-- HERO -->
 <span class="pill" id="hero-pill">RGI AgentEvolver · Demo</span>
 <h1 id="hero-title">RGI AgentEvolver</h1>
 <div class="tag" id="hero-tag">A production deployment that rewrites itself at runtime — reversibly, and under a conservation gate</div>
 <p class="lede" id="hero-lede">The CI platform has three layers: a <b>context graph</b> that holds cross-system knowledge, a <b>Graph Attention Engine</b> that scores decisions with calibrated geometry, and <b>six decision loops</b> that compound with every verified outcome. AgentEvolver is the loop that adapts deployed configurations at runtime — thresholds, factor weights, process routing — through a six-step lifecycle: detect, propose, shadow-test, gate, promote or reject, and monitor. <b>If the evidence isn't there, it does nothing.</b></p>
 <button class="vo-btn" id="vo-btn" onclick="toggleOverviewNarration()"><span class="vo-icon">📖</span><span id="vo-label">Listen to Overview</span></button>
-
-
-
 
 <!-- ============================================================
      DEMO 1 — THE CASCADE
@@ -344,7 +331,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 </div>
 </section>
 
-
 <!-- ============================================================
      DEMO 2 — THE CHAIN
      SA → AE → Gate → Config Store → Preventive Monitor
@@ -502,7 +488,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 </div>
 </section>
 
-
 <!-- ============================================================
      DEMO 3 — LIFECYCLE
      From Birth to Death — With Evidence at Every Step
@@ -628,7 +613,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 </div>
 </section>
 
-
 <!-- ============================================================
      DEMO 4 — GOVERNANCE DASHBOARD
      Which Deployed Products & Platforms Are Failing Right Now?
@@ -745,7 +729,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 </div>
 </section>
 
-
 <!-- ============================================================
      DEMO 5 — REJECTION WALL
      35 Changes We Refused
@@ -845,7 +828,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   <b>CIO question answered:</b> "How do I know it's safe?" — A rejection log is the one artifact that can't be faked. A competitor can show you what they promoted. Here's what we refused — and the specific reason for each.
 </div>
 </section>
-
 
 <!-- ============================================================
      DEMO 6 — THREE LAYERS
@@ -1021,7 +1003,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 </div>
 </section>
 
-
 <!-- ============================================================
      DEMO 7 — WALK-OUT PROTECTION
      Your Senior Engineer Just Gave Notice
@@ -1080,7 +1061,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   <b>CIO question answered:</b> "What happens to our deployed products when people leave?" — The tuning stays. Earned and versioned, not tribal. The evidence trail is the documentation. Institutional knowledge becomes a durable asset.
 </div>
 </section>
-
 
 <!-- ============================================================
      DEMO 8 — ADVERSARIAL
@@ -1203,7 +1183,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 </div>
 </section>
 
-
 <!-- ============================================================
      RECAP
      ============================================================ -->
@@ -1244,7 +1223,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   </svg>
 </div>
 
-
 <p class="lede" style="margin-top:10px">That's the operational view — what it does, what it catches, what it refuses. The tech explainer shows what's underneath: the variant schema, the drift signals, the gate formula, and the API endpoints. Same engine, one layer deeper.</p>
 
 <div class="footer">
@@ -1254,7 +1232,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 </section>
 
 <div class="disc">RGI AgentEvolver · Demo Dashboard v20 · October 2026 · Figures modeled / illustrative from sample · No production customers · Apache 2.0</div>
-
 
 <!-- ============================================================
      JAVASCRIPT — Demos + Narration Infrastructure
@@ -1282,7 +1259,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
     };
   }
 })();
-
 
 (function(){
 'use strict';
@@ -1490,7 +1466,6 @@ window._runD4Anim=function(){
   },120);
 };
 
-
 function resetD4(){
   var rules=[1,2,3,4,5,6,7,8,9,10,11,12];
   rules.forEach(function(i){
@@ -1617,7 +1592,6 @@ window._runD5Anim=function(){
   }
   setTimeout(nextVariant,400);
 };
-
 
 function resetD5(){
   document.getElementById('d5-counters').setAttribute('opacity','0');
@@ -1828,8 +1802,6 @@ window.toggleD8Layer=function(layer){
   });
   document.getElementById('d8-result').style.opacity='1';
 };
-
-
 
 /* ===== COST CHART ANIMATION (Demo 1) ===== */
 function animateCostChart(){
@@ -2364,6 +2336,5 @@ window.toggleRecapNarration=function(){
 })();
 </script>
 </body>
-
 
 </html>

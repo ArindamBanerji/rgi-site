@@ -15,18 +15,7 @@
   --sans:"IBM Plex Sans",system-ui,sans-serif;--head:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;--card:#1A2026;--inset:#12171C;
-  --accent:#36B394;--accent-ink:#5CC6AB;--accent-wash:#36B39422;--ochre:#D79A4E;--slate:#E07070;--neutral:#9DAAB8;--slate-wash:#E070701f;
-  --red:#E0795F;--good:#36B394;--bad:#E0795F;--warn:#D79A4E;--warn-wash:#D79A4e1f;
-  --bg:#1A1E24;--dim:#6B7A8A;color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;--card:#1A2026;--inset:#12171C;
-  --accent:#36B394;--accent-ink:#5CC6AB;--accent-wash:#36B39422;--ochre:#D79A4E;--slate:#E07070;--neutral:#9DAAB8;--slate-wash:#E070701f;
-  --red:#E0795F;--good:#36B394;--bad:#E0795F;--warn:#D79A4E;--warn-wash:#D79A4e1f;
-  --bg:#1A1E24;--dim:#6B7A8A;color-scheme:dark;
-}
+
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;margin:0;padding:26px 18px 44px;max-width:780px;margin-inline:auto}
 .hero{text-align:center;margin-bottom:8px}
@@ -434,7 +423,6 @@ svg{display:block;width:100%;height:auto}
       <p class="note">Invoice #4471 from the S2P dashboard. Factor values are illustrative. All figures modeled.</p>
     </div>
 
-
     <div class="live-panel" id="lp-rs">
     <div class="lp-head" >
       <span class="live-pill">SNAPSHOT</span>
@@ -641,7 +629,6 @@ svg{display:block;width:100%;height:auto}
   How does the judgment memory inside this engine compare to agentic (RAG/k-NN) memory architectures? <a href="https://www.dakshineshwari.net/jm-demo">→ Side-by-side comparison</a> &nbsp;·&nbsp; <a href="https://www.dakshineshwari.net/jm-dashboard">→ Full dashboard</a>
 </div>
 
-
 <!-- ============ RECAP ============ -->
 <div style="margin:30px 0 0;padding-top:24px;border-top:2px solid var(--line);text-align:center">
   <button class="btn" id="recap-btn" style="padding:11px 28px;font-size:.85rem">▶ Recap</button>
@@ -677,7 +664,6 @@ svg{display:block;width:100%;height:auto}
     };
   }
 })();
-
 
 let rS=42;function srand(s){rS=s>>>0||1}function rand(){rS=(rS*1664525+1013904223)>>>0;return rS/4294967296}
 const ACT=['auto-approve','flag review','dual-source','escalate','hold-compliance'];
@@ -918,10 +904,6 @@ function drawChart(R,k,pfx){
   h+='<text x="'+(p.l+182)+'" y="'+(legY+7)+'" style="fill:var(--soft);font-family:var(--mono)" font-size="6.5">policy (never auto)</text>';
   svg.innerHTML=h;
 }
-
-
-
-
 
 function transformChartToHeatmap(R){
   var svg=document.getElementById('ea-chart');
@@ -2351,10 +2333,6 @@ function buildOverviewScript(){
      2. Per-sub-demo Run ▶ narrations — terse, DOM-driven
      ═══════════════════════════════════════════════════ */
 
-
-
-
-
   /* ═══════════════════════════════════════════════════
      3. LP panel screenshot narrations — 10-15 seconds each
      ═══════════════════════════════════════════════════ */
@@ -2868,8 +2846,6 @@ window.choreographSG=async function(R){
   hlProof('sg-compare-viz');
   await speakLine("Every decision carries its reasoning — which factors, which approval limit, which gate state. Not which sub-agent did what. Which factors drove the judgment. That's the audit trail a S.O.X. reviewer can follow.",voice);
   if(cancelToken!==token) return cleanup();
-
-
 
   // Phase 6: Enrichment close — reveal chart
   if(enrichEl){enrichEl.style.display='block';drawEnrichmentChart(R);}

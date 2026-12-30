@@ -17,28 +17,6 @@
   --display: 'Archivo', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0c0a09; --bg-alt: #1a1816; --surface: #1c1917;
-  --fg: #f5f5f4; --fg-sub: #a8a29e; --fg-muted: #78716c;
-  --accent: #2dd4bf; --accent-hover: #5eead4; --accent-light: #052e2a; --accent-wash: #2dd4bf0a;
-  --teal-pop: #5eead4; --amber: #fbbf24;
-  --border: #292524; --border-strong: #44403c;
-  --code-bg: #1a1816;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.25), 0 1px 3px rgba(0,0,0,0.15);
-  color-scheme: dark;
-}}
-:root[data-theme="dark"] {
-  --bg: #0c0a09; --bg-alt: #1a1816; --surface: #1c1917;
-  --fg: #f5f5f4; --fg-sub: #a8a29e; --fg-muted: #78716c;
-  --accent: #2dd4bf; --accent-hover: #5eead4; --accent-light: #052e2a; --accent-wash: #2dd4bf0a;
-  --teal-pop: #5eead4; --amber: #fbbf24;
-  --border: #292524; --border-strong: #44403c;
-  --code-bg: #1a1816;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.25), 0 1px 3px rgba(0,0,0,0.15);
-  color-scheme: dark;
-}
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -255,18 +233,18 @@ hr {
 .paper-figure img { min-height: 80px; background: var(--bg-alt); }
 
 /* ── Dark mode chart dimming ── */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .paper-figure img { filter: brightness(0.90) contrast(1.05); border-radius: 8px; }
-  :root:not([data-theme="light"]) .equation img { filter: invert(0.88) hue-rotate(180deg) brightness(0.95); }
-  :root:not([data-theme="light"]) .paper-figure:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.2); }
-  :root:not([data-theme="light"]) figcaption { background: color-mix(in srgb, var(--bg-alt) 60%, var(--surface)); }
-  :root:not([data-theme="light"]) .progress-bar { opacity: 0.8; }
+@media (prefers-) {
+  :root:not([]) .paper-figure img { filter: brightness(0.90) contrast(1.05); border-radius: 8px; }
+  :root:not([]) .equation img { filter: invert(0.88) hue-rotate(180deg) brightness(0.95); }
+  :root:not([]) .paper-figure:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.2); }
+  :root:not([]) figcaption { background: color-mix(in srgb, var(--bg-alt) 60%, var(--surface)); }
+  :root:not([]) .progress-bar { opacity: 0.8; }
 }
-:root[data-theme="dark"] .paper-figure img { filter: brightness(0.90) contrast(1.05); border-radius: 8px; }
-:root[data-theme="dark"] .equation img { filter: invert(0.88) hue-rotate(180deg) brightness(0.95); }
-:root[data-theme="dark"] .paper-figure:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.2); }
-:root[data-theme="dark"] figcaption { background: color-mix(in srgb, var(--bg-alt) 60%, var(--surface)); }
-:root[data-theme="dark"] .progress-bar { opacity: 0.8; }
+:root[] .paper-figure img { filter: brightness(0.90) contrast(1.05); border-radius: 8px; }
+:root[] .equation img { filter: invert(0.88) hue-rotate(180deg) brightness(0.95); }
+:root[] .paper-figure:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.2); }
+:root[] figcaption { background: color-mix(in srgb, var(--bg-alt) 60%, var(--surface)); }
+:root[] .progress-bar { opacity: 0.8; }
 
 /* ── color-mix fallbacks ── */
 @supports not (color: color-mix(in srgb, red 50%, blue)) {
@@ -1047,8 +1025,6 @@ h2 .sec-num {
 </table></div>
 <hr>
 <p style="font-size: 0.75rem; color: var(--fg-muted); margin-top: 48px;"><em>Version history: v13 (Nov 2026) — title tag matched to h1, Appendix A chart refs annotated (data, not shown) · v12 (Nov 2026) — font/spacing aligned to rgi-site (IBM Plex Sans, Archivo, line-height 1.6), visual polish (progress bar, equation callouts, figure hover, smooth scroll) · v11 (Nov 2026) · v10 (Nov 2026) · v9.1 (Oct 2026) · v9 (Oct 2026) · v8.9 (Sep 2026) · v8.8 (Sep 2026)</em></p>
-
-
 
 <!-- FOOTER -->
 <div class="paper-footer">

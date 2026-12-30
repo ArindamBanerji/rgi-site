@@ -14,16 +14,7 @@
   --sans:"IBM Plex Sans",system-ui,sans-serif;--head:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
   color-scheme:light;
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;--card:#1A2026;--inset:#12171C;
-  --accent:#9B7EE8;--accent-ink:#B49AF0;--accent-wash:#9B7EE822;--ochre:#D79A4E;--ochre-wash:#D79A4E1f;--green:#36B394;--green-wash:#36B39422;--slate:#9DB0BE;--red:#E86B7A;--red-wash:#E86B7A22;
-  color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;--card:#1A2026;--inset:#12171C;
-  --accent:#9B7EE8;--accent-ink:#B49AF0;--accent-wash:#9B7EE822;--ochre:#D79A4E;--ochre-wash:#D79A4E1f;--green:#36B394;--green-wash:#36B39422;--slate:#9DB0BE;--red:#E86B7A;--red-wash:#E86B7A22;
-  color-scheme:dark;
-}
+
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;margin:0;padding:96px 18px 60px;max-width:960px;margin-inline:auto}
 
@@ -43,7 +34,6 @@ h1{font-family:var(--head);font-weight:800;font-size:1.8rem;letter-spacing:-.02e
 .top-bar a.tb-link{font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;color:var(--muted);text-decoration:none;border:1px solid transparent;border-radius:6px;padding:.35em .8em;white-space:nowrap;transition:all .15s}
 .top-bar a.tb-link:hover{border-color:var(--accent);color:var(--accent-ink);background:var(--accent-wash)}
 .top-bar a.tb-link.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-
 
 /* Sections */
 section{margin-top:30px;padding-top:22px;border-top:2px solid var(--line);scroll-margin-top:96px}
@@ -97,8 +87,6 @@ h3{font-family:var(--head);font-weight:700;font-size:.95rem;margin:20px 0 8px}
 .chart-box svg{display:block;width:100%;height:auto}
 .chart-box text{font-family:var(--mono)}
 
-
-
 /* Footer */
 .disc{font-family:var(--mono);font-size:.54rem;color:var(--muted);text-align:center;margin-top:40px;text-transform:uppercase;letter-spacing:.04em}
 .footer{text-align:center;margin-top:20px;font-size:.78rem;color:var(--muted)}
@@ -142,7 +130,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   </div>
 </nav>
 
-
 <!-- ============================================================
      DEMO 1 — THE INVESTIGATION: DUAL TIMELINE RACE
      47 seconds vs 3 hours — side by side
@@ -159,7 +146,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
     <b>What’s at stake:</b> $2.1M/month revenue pipeline exposure, 3 critical systems
   </p>
 </div>
-
 
 <h3>Run: two investigations, same alert, same morning</h3>
 <button class="run-btn" id="d1-run" onclick="runDemo1()"><span class="play">▶</span> Run investigation race</button>
@@ -284,7 +270,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 </svg>
 </div>
 
-
 <p style="font-size:.82rem;color:var(--soft);margin:14px 0;line-height:1.6">
 <b style="color:var(--ink)">What the investigation finds.</b> The Situation Analyzer starts at the alert — a freshness violation on the procurement pipeline — and traverses upstream through the context graph. In 47 seconds it names the root cause (SAP MATKL_V2 schema change, +340K codes, 9× join fanout), maps the blast radius (7 downstream systems, 3 critical, $2.1M/month exposure), and recommends a fix (pre-join filter, 87% confidence). Your engineer reaches the same answer in 3 hours. The system also learns: when this pattern recurs at billing_api three weeks later, it’s auto-resolved in 15 minutes.
 </p>
@@ -309,7 +294,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 </div>
 </section>
 
-
 <!-- ============================================================
      DEMO 2 — THE BAD DECISION: AGENT ERROR CASCADE
      One wrong auto-approval → $420K downstream damage
@@ -333,7 +317,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
     <b>What’s at stake:</b> $420K in Q3 restatement costs. CFO asks “who approved this?”
   </div>
 </div>
-
 
 <h3>Run: the same load, with and without the Conservation Gate</h3>
 <button class="run-btn" id="d2-run" onclick="runDemo2()"><span class="play">▶</span> Run decision comparison</button>
@@ -404,7 +387,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
       <rect x="24" y="376" width="215" height="10" rx="3" fill="var(--green)"/>
       <text x="246" y="385" fill="var(--green)" font-size="8" font-weight="700">✓ EARNED AUTO-APPROVE</text>
     </g>
-
 
     <!-- Result panel -->
     <g id="d2-result" opacity="0" style="transition:opacity .6s">
@@ -493,7 +475,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 
 </section>
 
-
 <!-- ============================================================
      DEMO 3 — THE COMPOUNDING GAP: TWO DIVERGING ACCURACY CURVES
      Static system plateaus, RGI keeps climbing
@@ -510,7 +491,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
     <b>What’s at stake:</b> the gap between what your team knows and what your system knows grows every quarter
   </p>
 </div>
-
 
 <h3>Run: two systems, 1,000 decisions, same data</h3>
 <button class="run-btn" id="d3-run" onclick="runDemo3()"><span class="play">▶</span> Run accuracy comparison</button>
@@ -572,7 +552,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   </svg>
 </div>
 
-
 <p style="font-size:.82rem;color:var(--soft);margin:14px 0;line-height:1.6">
 <b style="color:var(--ink)">What the curves show.</b> Both systems start at the same accuracy on the same alerts. Through decision 200, they track together — the initial configuration period. Then the static system plateaus at ~62%. It can’t learn from its own decisions. The RGI curve keeps climbing — every verified decision updates centroids (judgment memory), DK weights (factor importance), and AgentEvolver rules (automation candidates) simultaneously. By decision 800, the gap is 28 percentage points. By decision 1,000, it’s still growing. The compounding shape is the mechanism: one verified decision produces three simultaneous improvements.
 </p>
@@ -591,8 +570,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   <div class="cap">DataOps Copilot — Insight tab: decision fingerprint, profile archetype, and factor weights that emerge from verified decisions</div>
 </div>
 </section>
-
-
 
 <!-- ============================================================
      DEMO 4 — THE COMPOUNDING LOOP
@@ -706,7 +683,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 <div class="callout callout-green" id="d4-callout"><b>The loop is the product</b> — one confirmation, three updates, compounding intelligence. This is the mechanism that makes Demo 3’s accuracy curve climb while the static line flatlines.</div>
 
 </section>
-
 
 <!-- ============================================================
      DEMO 5 — DATA INTELLIGENCE: WHY ENRICHMENT BEATS ONTOLOGY
@@ -850,7 +826,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 
 </section>
 
-
 <!-- ============================================================
      DEMO 4 — THE SELF-DEMOTION: ACCURACY CHART + LIFECYCLE
      Rule promoted, accuracy drops, system demotes itself
@@ -867,7 +842,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
     <b>What’s at stake:</b> the trust your team places in any automated rule
   </p>
 </div>
-
 
 <h3>Run: the full lifecycle of one automation rule</h3>
 <button class="run-btn" id="d6-run" onclick="runDemo6()"><span class="play">▶</span> Run rule lifecycle</button>
@@ -940,7 +914,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   </svg>
 </div>
 
-
 <p style="font-size:.82rem;color:var(--soft);margin:14px 0;line-height:1.6">
 <b style="color:var(--ink)">What the lifecycle shows.</b> The rule “auto-resolve partition-count alerts” is discovered by AgentEvolver, shadow-tested on live decisions, and promoted at decision 30 with 93% accuracy. Then the infrastructure changes. Partition semantics shift. Accuracy drops — 89%, 85%, 82% — crossing below the 78% correctness floor at decision 42. The system demotes its own rule. Alerts return to manual triage. The full audit trail shows exactly when it was promoted, what it was tested against, and why it was pulled. No human had to notice. No incident had to happen first.
 </p>
@@ -951,7 +924,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
 
 <div class="callout callout-green" id="d6-callout"><b>Why you should care:</b> Your current automation doesn’t have a demotion mechanism. Once a rule is deployed, it stays deployed until someone notices it’s wrong. RGI’s AgentEvolver catches degradation <em>before</em> it becomes an incident — and has the audit trail to prove it.</div>
 </section>
-
 
 <!-- ============================================================
      DEMO 5 — THE BOTTLENECK: CYCLE TIME WATERFALL
@@ -975,7 +947,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
     <b>What’s at stake:</b> $180K/month in delayed invoice processing, supplier payment penalties
   </p>
 </div>
-
 
 <h3>Run: decompose the bottleneck — where the 38 minutes go</h3>
 <button class="run-btn" id="d7-run" onclick="runDemo7()"><span class="play">▶</span> Run waterfall decomposition</button>
@@ -1036,7 +1007,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   </svg>
 </div>
 
-
 <p style="font-size:.82rem;color:var(--soft);margin:14px 0;line-height:1.6">
 <b style="color:var(--ink)">What the waterfall reveals.</b> Celonis says the 3-way match takes 38 minutes, 70% of total cycle time. The waterfall decomposes those 38 minutes: Data Fetch (1 min), Vendor Match (35 min), Validation (1 min), Write-back (0.5 min), Queue (0.5 min). The bottleneck is one stage — the join. Tech-Process Fusion connects the process layer to the data layer and names the cause: a quarterly vendor master consolidation merged 3 regional supplier tables, tripling join cardinality on LIFNR. The recommended fix is a partition filter on BUKRS (company code) (87% confidence, based on 3 similar past fixes). After the fix: 38 minutes → 5 minutes.
 </p>
@@ -1065,7 +1035,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   <div class="cap">DataOps Copilot — Insight tab: bottleneck analysis, cross-graph root cause, and what-if reordering</div>
 </div>
 </section>
-
 
 <!-- ============================================================
      RECAP
@@ -1136,7 +1105,6 @@ svg .hl-active{outline:none;filter:drop-shadow(0 0 6px var(--accent)) drop-shado
   The reasoning layer between your data platform and your agents.
 </p>
 </section>
-
 
 <p class="disc">Compounding Intelligence by RGI · All experimental results are measured, not modeled.</p>
 <p class="footer">Questions? <a href="mailto:info@rgianalytics.com">info@rgianalytics.com</a></p>

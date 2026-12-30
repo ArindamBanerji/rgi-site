@@ -16,30 +16,7 @@
   --body: "IBM Plex Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #14161A; --fg: #E8E6E1; --fg-dim: #8B8F96;
-    --surface: #1C1E24; --border: #2E3038;
-    --accent: #2DD4A8; --accent-bg: #2DD4A812; --accent-border: #2DD4A825;
-    --k8s: #6FA2F7; --k8s-bg: #6FA2F712;
-    --airflow: #5EAEF7; --airflow-bg: #5EAEF712;
-    --code-bg: #1A1C22; --code-border: #2E3038;
-    --tag-bg: #252730; --red: #F87171; --yellow: #F5C842; --green: #2DD4A8;
-    --chart-gray: #8B8F96; --chart-line1: #3987e5; --chart-line2: #d95926; --chart-line3: #199e70;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #14161A; --fg: #E8E6E1; --fg-dim: #8B8F96;
-  --surface: #1C1E24; --border: #2E3038;
-  --accent: #2DD4A8; --accent-bg: #2DD4A812; --accent-border: #2DD4A825;
-  --k8s: #6FA2F7; --k8s-bg: #6FA2F712;
-  --airflow: #5EAEF7; --airflow-bg: #5EAEF712;
-  --code-bg: #1A1C22; --code-border: #2E3038;
-  --tag-bg: #252730; --red: #F87171; --yellow: #F5C842; --green: #2DD4A8;
-  --chart-gray: #8B8F96; --chart-line1: #3987e5; --chart-line2: #d95926; --chart-line3: #199e70;
-  color-scheme: dark;
-}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   background: var(--bg); color: var(--fg);
@@ -74,8 +51,8 @@ h2 { font-family: var(--heading); font-weight: 700; font-size: 22px; letter-spac
 .code-block { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 8px; padding: 16px 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; overflow-x: auto; white-space: pre; }
 .code-block .kw { color: #1A56DB; font-weight: 600; } .code-block .fn { color: var(--accent); font-weight: 600; }
 .code-block .st { color: #9A6B16; } .code-block .cm { color: var(--fg-dim); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .code-block .kw { color: #6FA2F7; } :root:not([data-theme="light"]) .code-block .st { color: #D4A843; } }
-:root[data-theme="dark"] .code-block .kw { color: #6FA2F7; } :root[data-theme="dark"] .code-block .st { color: #D4A843; }
+@media (prefers-) { :root:not([]) .code-block .kw { color: #6FA2F7; } :root:not([]) .code-block .st { color: #D4A843; } }
+:root[] .code-block .kw { color: #6FA2F7; } :root[] .code-block .st { color: #D4A843; }
 .pattern-label { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-dim); background: var(--tag-bg); padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 10px; }
 .map-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .map-table th { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-dim); text-align: left; padding: 8px 12px; border-bottom: 2px solid var(--border); }

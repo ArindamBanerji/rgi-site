@@ -25,24 +25,7 @@
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #141413; --fg: #E8E8E5; --fg-muted: #9A9A95; --fg-secondary: #BFBFBA;
-    --accent: #F59E0B; --accent-soft: #422006; --accent-hover: #FBBF24;
-    --surface: #1E1E1C; --surface-alt: #252523; --border: #333330; --border-light: #2A2A28;
-    --green: #34D399; --green-soft: #064E3B; --red: #F87171; --red-soft: #450A0A;
-    --blue: #60A5FA; --blue-soft: #1E3A5F;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #141413; --fg: #E8E8E5; --fg-muted: #9A9A95; --fg-secondary: #BFBFBA;
-  --accent: #F59E0B; --accent-soft: #422006; --accent-hover: #FBBF24;
-  --surface: #1E1E1C; --surface-alt: #252523; --border: #333330; --border-light: #2A2A28;
-  --green: #34D399; --green-soft: #064E3B; --red: #F87171; --red-soft: #450A0A;
-  --blue: #60A5FA; --blue-soft: #1E3A5F;
-  color-scheme: dark;
-}
+
 body {
   background: var(--bg); color: var(--fg); font-family: var(--font-body);
   line-height: 1.6;
@@ -266,7 +249,6 @@ section .section-desc { font-size: 1.0625rem; color: var(--fg-muted); max-width:
   </div>
 </section>
 
-
 <!-- HOW IT WORKS -->
 <section id="product" class="full-bleed">
   <div class="wrap">
@@ -337,7 +319,6 @@ section .section-desc { font-size: 1.0625rem; color: var(--fg-muted); max-width:
     </div>
   </div>
 </section>
-
 
 <!-- STATS -->
 <div class="wrap">
@@ -559,7 +540,6 @@ section .section-desc { font-size: 1.0625rem; color: var(--fg-muted); max-width:
         <h3>Smart Sampling</h3>
         <p>Centroid-distance ordering finds coverage gaps that model uncertainty misses. +10pp over uncertainty sampling, validated across 24 configurations.</p>
       </div>
-
 
       <div class="feature-card">
         <div class="feature-icon">📈</div>

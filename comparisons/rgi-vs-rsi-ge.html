@@ -15,30 +15,7 @@
   --sans:'Inter',system-ui,-apple-system,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#13171B; --surface:#1b1f27; --surface2:#20242d;
-  --ink:#ECEFF2; --ink2:#dde2e8; --soft:#b7bfca; --muted:#97a0ac; --faint:#6b7483;
-  --line:#2a323a; --line2:#262b34;
-  --accent:#5EA8E6; --accent-wash:#5EA8E622; --accent-ink:#8CC3F0;
-  --gold:#e3a23e; --gate:#f0a33a; --gate-wash:#f0a33a22;
-  --green:#36B394; --green-wash:#36B39422;
-  --red:#E86B7A; --red-wash:#E86B7A22;
-  --purple:#A78BFA; --purple-wash:#A78BFA22;
-  --rgi:#5EA8E6; --rsi:#E86B7A; --ge:#97a0ac;
-  color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#13171B; --surface:#1b1f27; --surface2:#20242d;
-  --ink:#ECEFF2; --ink2:#dde2e8; --soft:#b7bfca; --muted:#97a0ac; --faint:#6b7483;
-  --line:#2a323a; --line2:#262b34;
-  --accent:#5EA8E6; --accent-wash:#5EA8E622; --accent-ink:#8CC3F0;
-  --gold:#e3a23e; --gate:#f0a33a; --gate-wash:#f0a33a22;
-  --green:#36B394; --green-wash:#36B39422;
-  --red:#E86B7A; --red-wash:#E86B7A22;
-  --purple:#A78BFA; --purple-wash:#A78BFA22;
-  --rgi:#5EA8E6; --rsi:#E86B7A; --ge:#97a0ac;
-  color-scheme:dark;
-}
+
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;margin:0;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -464,8 +441,6 @@ tr:last-child td{border-bottom:none}
     </div>
   </div>
 
-
-
   <h3>The eight mechanisms — surface mapping</h3>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin:1.25rem 0">
     <div style="background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0.65rem 0.85rem;border-left:3px solid var(--purple)">
@@ -563,7 +538,6 @@ tr:last-child td{border-bottom:none}
     </svg>
   </div>
 
-
 </section>
 
 <!-- §6 EVIDENCE -->
@@ -660,7 +634,6 @@ tr:last-child td{border-bottom:none}
   <div class="section-num">§7 — Shipped infrastructure</div>
   <h2>What is shipped today — GAE v0.8.0</h2>
   <p>The scoring engine, StateBackend, AgentEvolver, and infrastructure integrations are shipped, tested, and installable today: <code>pip install graph-attention-engine==0.8.0</code></p>
-
 
   <h3>30-second proof — score, verify, learn</h3>
   <div class="eq-block" style="border-left-color:var(--green)">

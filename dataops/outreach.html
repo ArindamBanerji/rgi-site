@@ -13,16 +13,7 @@
   --sans:"IBM Plex Sans",system-ui,sans-serif;--head:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
   color-scheme:light;
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;--card:#1A2026;--inset:#12171C;
-  --accent:#9B7EE8;--accent-ink:#B49AF0;--accent-wash:#9B7EE822;--ochre:#D79A4E;--ochre-wash:#D79A4E1f;--green:#36B394;--green-wash:#36B39422;--slate:#9DB0BE;
-  color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;--card:#1A2026;--inset:#12171C;
-  --accent:#9B7EE8;--accent-ink:#B49AF0;--accent-wash:#9B7EE822;--ochre:#D79A4E;--ochre-wash:#D79A4E1f;--green:#36B394;--green-wash:#36B39422;--slate:#9DB0BE;
-  color-scheme:dark;
-}
+
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;margin:0;padding:24px 18px 60px;max-width:960px;margin-inline:auto}
 
@@ -223,7 +214,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
   <a href="#s10" data-nav="10">10. Landscape</a>
 </nav>
 
-
 <!-- ============================================================
      §1 — WHAT IT IS (pillar imprint)
      ============================================================ -->
@@ -280,7 +270,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
   <p>One verified decision → three simultaneous improvements: <b>scoring accuracy</b> (centroids) + <b>data trust</b> (DK weights) + <b>operational rules</b> (AgentEvolver). The pillars aren't independent features — they feed a single closed loop that compounds with every decision.</p>
 </div>
 </section>
-
 
 <!-- ============================================================
      §2 — THE PROBLEM
@@ -350,7 +339,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
 </div>
 </section>
 
-
 <!-- ============================================================
      §3 — HOW IT DECIDES (mock case studies)
      ============================================================ -->
@@ -398,7 +386,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
 </div>
 </section>
 
-
 <!-- ============================================================
      §4 — THE PRODUCT (screenshots)
      ============================================================ -->
@@ -425,7 +412,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
   <div style="padding:10px 16px;font-size:.72rem;color:var(--soft)">The compounding curve: IKS / decision quality rising over verified decisions. Conservation status GREEN — the mathematical floor holds. Automation projection: 55% / 75% / 90% targets. <b>The system tells you WHEN it will reach each level — not a promise, a forecast from the geometry.</b></div>
 </div>
 </section>
-
 
 <section id="s5">
 <div class="eyebrow">Earned autonomy</div>
@@ -477,7 +463,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
   <p style="font-size:.82rem;color:var(--ink);margin:0"><b>10:1 penalty ratio.</b> The system treats an incorrect autonomous action as 10× more costly than an incorrect human action. This is a theorem, not a policy — a mathematical guarantee that the system's accumulated knowledge is never eroded by a run of unusual decisions. <b>9,826 gate checks. Zero violations.</b> The conservation law is what lets you bank the headcount reduction without the team coming back.</p>
 </div>
 </section>
-
 
 <!-- ============================================================
      §5 — ONE QUARTER, END TO END
@@ -558,7 +543,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
   <b>The compounding effect:</b> A static tool's value is constant — the same capability forever. RGI's value grows every quarter because the system absorbs operational knowledge. Three improvement channels from one 10-second confirmation: centroid accuracy (scoring), DK weights (data trust), and operational rules (AgentEvolver). The gap against any static tool widens — it never narrows.
 </div>
 </section>
-
 
 <!-- ============================================================
      §6 — WHAT IT COSTS TODAY
@@ -702,7 +686,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
   <p style="font-size:.6rem;color:var(--muted);margin:6px 0 0;text-align:center">Monte Carlo 2024 · Gartner MQ G00786244 · McKinsey "DataOps at Scale" 2023 · bank engagement data</p>
 </div>
 </section>
-
 
 <!-- ============================================================
      §7 — WHERE IT FITS
@@ -913,7 +896,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
 <div class="callout"><b>The one-line version for your security review:</b> read-only until it earns more, in your environment, under your controls — and it can prove, per action, why it was allowed to act.</div>
 </section>
 
-
 <!-- ============================================================
      §8 — QUICK WINS
      ============================================================ -->
@@ -980,7 +962,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
   </div>
 </div>
 </section>
-
 
 <!-- ============================================================
      §9 — LANDSCAPE
@@ -1131,7 +1112,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
 </div>
 </section>
 
-
 <!-- ============================================================
      PLATFORM VISION BEAT (five copilots, one engine)
      ============================================================ -->
@@ -1149,7 +1129,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
 </div>
 <div class="callout"><b>Why it matters for a DataOps buyer:</b> you're not betting on a point tool. The trust layer you stand up here is the same one your SOC, procurement and trading agents will call next — the moat is the engine, not any single copilot.</div>
 </section>
-
 
 <!-- ============================================================
      RECAP
@@ -1223,7 +1202,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
 
 </section>
 
-
 <!-- ============================================================
      FOOTER
      ============================================================ -->
@@ -1233,7 +1211,6 @@ td.us{background:var(--accent-wash);color:var(--ink)}
   <a href="https://www.dakshineshwari.net">dakshineshwari.net</a> · Arindam Banerji · banerji.arindam@gmail.com<br>
   <span style="font-size:.7rem;color:var(--muted)">The material earns the next conversation.</span>
 </div>
-
 
 <!-- ============================================================
      NAV JS

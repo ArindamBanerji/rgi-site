@@ -11,22 +11,7 @@
   --radius: 10px;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #141618; --bg-card: #1C1F22; --bg-alt: #22262A;
-  --fg: #E8E4DC; --fg-soft: #B0A99E; --fg-muted: #7A7570;
-  --accent: #5BA3E0; --green: #34D399; --red: #F87171;
-  --amber: #FBBF24; --purple: #A78BFA;
-  --border: #333; --border-light: #2A2A2A;
-  color-scheme: dark;
-}}
-:root[data-theme="dark"] {
-  --bg: #141618; --bg-card: #1C1F22; --bg-alt: #22262A;
-  --fg: #E8E4DC; --fg-soft: #B0A99E; --fg-muted: #7A7570;
-  --accent: #5BA3E0; --green: #34D399; --red: #F87171;
-  --amber: #FBBF24; --purple: #A78BFA;
-  --border: #333; --border-light: #2A2A2A;
-  color-scheme: dark;
-}
+
 body {
   background: var(--bg); color: var(--fg);
   font-family: 'Inter', system-ui, sans-serif;
@@ -824,7 +809,6 @@ annual_value = gap_pp × volume/day × days/yr × $/wrong ÷ 100
 
 <!-- ============ §7: REVENUE PROJECTIONS ============ -->
 <h2>§7 — Revenue Projections</h2>
-
 
 <p style="font-size:0.88rem;color:var(--fg-soft);margin-bottom:16px">All projections illustrative. Scenario timelines are post-funding months (M0–M24 = Y1–Y2). The Seed round funds through Series A readiness ($500K+ ARR at $2–2.5M tier); the Series A row models the full platform opportunity from that point.</p>
 

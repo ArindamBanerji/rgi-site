@@ -13,14 +13,7 @@
   --sans:"IBM Plex Sans",system-ui,sans-serif;--head:"Archivo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;--card:#1A2026;--inset:#12171C;
-  --accent:#36B394;--accent-ink:#5CC6AB;--accent-wash:#36B39422;--ochre:#D79A4E;--ochre-wash:#D79A4E1f;--slate:#9DB0BE;--slate-wash:#9DB0BE1f;color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --paper:#13171B;--ink:#ECEFF2;--soft:#C3CBD2;--muted:#93A0AB;--line:#2A323A;--card:#1A2026;--inset:#12171C;
-  --accent:#36B394;--accent-ink:#5CC6AB;--accent-wash:#36B39422;--ochre:#D79A4E;--ochre-wash:#D79A4E1f;--slate:#9DB0BE;--slate-wash:#9DB0BE1f;color-scheme:dark;
-}
+
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;margin:0;padding:24px 18px 60px;max-width:1000px;margin-inline:auto}
 .hero .pill{display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;padding:.25em .7em;border-radius:999px;background:var(--accent-wash);color:var(--accent-ink);border:1px solid #0C83674c;margin-bottom:10px}
@@ -144,7 +137,6 @@ body.distlens .ctx .dist{display:block}
 <div class="tts-gate" id="ttsGate">🔊 TAP ANYWHERE TO ENABLE NARRATION</div>
 <!-- Narration status -->
 <div class="narr-status" id="narrStatus"><span class="dot"></span><span id="narrLabel">Narrating…</span><button id="narrStop">STOP</button></div>
-
 
 <!-- 1 Order Autopilot -->
 <section id="s1">
@@ -427,7 +419,6 @@ body.distlens .ctx .dist{display:block}
   </div>
 </section>
 
-
 <section id="s11" style="max-width:960px;margin:0 auto;padding:32px 20px 16px">
  <h2 style="font-family:'Fraunces',Georgia,serif;font-size:22px;font-weight:700;margin:0 0 4px;color:var(--fg,#1a1a2e)">The product — live screenshots</h2>
  <p style="font-size:14.5px;color:var(--muted,#666);margin:0 0 4px;line-height:1.5">The Purchasing Copilot running on the same engine underneath. Cropped for size. Screenshots from the live demo, not mockups.</p>
@@ -492,7 +483,6 @@ body.distlens .ctx .dist{display:block}
     };
   }
 })();
-
 
 const el=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -905,7 +895,6 @@ async function narrateScreenshots(){
     stopKeepAlive();
   }
 }
-
 
 /* Product screenshots narrate button */
 document.getElementById('productNarrBtn').addEventListener('click',function(e){

@@ -13,24 +13,6 @@
   --t-meas:#1f7d53; --t-mod:#a06a10; --t-syn:#3652bf; --t-ext:#5a6472; --t-road:#8a5a2b;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#13161c; --surface:#1b1f27; --surface2:#20242d;
-  --ink:#eef1f5; --ink2:#dde2e8; --soft:#b7bfca; --muted:#97a0ac; --faint:#6b7483;
-  --line:#2c313b; --line2:#262b34;
-  --gold:#e3a23e; --gate:#f0a33a;
-  --sa:#3cc6b8; --ctrl:#6ea2f5; --jm:#e3a23e; --ae:#43c08e; --cga:#b08cf0; --reify:#dd9a52; --moat:#e0a85f; --compound:#e3a23e;
-  --t-meas:#4bbd84; --t-mod:#d6a441; --t-syn:#7d92ef; --t-ext:#9aa6b4; --t-road:#d49a5c;
-  color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#13161c; --surface:#1b1f27; --surface2:#20242d;
-  --ink:#eef1f5; --ink2:#dde2e8; --soft:#b7bfca; --muted:#97a0ac; --faint:#6b7483;
-  --line:#2c313b; --line2:#262b34;
-  --gold:#e3a23e; --gate:#f0a33a;
-  --sa:#3cc6b8; --ctrl:#6ea2f5; --jm:#e3a23e; --ae:#43c08e; --cga:#b08cf0; --reify:#dd9a52; --moat:#e0a85f; --compound:#e3a23e;
-  --t-meas:#4bbd84; --t-mod:#d6a441; --t-syn:#7d92ef; --t-ext:#9aa6b4; --t-road:#d49a5c;
-  color-scheme:dark;
-}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
@@ -124,8 +106,8 @@ figcaption b{color:var(--soft)}
 .c-syn{color:var(--t-syn);border-color:#3652bf66}.c-syn .dot{background:var(--t-syn)}
 .c-road{color:var(--t-road);border-color:#8a5a2b66}.c-road .dot{background:var(--t-road)}
 .c-ill{color:#7a6a52;border-color:#9c876366}.c-ill .dot{background:#9c8763}
-:root[data-theme="dark"] .c-ill,[data-theme="dark"] .c-ill{color:#c3ab85}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-ill{color:#c3ab85}}
+:root[] .c-ill,[] .c-ill{color:#c3ab85}
+@media(prefers-){:root:not([]) .c-ill{color:#c3ab85}}
 .illnote{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);margin-top:11px}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}

@@ -1,0 +1,475 @@
+{
+  "links": {
+    "total": 66,
+    "broken": [
+      "jm/",
+      "jm/",
+      "integrations/langsmith/"
+    ]
+  },
+  "pages": [
+    {
+      "path": "cdk\\index.html",
+      "url": "https://rgi.dakshineshwari.net/cdk\\index.html",
+      "status": 200,
+      "size": 159165,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "cdk\\service-desk\\index.html",
+      "url": "https://rgi.dakshineshwari.net/cdk\\service-desk\\index.html",
+      "status": 200,
+      "size": 61192,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "celonis-pitch\\index.html",
+      "url": "https://rgi.dakshineshwari.net/celonis-pitch\\index.html",
+      "status": 200,
+      "size": 52881,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "comparisons\\rgi-vs-ontology.html",
+      "url": "https://rgi.dakshineshwari.net/comparisons\\rgi-vs-ontology.html",
+      "status": 200,
+      "size": 77994,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "comparisons\\rgi-vs-routers.html",
+      "url": "https://rgi.dakshineshwari.net/comparisons\\rgi-vs-routers.html",
+      "status": 200,
+      "size": 234009,
+      "js_errors": [],
+      "ok": true
+    },
+    {
+      "path": "comparisons\\rgi-vs-rsi-ge.html",
+      "url": "https://rgi.dakshineshwari.net/comparisons\\rgi-vs-rsi-ge.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/comparisons/rgi-vs-rsi-ge.h",
+      "ok": false
+    },
+    {
+      "path": "dataops\\demo.html",
+      "url": "https://rgi.dakshineshwari.net/dataops\\demo.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/dataops/demo.html\" is interrupted by anothe",
+      "ok": false
+    },
+    {
+      "path": "dataops\\outreach.html",
+      "url": "https://rgi.dakshineshwari.net/dataops\\outreach.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/dataops/outreach.html\" is interrupted by an",
+      "ok": false
+    },
+    {
+      "path": "deliverables\\dlj\\dlj_customer_value_v9.html",
+      "url": "https://rgi.dakshineshwari.net/deliverables\\dlj\\dlj_customer_value_v9.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/deliverables/dlj/dlj_customer_value_v9.html",
+      "ok": false
+    },
+    {
+      "path": "deliverables\\dlj\\dlj_landing_v9.html",
+      "url": "https://rgi.dakshineshwari.net/deliverables\\dlj\\dlj_landing_v9.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/deliverables/dlj/dlj_landing_v9.html\" is in",
+      "ok": false
+    },
+    {
+      "path": "demo\\index.html",
+      "url": "https://rgi.dakshineshwari.net/demo\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/demo/index.html\" is interrupted by another ",
+      "ok": false
+    },
+    {
+      "path": "engine\\agentevolver-demo.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\agentevolver-demo.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/engine/agentevolver-demo.html\" is interrupt",
+      "ok": false
+    },
+    {
+      "path": "engine\\economics.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\economics.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/engine/economics.html\" is interrupted by an",
+      "ok": false
+    },
+    {
+      "path": "engine\\graph-attention.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\graph-attention.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/engine/graph-attention.html",
+      "ok": false
+    },
+    {
+      "path": "engine\\infra-integrations.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\infra-integrations.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/engine/infra-integrations.html\" is interrup",
+      "ok": false
+    },
+    {
+      "path": "engine\\langsmith-jm.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\langsmith-jm.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/engine/langsmith-jm.html\" is interrupted by",
+      "ok": false
+    },
+    {
+      "path": "engine\\product-engineering-v2.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\product-engineering-v2.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/engine/product-engineering-v2.html\" is inte",
+      "ok": false
+    },
+    {
+      "path": "engine\\product-engineering.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\product-engineering.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/engine/product-engineering.html\" is interru",
+      "ok": false
+    },
+    {
+      "path": "engine\\product-engineering\\index.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\product-engineering\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/engine/product-engineering/index.html\" is i",
+      "ok": false
+    },
+    {
+      "path": "engine\\rgi.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\rgi.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/engine/rgi.html\" is interrupted by another ",
+      "ok": false
+    },
+    {
+      "path": "engine\\tech-explainer.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\tech-explainer.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/engine/tech-explainer.html\n",
+      "ok": false
+    },
+    {
+      "path": "engine\\tech-process-fusion.html",
+      "url": "https://rgi.dakshineshwari.net/engine\\tech-process-fusion.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/engine/tech-process-fusion.html\" is interru",
+      "ok": false
+    },
+    {
+      "path": "evals\\index.html",
+      "url": "https://rgi.dakshineshwari.net/evals\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/evals/index.html\" is interrupted by another",
+      "ok": false
+    },
+    {
+      "path": "index.html",
+      "url": "https://rgi.dakshineshwari.net/",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/\" is interrupted by another navigation to \"",
+      "ok": false
+    },
+    {
+      "path": "integrations\\langsmith-jm.html",
+      "url": "https://rgi.dakshineshwari.net/integrations\\langsmith-jm.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/integrations/langsmith-jm.html\" is interrup",
+      "ok": false
+    },
+    {
+      "path": "jm-eb\\index.html",
+      "url": "https://rgi.dakshineshwari.net/jm-eb\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/jm-eb/index.html\" is interrupted by another",
+      "ok": false
+    },
+    {
+      "path": "judgment-evals\\index.html",
+      "url": "https://rgi.dakshineshwari.net/judgment-evals\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/judgment-evals/index.html\" is interrupted b",
+      "ok": false
+    },
+    {
+      "path": "labeling\\index.html",
+      "url": "https://rgi.dakshineshwari.net/labeling\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/labeling/index.html\" is interrupted by anot",
+      "ok": false
+    },
+    {
+      "path": "math.html",
+      "url": "https://rgi.dakshineshwari.net/math.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/math.html\nCall log:\n  - nav",
+      "ok": false
+    },
+    {
+      "path": "mcp.html",
+      "url": "https://rgi.dakshineshwari.net/mcp.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/mcp.html\" is interrupted by another navigat",
+      "ok": false
+    },
+    {
+      "path": "privacy.html",
+      "url": "https://rgi.dakshineshwari.net/privacy.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/privacy.html\nCall log:\n  - ",
+      "ok": false
+    },
+    {
+      "path": "procurement\\restaurant-dashboard.html",
+      "url": "https://rgi.dakshineshwari.net/procurement\\restaurant-dashboard.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/procurement/restaurant-dashboard.html\" is i",
+      "ok": false
+    },
+    {
+      "path": "procurement\\restaurant-demo.html",
+      "url": "https://rgi.dakshineshwari.net/procurement\\restaurant-demo.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/procurement/restaurant-demo.html\" is interr",
+      "ok": false
+    },
+    {
+      "path": "procurement\\s2p-dashboard.html",
+      "url": "https://rgi.dakshineshwari.net/procurement\\s2p-dashboard.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/procurement/s2p-dashboard.html\" is interrup",
+      "ok": false
+    },
+    {
+      "path": "procurement\\s2p-demo.html",
+      "url": "https://rgi.dakshineshwari.net/procurement\\s2p-demo.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/procurement/s2p-demo.html\" is interrupted b",
+      "ok": false
+    },
+    {
+      "path": "provenance.html",
+      "url": "https://rgi.dakshineshwari.net/provenance.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/provenance.html\" is interrupted by another ",
+      "ok": false
+    },
+    {
+      "path": "quickstart.html",
+      "url": "https://rgi.dakshineshwari.net/quickstart.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/quickstart.html\" is interrupted by another ",
+      "ok": false
+    },
+    {
+      "path": "research\\evals.html",
+      "url": "https://rgi.dakshineshwari.net/research\\evals.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/research/evals.html\nCall lo",
+      "ok": false
+    },
+    {
+      "path": "research\\fixedops.html",
+      "url": "https://rgi.dakshineshwari.net/research\\fixedops.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/research/fixedops.html\" is interrupted by a",
+      "ok": false
+    },
+    {
+      "path": "research\\fixedops\\demo.html",
+      "url": "https://rgi.dakshineshwari.net/research\\fixedops\\demo.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/research/fixedops/demo.html\" is interrupted",
+      "ok": false
+    },
+    {
+      "path": "research\\fixedops\\index.html",
+      "url": "https://rgi.dakshineshwari.net/research\\fixedops\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/research/fixedops/index.html\" is interrupte",
+      "ok": false
+    },
+    {
+      "path": "research\\jepa\\index.html",
+      "url": "https://rgi.dakshineshwari.net/research\\jepa\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/research/jepa/index.html\" is interrupted by",
+      "ok": false
+    },
+    {
+      "path": "research\\jm-architecture.html",
+      "url": "https://rgi.dakshineshwari.net/research\\jm-architecture.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/research/jm-architecture.html\" is interrupt",
+      "ok": false
+    },
+    {
+      "path": "research\\jm-vs-agentic.html",
+      "url": "https://rgi.dakshineshwari.net/research\\jm-vs-agentic.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/research/jm-vs-agentic.html\" is interrupted",
+      "ok": false
+    },
+    {
+      "path": "research\\last-mile.html",
+      "url": "https://rgi.dakshineshwari.net/research\\last-mile.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/research/last-mile.html\" is interrupted by ",
+      "ok": false
+    },
+    {
+      "path": "research\\paper\\index.html",
+      "url": "https://rgi.dakshineshwari.net/research\\paper\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/research/paper/index.html\" is interrupted b",
+      "ok": false
+    },
+    {
+      "path": "rgi_evals_v15.html",
+      "url": "https://rgi.dakshineshwari.net/rgi_evals_v15.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/rgi_evals_v15.html\" is interrupted by anoth",
+      "ok": false
+    },
+    {
+      "path": "rgi_restaurant_dashboard_v23-fixed.html",
+      "url": "https://rgi.dakshineshwari.net/rgi_restaurant_dashboard_v23-fixed.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/rgi_restaurant_dashboard_v23-fixed.html\" is",
+      "ok": false
+    },
+    {
+      "path": "rgi_trading_outreach.html",
+      "url": "https://rgi.dakshineshwari.net/rgi_trading_outreach.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/rgi_trading_outreach.html\" is interrupted b",
+      "ok": false
+    },
+    {
+      "path": "security\\data-handling.html",
+      "url": "https://rgi.dakshineshwari.net/security\\data-handling.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/security/data-handling.html\" is interrupted",
+      "ok": false
+    },
+    {
+      "path": "security\\dlj-security.html",
+      "url": "https://rgi.dakshineshwari.net/security\\dlj-security.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/security/dlj-security.html\" is interrupted ",
+      "ok": false
+    },
+    {
+      "path": "security\\incident-response.html",
+      "url": "https://rgi.dakshineshwari.net/security\\incident-response.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/security/incident-response.html\" is interru",
+      "ok": false
+    },
+    {
+      "path": "security\\index.html",
+      "url": "https://rgi.dakshineshwari.net/security\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/security/index.html\" is interrupted by anot",
+      "ok": false
+    },
+    {
+      "path": "security\\jm-security.html",
+      "url": "https://rgi.dakshineshwari.net/security\\jm-security.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/security/jm-security.html\" is interrupted b",
+      "ok": false
+    },
+    {
+      "path": "src\\evals\\index.html",
+      "url": "https://rgi.dakshineshwari.net/src\\evals\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/src/evals/index.html\" is interrupted by ano",
+      "ok": false
+    },
+    {
+      "path": "terms.html",
+      "url": "https://rgi.dakshineshwari.net/terms.html",
+      "status": 0,
+      "error": "Page.goto: net::ERR_TOO_MANY_REDIRECTS at https://rgi.dakshineshwari.net/terms.html\nCall log:\n  - na",
+      "ok": false
+    },
+    {
+      "path": "trading\\demo.html",
+      "url": "https://rgi.dakshineshwari.net/trading\\demo.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/trading/demo.html\" is interrupted by anothe",
+      "ok": false
+    },
+    {
+      "path": "trading\\outreach.html",
+      "url": "https://rgi.dakshineshwari.net/trading\\outreach.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/trading/outreach.html\" is interrupted by an",
+      "ok": false
+    },
+    {
+      "path": "trmeric\\index.html",
+      "url": "https://rgi.dakshineshwari.net/trmeric\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/trmeric/index.html\" is interrupted by anoth",
+      "ok": false
+    },
+    {
+      "path": "weaviate\\index.html",
+      "url": "https://rgi.dakshineshwari.net/weaviate\\index.html",
+      "status": 0,
+      "error": "Page.goto: Navigation to \"https://rgi.dakshineshwari.net/weaviate/index.html\" is interrupted by anot",
+      "ok": false
+    }
+  ],
+  "duplicates": [
+    {
+      "title": "RGI Judgment Evaluation",
+      "paths": [
+        "rgi_evals_v15.html",
+        "src\\evals\\index.html"
+      ]
+    },
+    {
+      "title": "Restaurant-RGI",
+      "paths": [
+        "rgi_restaurant_dashboard_v23-fixed.html",
+        "procurement\\restaurant-dashboard.html"
+      ]
+    },
+    {
+      "title": "RGI Trading",
+      "paths": [
+        "rgi_trading_outreach.html",
+        "trading\\outreach.html"
+      ]
+    },
+    {
+      "title": "AI Product Engineering &amp; Economics",
+      "paths": [
+        "engine\\product-engineering-v2.html",
+        "engine\\product-engineering.html"
+      ]
+    },
+    {
+      "title": "RGI for Fixed Operations",
+      "paths": [
+        "research\\fixedops.html",
+        "research\\fixedops\\index.html"
+      ]
+    }
+  ],
+  "issues": []
+}

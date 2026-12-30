@@ -10,24 +10,7 @@
   --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #94A3B8; --hero-accent: #60A5FA;
   --section-line: #CBD5E1; --heading: 'Space Grotesk', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0C0F1A; --fg: #E2E8F0; --muted: #94A3B8; --accent: #60A5FA; --accent-light: #1E3A5F;
-    --green: #4ADE80; --green-light: #0A2618; --amber: #FBBF24; --amber-light: #2A1D00;
-    --red: #F87171; --red-light: #2A0A0A;
-    --border: #1E293B; --card: #141829; --card-hover: #1E2340; --code-bg: #1A1F35;
-    --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #64748B; --hero-accent: #60A5FA;
-    --section-line: #334155; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0C0F1A; --fg: #E2E8F0; --muted: #94A3B8; --accent: #60A5FA; --accent-light: #1E3A5F;
-  --green: #4ADE80; --green-light: #0A2618; --amber: #FBBF24; --amber-light: #2A1D00;
-  --red: #F87171; --red-light: #2A0A0A;
-  --border: #1E293B; --card: #141829; --card-hover: #1E2340; --code-bg: #1A1F35;
-  --hero-bg: #0F172A; --hero-fg: #F1F5F9; --hero-muted: #64748B; --hero-accent: #60A5FA;
-  --section-line: #334155; color-scheme: dark;
-}
+
 *{box-sizing:border-box}
 body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.7;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0; }

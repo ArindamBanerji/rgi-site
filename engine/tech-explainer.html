@@ -11,14 +11,11 @@
   --green: #059669; --red: #dc2626; --amber: #d97706; --purple: #7c3aed;
   --card: #f9fafb; --border: #e5e7eb; --code-bg: #1e1e2e;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f172a; --fg:#f1f5f9; --muted:#94a3b8; --card:#1e293b; --border:#334155; }
-}
-:root[data-theme="dark"] { --bg:#0f172a; --fg:#f1f5f9; --muted:#94a3b8; --card:#1e293b; --border:#334155; }
-:root[data-theme="dark"] .callout.blue { background:#1e293b; }
-:root[data-theme="dark"] .callout.amber { background:#1c1917; }
-:root[data-theme="dark"] .callout.green { background:#0f1f1a; }
-:root[data-theme="dark"] .callout.purple { background:#1a1625; }
 
+:root[] .callout.blue { background:#1e293b; }
+:root[] .callout.amber { background:#1c1917; }
+:root[] .callout.green { background:#0f1f1a; }
+:root[] .callout.purple { background:#1a1625; }
 
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -54,7 +51,7 @@ pre[class*="language-"] { margin:0!important; border-radius:0 0 8px 8px!importan
 .callout.amber { background:#fffbeb; border-left:3px solid var(--amber); }
 .callout.green { background:#ecfdf5; border-left:3px solid var(--green); }
 .callout.purple { background:#f5f3ff; border-left:3px solid var(--purple); }
-@media (prefers-color-scheme:dark) {
+@media (prefers-) {
   .callout.blue { background:#1e293b; } .callout.amber { background:#1c1917; }
   .callout.green { background:#0f1f1a; } .callout.purple { background:#1a1625; }
 }
@@ -83,7 +80,7 @@ pre[class*="language-"] { margin:0!important; border-radius:0 0 8px 8px!importan
 .ladder-rung .label { font-weight:700; font-size:0.92rem; }
 .ladder-rung .desc { font-size:0.82rem; color:var(--muted); }
 .ladder-rung.active { border-color:var(--accent); background:#eff6ff; }
-@media (prefers-color-scheme:dark) { .ladder-rung.active { background:#1e293b; } }
+@media (prefers-) { .ladder-rung.active { background:#1e293b; } }
 .case-card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; margin:12px 0; }
 .case-card .case-id { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); font-weight:700; }
 .case-card .case-title { font-size:1.05rem; font-weight:700; margin:4px 0 8px; }
@@ -713,8 +710,6 @@ pre[class*="language-"] { margin:0!important; border-radius:0 0 8px 8px!importan
 
 <div class="divider"></div>
 
-
-
 <!-- ═══ 7. THE SHIFT ═══ -->
 <section>
   <div class="section-label">The shift</div>
@@ -844,7 +839,6 @@ pre[class*="language-"] { margin:0!important; border-radius:0 0 8px 8px!importan
   }
 })();
 
-
 function showTab(e, id) {
   var container = e.currentTarget.closest('.tabs');
   container.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
@@ -909,7 +903,6 @@ var SCRIPTS = {
     "COMPOUND — why the advantage accelerates. I of n and t scales as n to the 2.15 times t to the 1.387. Super-quadratic in domains — adding procurement to a graph that already has security data multiplies what the system discovers. Super-linear in time — the advantage doesn't plateau. And mu-zero equals mu-canonical plus epsilon-firm: the firm-specific offset is between 0.15 and 0.40. That is why the geometry is the moat."
   ],
 
-
   copilots: [
     "Five copilots, one architecture, five different conservation floors. A conservation floor is the accuracy the system must prove before it earns the right to auto-decide. The higher the cost of a wrong call, the higher the floor. That cost ratio — what a miss costs versus what a hit saves — is the penalty ratio. Watch the bar chart: short bar means the system earns autonomy fast. Tall bar means it has to prove more before you trust it.",
     "Start on the left. Purchasing — restaurant inventory. Par levels, daily waste, supplier ordering. If the system over-orders ten cases of lettuce, that is waste — maybe two hundred dollars. If it under-orders, the kitchen runs short. The penalty ratio is 3-to-1: a miss costs three times what a hit saves. So the conservation floor is low — 0.655. The system earns auto-ordering rights quickly. This is the simplest deployment.",
@@ -951,7 +944,6 @@ function pickVoice() {
   return cachedVoice;
 }
 try { speechSynthesis.onvoiceschanged = function(){ cachedVoice=null; pickVoice(); }; } catch(e) {}
-
 
 /* ── Play all narrations sequentially ── */
 
@@ -1090,12 +1082,6 @@ function playRemaining(lines, idx, token, voice) {
     chunkSpeak(lines[idx], voice, function(){ playRemaining(lines,idx+1,token,voice); }, function(){stopVO();});
   }, 1200);
 }
-
-
-
-
-
-
 
 /* ── Code tab choreography: switch tab, scroll to show, scroll back ── */
 function showCodeAndReturn(tabId, returnToId) {
@@ -1383,7 +1369,6 @@ playRemaining = function(lines, idx, token, voice) {
   /* Shift section → element highlight map */
   
 
-
   // Intro: line 0 scroll hero, lines 1+ scroll NBP graphic
   if (activeKey === 'intro' && idx === 0) {
     var hero = document.querySelector('.hero') || document.querySelector('h1');
@@ -1591,7 +1576,6 @@ playRemaining = function(lines, idx, token, voice) {
   }
 
   // Shift section highlighting
-
 
   // Architecture: show code tabs at line boundaries (no setTimeout)
   if (activeKey === 'arch') {

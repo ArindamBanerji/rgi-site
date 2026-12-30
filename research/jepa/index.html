@@ -12,22 +12,8 @@
     --table-header: #0a6e5c; --table-header-text: #fff; --table-alt: #f8faf9;
     --red: #b91c1c; --amber: #d97706; --green: #047857; --blue: #1d4ed8;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0f172a; --fg: #e2e8f0; --accent: #34d399; --accent-light: #1a2e2a;
-      --muted: #94a3b8; --border: #334155; --code-bg: #1e293b;
-      --table-header: #065f46; --table-header-text: #e2e8f0; --table-alt: #1e293b;
-      --red: #fca5a5; --amber: #fbbf24; --green: #6ee7b7; --blue: #93c5fd;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0f172a; --fg: #e2e8f0; --accent: #34d399; --accent-light: #1a2e2a;
-    --muted: #94a3b8; --border: #334155; --code-bg: #1e293b;
-    --table-header: #065f46; --table-header-text: #e2e8f0; --table-alt: #1e293b;
-    --red: #fca5a5; --amber: #fbbf24; --green: #6ee7b7; --blue: #93c5fd;
-    color-scheme: dark;
-  }
+  
+  
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem; }
   h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.25rem; }

@@ -13,14 +13,7 @@
   --sans:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --serif:"Fraunces",Georgia,serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#17160F; --surface:#211F16; --surface2:#1C1A12; --ink:#F0ECE2; --muted:#B0A896;
-  --line:#352F22; --line2:#2A2619; --accent:#E0A542; --accent-soft:#2A2213; --accent-line:#4A3C20; color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#17160F; --surface:#211F16; --surface2:#1C1A12; --ink:#F0ECE2; --muted:#B0A896;
-  --line:#352F22; --line2:#2A2619; --accent:#E0A542; --accent-soft:#2A2213; --accent-line:#4A3C20; color-scheme:dark;
-}
+
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;margin:0}
 .wrap{max-width:var(--maxw);margin:0 auto;padding-block:30px;padding-inline:20px}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;text-wrap:balance;margin:0}

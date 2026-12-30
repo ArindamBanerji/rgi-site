@@ -12,22 +12,7 @@
   --radius: 10px;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #141618; --bg-card: #1C1F22; --bg-alt: #22262A;
-  --fg: #E8E4DC; --fg-soft: #B0A99E; --fg-muted: #7A7570;
-  --accent: #5BA3E0; --green: #34D399; --red: #F87171;
-  --amber: #FBBF24; --purple: #A78BFA; --nvidia: #9ADE00;
-  --border: #333; --border-light: #2A2A2A;
-  color-scheme: dark;
-}}
-:root[data-theme="dark"] {
-  --bg: #141618; --bg-card: #1C1F22; --bg-alt: #22262A;
-  --fg: #E8E4DC; --fg-soft: #B0A99E; --fg-muted: #7A7570;
-  --accent: #5BA3E0; --green: #34D399; --red: #F87171;
-  --amber: #FBBF24; --purple: #A78BFA; --nvidia: #9ADE00;
-  --border: #333; --border-light: #2A2A2A;
-  color-scheme: dark;
-}
+
 * { box-sizing: border-box; }
 body {
   background: var(--bg); color: var(--fg);
@@ -925,7 +910,6 @@ status = conservation_status(
   </div>
 </div>
 
-
 <!-- ════════════════════════════════════════════════════════════ -->
 <!-- §9: WHY GROUNDED CONTEXT ISN'T ENOUGH                     -->
 <!-- ════════════════════════════════════════════════════════════ -->
@@ -987,8 +971,6 @@ Campaign ⊑ ≥2 member_of.Alert
 </div>
 
 <p class="source" style="margin-bottom:20px">Gruber 1993 · Lembo et al. 2022, Future Internet 14(3):78 · W3C OWL 2 Mapping to RDF 2012 · Lukasiewicz & Straccia 2008</p>
-
-
 
 <div class="card" style="border-left:3px solid var(--green)">
 <div style="font-size:0.85rem;font-weight:600;color:var(--fg);margin-bottom:10px">DiagonalKernel: Per-Factor Weight Learning</div>

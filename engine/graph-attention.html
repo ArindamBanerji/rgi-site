@@ -21,20 +21,8 @@
     --measured-bg:#e5f1ea; --modeled-bg:#f5ecd7; --synthetic-bg:#e8ecf9; --external-bg:#ebedef;
     color-scheme:light;
   }
-  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-    --bg:#101216; --surface:#181b21; --surface-2:#20242b; --fg:#e7eaef; --muted:#949aa4; --line:#2a2e37;
-    --accent:#93a4bb; --accent-soft:#1a2130; --gate:#d79f3f; --gate-soft:#2a2314;
-    --measured:#3fb184; --modeled:#dca140; --synthetic:#7f98ea; --external:#9aa6b5;
-    --measured-bg:#16271f; --modeled-bg:#2a2314; --synthetic-bg:#1b2033; --external-bg:#23272d;
-    color-scheme:dark;
-  }}
-  :root[data-theme="dark"]{
-    --bg:#101216; --surface:#181b21; --surface-2:#20242b; --fg:#e7eaef; --muted:#949aa4; --line:#2a2e37;
-    --accent:#93a4bb; --accent-soft:#1a2130; --gate:#d79f3f; --gate-soft:#2a2314;
-    --measured:#3fb184; --modeled:#dca140; --synthetic:#7f98ea; --external:#9aa6b5;
-    --measured-bg:#16271f; --modeled-bg:#2a2314; --synthetic-bg:#1b2033; --external-bg:#23272d;
-    color-scheme:dark;
-  }
+  
+  
   *{box-sizing:border-box}
   body{background:var(--bg);color:var(--fg);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1020px;margin:0 auto;padding-inline:20px;padding-block:0}
@@ -371,7 +359,6 @@ decision #438  <span class="cm"># injected fault: a mis-verified outcome</span>
     <p class="by">Arindam Banerji · <a href="https://www.dakshineshwari.net">dakshineshwari.net</a> · banerji.arindam@gmail.com</p>
   </div>
 </footer>
-
 
 </body>
 </html>
